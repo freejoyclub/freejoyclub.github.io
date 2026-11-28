@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- HOME (v36) -->
+<!-- HOME (v39) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -744,29 +744,15 @@ html.game-open .lcd-track { animation-play-state: paused; }
 html { scroll-behavior: auto; }
 body, h1, .floating-text, .btn, .section h2, .product.deluxe { animation: none !important; }
 }
-/* the side buttons are little neon signs bolted to the edges of the window. Wide screens: a bigger sign (words stacked, a curved arrow down and over toward that room) on two mounting bars. Thin, tall and phone screens: a small vertical neon tab (one short word, one tube outline) on two tiny bars. */
-.edge { --neon: #d98ac4; --neon-rgb: 217, 138, 196; position: fixed; top: 50%; transform: translateY(-50%); z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 30px; padding: 12px 0 10px; text-decoration: none; color: #f2dcee; background: rgba(12, 6, 14, 0.72); border: 1.5px solid rgba(var(--neon-rgb), 0.55); border-radius: 10px; box-shadow: 0 0 5px rgba(var(--neon-rgb), 0.35), 0 0 14px rgba(var(--neon-rgb), 0.18), inset 0 0 7px rgba(var(--neon-rgb), 0.16); text-shadow: 0 0 2px rgba(255, 255, 255, 0.6), 0 0 7px rgba(var(--neon-rgb), 0.8), 0 0 14px rgba(var(--neon-rgb), 0.45); font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; transition: opacity 0.2s, background 0.2s, box-shadow 0.2s, text-shadow 0.2s; cursor: var(--hand); -webkit-tap-highlight-color: transparent; }
-.edge-r { --neon: #7fc9d6; --neon-rgb: 127, 201, 214; color: #dcf4f8; }
-.edge-l { left: 5px; }
-.edge-r { right: 5px; }
-.edge .arr { font-size: 1rem; line-height: 1; letter-spacing: 0; }
-.edge .txt { writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; letter-spacing: 0; }   /* mini tabs: letters stacked upright, all facing the same way */
-.edge .w-full, .edge .neon-arrow { display: none; }
-.edge::before, .edge::after { content: ''; position: absolute; pointer-events: none; display: none; }   /* no mounting bars on the mini tabs; the big signs turn them on below */   /* the mounting bars: two short metal bars from the sign to a little plate on the window edge */
-.edge::before { top: 0; bottom: 0; width: 7px; background: linear-gradient(#9a9aa2, #5a5a62) 0 22% / 100% 3px no-repeat, linear-gradient(#9a9aa2, #5a5a62) 0 78% / 100% 3px no-repeat; }
-.edge::after { top: 12%; bottom: 12%; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #4c4c52, #8c8c94); }
-.edge-l::before { left: -8.5px; }
-.edge-l::after { left: -11.5px; }
-.edge-r::before { right: -8.5px; }
-.edge-r::after { right: -11.5px; }
-.edge:hover, .edge:focus-visible { opacity: 1; background: rgba(12, 6, 14, 0.82); border-color: rgba(var(--neon-rgb), 0.85); box-shadow: 0 0 8px rgba(var(--neon-rgb), 0.55), 0 0 24px rgba(var(--neon-rgb), 0.3), inset 0 0 10px rgba(var(--neon-rgb), 0.28); text-shadow: 0 0 2px #fff, 0 0 9px rgba(var(--neon-rgb), 0.95), 0 0 20px rgba(var(--neon-rgb), 0.6); outline: none; }
-html.game-open .edge { display: none; }
-.edge { opacity: 0; pointer-events: none; }
-html.edge-on .edge { opacity: 0.8; pointer-events: auto; }
-html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 /* v29: the little TILT button (phones and tablets only) and its note */
-#motionBtn { display: none; position: fixed; right: 10px; bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 60; font: 11px/1 'KCPelletierTyped', 'Courier New', monospace; letter-spacing: 0.08em; color: #dcf4f8; background: rgba(20, 12, 24, 0.72); border: 1px solid rgba(127, 201, 214, 0.7); border-radius: 14px; padding: 8px 11px; cursor: pointer; opacity: 0.85; box-shadow: 0 0 10px rgba(127, 201, 214, 0.35); -webkit-tap-highlight-color: transparent; }
-html.edge-on #motionBtn.has { display: block; }
+#motionBtn { display: none; position: fixed; right: 10px; bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 60; font: 12px/1 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.1em; color: #dcf4f8; background: rgba(20, 12, 24, 0.72); border: 1px solid rgba(127, 201, 214, 0.7); border-radius: 14px; padding: 7px 12px 7px 9px; cursor: pointer; opacity: 0.85; box-shadow: 0 0 10px rgba(127, 201, 214, 0.35); -webkit-tap-highlight-color: transparent; }
+html.edge-on #motionBtn.has { display: inline-flex; align-items: center; gap: 6px; }
+#motionBtn svg { width: 15px; height: 15px; flex: none; }
+#motionBtn.on svg { animation: phLook 2.6s ease-in-out infinite; }
+@keyframes phLook { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+@keyframes grNudge { 0%, 100% { transform: translateX(-2.4px); } 50% { transform: translateX(2.4px); } }
+.gh { animation: grNudge 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .gh, #motionBtn.on svg, #introTV .itIc svg { animation: none !important; } }
 #motionBtn.on { color: #f2dcee; border-color: rgba(217, 138, 196, 0.85); box-shadow: 0 0 10px rgba(217, 138, 196, 0.4); }
 #motionNote { position: fixed; left: 50%; bottom: calc(130px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 61; max-width: min(86vw, 340px); text-align: center; font: 12px/1.35 'KCPelletierTyped', 'Courier New', monospace; color: #f2dcee; background: rgba(20, 12, 24, 0.9); border: 1px solid rgba(217, 138, 196, 0.6); border-radius: 10px; padding: 9px 12px; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
 #motionNote.on { opacity: 1; }
@@ -775,42 +761,34 @@ html.edge-on #motionBtn.has { display: block; }
 #introTV.out { opacity: 0; }
 #introTV .itWel { position: absolute; left: 0; right: 0; top: 13%; opacity: 0; line-height: 1; text-shadow: 0 0 calc(var(--u) * 3) rgba(255, 211, 107, 0.7), 0 calc(var(--u) * 0.5) calc(var(--u) * 1.5) rgba(0, 0, 0, 0.9); }
 #introTV .itWel.go { animation: itWel 2s ease-in-out both; }
-#introTV .itSm { display: block; font: calc(var(--u) * 5.2) 'KCPelletierTyped', 'Courier New', monospace; letter-spacing: 0.12em; color: #ffe9b0; }
+#introTV .itSm { display: block; font: calc(var(--u) * 5.2) 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.12em; color: #ffe9b0; }
 #introTV .itBig { display: block; margin-top: calc(var(--u) * 1.5); font-size: calc(var(--u) * 13); letter-spacing: 0.01em; white-space: nowrap; }
 #introTV .itFit { display: inline-block; white-space: nowrap; }
 @keyframes itWel { 0% { opacity: 0; transform: translateY(calc(var(--u) * -1.5)); } 22% { opacity: 1; transform: none; } 72% { opacity: 1; } 100% { opacity: 0; } }
 #introTV .itSel { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; padding: 4% 0 6%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; opacity: 0; transition: opacity 0.6s; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) 40%); }
 #introTV .itSel.on { opacity: 1; }
-#introTV .itLbl { font: calc(var(--u) * 4.2) 'KCPelletierTyped', 'Courier New', monospace; letter-spacing: 0.14em; color: #bcd8ff; text-shadow: 0 0 calc(var(--u) * 2) rgba(0, 0, 0, 0.9); margin-bottom: calc(var(--u) * 1.8); }
-#introTV .itBtn { display: block; pointer-events: none; width: 68%; margin: 0 auto calc(var(--u) * 2); padding: calc(var(--u) * 1.3) 0 calc(var(--u) * 1.2); background: rgba(7, 11, 28, 0.62); border: calc(var(--u) * 0.6) solid #ffd36b; border-radius: calc(var(--u) * 2.4); color: #ffd36b; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; box-shadow: 0 0 calc(var(--u) * 2.5) rgba(255, 211, 107, 0.35); }
+#introTV .itLbl { font: calc(var(--u) * 4.6) 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.14em; color: #bcd8ff; text-shadow: 0 0 calc(var(--u) * 2) rgba(0, 0, 0, 0.9); margin-bottom: calc(var(--u) * 1.8); }
+#introTV .itBtn { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 2.4); pointer-events: none; width: 68%; margin: 0 auto calc(var(--u) * 2); padding: calc(var(--u) * 1.3) 0 calc(var(--u) * 1.2); background: rgba(7, 11, 28, 0.62); border: calc(var(--u) * 0.6) solid #ffd36b; border-radius: calc(var(--u) * 2.4); color: #ffd36b; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; box-shadow: 0 0 calc(var(--u) * 2.5) rgba(255, 211, 107, 0.35); }
 #introTV .itSel.on .itBtn { pointer-events: auto; }
 #introTV .itSel.busy .itBtn { pointer-events: none; opacity: 0.55; }
 #introTV .itBtn b { display: block; font-weight: normal; font-size: calc(var(--u) * 6); letter-spacing: 0.02em; line-height: 1.05; white-space: nowrap; }
-#introTV .itBtn i { display: block; font: calc(var(--u) * 3.4) 'KCPelletierTyped', 'Courier New', monospace; font-style: normal; color: #bcd8ff; margin-top: calc(var(--u) * 0.6); }
+#introTV .itBtn i { display: block; font: calc(var(--u) * 3.8) 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.06em; font-style: normal; color: #bcd8ff; margin-top: calc(var(--u) * 0.6); }
 #introTV .itBtn:active { background: rgba(255, 211, 107, 0.25); }
+#introTV .itIc { flex: none; width: calc(var(--u) * 10.5); height: calc(var(--u) * 10.5); color: #ffd36b; }
+#introTV .itIc svg { display: block; width: 100%; height: 100%; }
+#introTV .itIc.gr { width: calc(var(--u) * 13.5); }
+#introTV .itIc.ph svg { animation: phLook 2.6s ease-in-out infinite; }
+#introTV .itTx { display: block; text-align: center; }
 #introTV .itFx { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.3) 100%); }
-@media (prefers-reduced-motion: no-preference) { .edge .txt { animation: neonFlick 7s infinite; } .edge-r .txt { animation-delay: -3.3s; } }
-@keyframes neonFlick { 0%, 17%, 19%, 55%, 57%, 100% { opacity: 1; } 18% { opacity: 0.55; } 56% { opacity: 0.7; } }
-@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-.edge { width: auto; top: 42%; padding: 9px 14px 6px; gap: 1px; border-radius: 14px; background: rgba(12, 6, 14, 0.42); justify-content: flex-start; font-family: 'KCStrikerSans', 'Arial Black', sans-serif; }
-.edge-l { left: 34px; }
-.edge-r { right: 34px; }
-.edge::before, .edge::after { display: block; }
-.edge::before { width: 30px; }
-.edge-l::before { left: -31.5px; }
-.edge-l::after { left: -34.5px; }
-.edge-r::before { right: -31.5px; }
-.edge-r::after { right: -34.5px; }
-.edge .arr { display: none; }
-.edge .w-full { display: inline; }
-.edge .w-short { display: none; }
-.edge .txt { writing-mode: horizontal-tb; text-orientation: mixed; transform: none; white-space: normal; text-align: center; width: min-content; font-size: clamp(0.95rem, 1.55vw, 1.3rem); line-height: 1.05; letter-spacing: 2.5px; }
-.edge-l .txt { transform: none; }
-.edge .neon-arrow { display: block; width: 64px; height: 57px; fill: none; stroke: #f6e4f1; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px rgba(var(--neon-rgb), 0.9)) drop-shadow(0 0 7px rgba(var(--neon-rgb), 0.7)) drop-shadow(0 0 14px rgba(var(--neon-rgb), 0.4)); }
-.edge-r .neon-arrow { stroke: #e4f6fa; align-self: flex-start; }
-.edge-l .neon-arrow { align-self: flex-end; }
-@media (prefers-reduced-motion: no-preference) { .edge .neon-arrow { animation: neonFlick 7s infinite; } .edge-r .neon-arrow { animation-delay: -3.3s; } }
-}
+#lookHint { position: absolute; left: 50%; bottom: 13%; z-index: 5; transform: translate(-50%, 8px); pointer-events: none; opacity: 0; transition: opacity 0.7s, transform 0.7s; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font: 14px/1 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.12em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.5)); }
+#lookHint.on { opacity: 0.92; transform: translate(-50%, 0); }
+#lookHint svg { width: 86px; height: 58px; color: #ffe9b0; }
+.lkChev { position: absolute; top: 40%; width: 16px; height: 62px; margin-top: -31px; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 0.6s; color: #fff; }
+.lkChev.l { left: 3px; }
+.lkChev.r { right: 3px; transform: scaleX(-1); }
+.lkChev.show { opacity: 1; }
+.lkChev svg { display: block; width: 100%; height: 100%; opacity: 0.2; transition: opacity 0.6s, filter 0.6s; }
+.lkChev.glow svg { opacity: 0.7; filter: drop-shadow(0 0 7px rgba(255, 233, 176, 0.95)); }
 </style>
 <script>
 /* v10: every load, refresh or return starts at the very top (no remembered scroll spot, no #section jump) */
@@ -2171,19 +2149,24 @@ function makeDesk(el) {
      Ways to turn: drag, the mouse at the edge of the picture (faster at the very edge), the left / right arrow keys, or the phone's own motion.
      Nothing here touches the other pages. Easy edit values are in CONFIG (bg360, bgBlur, lookArc, gateSeconds). */
   const DEG = Math.PI / 180, Y_AXIS = new THREE.Vector3(0, 1, 0);
+  ['pointerdown', 'keydown'].forEach(nm => window.addEventListener(nm, () => { PK.act = performance.now(); }, true));   /* v38: any tap or key on the page (desk toys, TV, menus...) counts as the visitor being busy: hints wait for a quiet moment */
+  const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10.4 18.6h3.2"/><path d="M3.6 8.5q-1.4 3.5 0 7M20.4 8.5q1.4 3.5 0 7"/></svg>';   /* v37: a phone, turning a little left and right */
+  const ICON_GRAB = '<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g class="gh"><path d="M11.5 13.4v-2a1.5 1.5 0 0 1 3 0V10a1.5 1.5 0 0 1 3 0v.3a1.5 1.5 0 0 1 3 0v.7a1.5 1.5 0 0 1 3 0v4.6c0 3.3-2.1 5.4-5.1 5.4h-1.5c-2.3 0-3.6-1-4.7-2.6l-2.3-3.2a1.4 1.4 0 0 1 2.3-1.6l1.3 1.2z"/></g><path d="M6 8.5l-3.6 4.5L6 17.5M28 8.5l3.6 4.5-3.6 4.5"/></svg>';   /* v37: a grabbing hand with arrows either side */
+  const PK = { next: Infinity, t0: 0, dir: 1, n: 0, looked: false, act: 0, hintAt: 0, hintOn: false, hintDone: false, chev: '' };   /* v37: the classic-mode hints: a slow, slight sway every few seconds, the first-time "drag to look around" note, and the edge chevrons */
   const LK = { act: 0, yaw: 0, drag: 0, dragP: 0, gyro: 0, peek: 0, pitch: 0, gpitch: 0, vel: 0, hx: 0, hot: false, dn: null, keys: 0, last: 0, dirty: true, stT: 0 };
   v.look = LK;   /* (open to the page, so the look can be read or set from the console) */
   const ARC_MAX = (CONFIG.lookArc || 80) * DEG;   /* the farthest you can ever look */
   let ARC = ARC_MAX, ARC_R = ARC_MAX;             /* (ARC: how far left you can turn, to the Dojo. ARC_R: how far right, to the egg past the Store. Both shrink on screens where the things sit closer.) */
   const clampArc = a => Math.max(-ARC_R, Math.min(ARC, a));
-  const lookOk = () => intro.phase === 'done' && !intro.busy && !menuOn && !v.tvT && !v.navigated;
+  const dClamp = d => Math.max(-ARC_R - LK.gyro, Math.min(ARC - LK.gyro, d));   /* v37: the dragged part may go as far as needed so that (drag + phone turn) can reach either end, whichever way you were looking first */
+  const lookOk = () => intro.phase === 'done' && !intro.busy && !v.navigated && !(v.tvT && v.tvMode === 'start');   /* v39: the NEW GAME / CANCEL screen no longer blocks looking around; only a real NEW GAME does */
   /* Things that stand on their own, off to the sides of the desk, on a ring around the camera. Left: mailbox + contact card, the painting, the Dojo. Right: the gift bag, the Store.
      On wide screens the first ones sit near the edges of the picture (so they are in view straight away); on phones they sit just out of view, a small turn away. */
   const stG = { dojo: new THREE.Group(), store: new THREE.Group() };   /* the two stand-in rooms (built a moment after the intro, so the first load stays light) */
   const satL = new THREE.Group(), satP = new THREE.Group(), satR = new THREE.Group(), satE = new THREE.Group();
-  [stG.dojo, stG.store, satL, satP, satR, satE].forEach(g => stage.add(g));
+  [stG.dojo, stG.store, satL, satR, satE].forEach(g => stage.add(g));
   const SATS = [   /* side: 1 = left, -1 = right. step: 1 = nearest to the desk, 2 = next, 3 = the stand-in rooms, 4 = past the Store. y = how far the group is lifted. rk = how close to the camera its ring is (under 1 = nearer, so it stands on the floor in front of the desk) */
-    { g: satL, side: 1, step: 1, y: 1.0, rk: 0.8 }, { g: satP, side: 1, step: 2, y: 0.2 }, { g: stG.dojo, side: 1, step: 3, y: 0 },
+    { g: satL, side: 1, step: 1, y: 1.0, rk: 0.8 }, { g: stG.dojo, side: 1, step: 3, y: 0 },
     { g: satR, side: -1, step: 1, y: 0.8, rk: 0.9, da: 0.07 }, { g: stG.store, side: -1, step: 3, y: 0 }, { g: satE, side: -1, step: 4, y: 0, rk: 1.08 }
   ];
   const ring = { a1: 0.3, hh: 0.4 };
@@ -2200,7 +2183,7 @@ function makeDesk(el) {
   let stBuilt = false;
 
   /* ---- the room picture: a 360 photo on the inside of a big ball around the camera, softened with a box blur (ctx.filter does not work on Safari) ---- */
-  const PANO = { mesh: null }, PANO_YAW = -0.4, PANO_DIM = 0x9a8f8a, BG_FOV = 66, BG_DOWN = 0.3, BG_GAIN = 1.3;   /* v33: a shallower room (less bowl-shaped), turning slower, with the seam of the picture pushed round behind you */   /* BG_GAIN: the room turns this much faster than the view, because its own camera is much wider (a plain 1:1 turn made the room crawl while the table flew past) */
+  const PANO = { mesh: null }, PANO_YAW = -0.8, PANO_DIM = 0x9a8f8a, BG_FOV = 66, BG_DOWN = 0.3, BG_GAIN = 1.56;   /* v33: a shallower room (less bowl-shaped), turning slower, with the seam of the picture pushed round behind you */   /* BG_GAIN: the room turns this much faster than the view, because its own camera is much wider (a plain 1:1 turn made the room crawl while the table flew past) */
   const bgScene = new THREE.Scene(), bgCam = new THREE.PerspectiveCamera(BG_FOV, 1.6, 0.5, 100);   /* the room has its own, wider camera, so it shows more of the room (and less blow-up) than the desk camera would */
   bgCam.rotation.order = 'YXZ';
   function boxBlur(g, W, H, R) {
@@ -2262,8 +2245,8 @@ function makeDesk(el) {
     const dtp = Math.min(0.5, Math.max(0, (tn - (MO.base.t || tn)) / 1000)); MO.base.t = tn;
     MO.base.pit += (pit - MO.base.pit) * (1 - Math.exp(-dtp / 2.5));   /* v33: the up / down "straight ahead" follows how you are sitting or lying, so looking up never gets stuck wanting you to look back down */
     let dy = yaw - MO.base.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
-    const rw = dy * 1.1, g = clampArc(rw), stp = rw - (MO.pg == null ? rw : MO.pg);   /* rw: how far the phone says to turn (before any limit) */
-    if (rw !== g) MO.base.yaw += (rw - g) / 1.1;   /* v36: turning the phone past an end never banks extra: "straight ahead" is pulled along, so turning back moves the view at once */
+    const rw = dy * 1.0, g = clampArc(rw), stp = rw - (MO.pg == null ? rw : MO.pg);   /* rw: how far the phone says to turn (before any limit) */
+    if (rw !== g) MO.base.yaw += (rw - g) / 1.0;   /* v36: turning the phone past an end never banks extra: "straight ahead" is pulled along, so turning back moves the view at once */
     MO.pg = g; LK.gyro = g;
     if (!LK.dn) {   /* v36: a dragged-in offset and the phone's turn share one range: turning the phone the other way first uses the offset up (so the far side is always reachable), and nothing is ever stuck past an end */
       if (LK.drag * stp < 0 && Math.abs(stp) > 0.002) LK.drag -= Math.sign(LK.drag) * Math.min(Math.abs(LK.drag), Math.abs(stp));
@@ -2277,9 +2260,9 @@ function makeDesk(el) {
   let mNoteT = 0;
   function motionNote(t) { mNote.textContent = t; mNote.classList.add('on'); clearTimeout(mNoteT); mNoteT = setTimeout(() => mNote.classList.remove('on'), 5200); }
   const vRow = document.getElementById('rackView'), vSw = document.getElementById('viewSw');
-  function syncBtn() { mBtn.textContent = MO.on ? 'TILT: ON' : 'TILT: OFF'; mBtn.classList.toggle('on', MO.on); if (v.vrDraw) v.vrDraw(); if (vRow) { vRow.classList.toggle('vr-on', MO.on); vSw.setAttribute('aria-checked', MO.on ? 'true' : 'false'); } }
+  function syncBtn() { mBtn.innerHTML = ICON_PHONE + '<span>' + (MO.on ? 'VR: on' : 'VR: off') + '</span>'; mBtn.classList.toggle('on', MO.on); if (v.vrDraw) v.vrDraw(); if (vRow) { vRow.classList.toggle('vr-on', MO.on); vSw.setAttribute('aria-checked', MO.on ? 'true' : 'false'); } }
   function motionStart() { if (MO.on) return; MO.on = true; MO.base = null; MO.seen = false; window.addEventListener('deviceorientation', onOrient, true); syncBtn(); }
-  function motionStop() { MO.on = false; window.removeEventListener('deviceorientation', onOrient, true); LK.gyro = 0; LK.gpitch = 0; syncBtn(); }
+  function motionStop() { MO.on = false; if (PK.next === Infinity) { PK.act = performance.now(); PK.next = PK.act + 3000; } window.removeEventListener('deviceorientation', onOrient, true); LK.gyro = 0; LK.gpitch = 0; syncBtn(); }
   function motionAsk() {   /* must be called straight from a tap on iPhone / iPad */
     if (!needsAsk) { motionStart(); return Promise.resolve('granted'); }
     let p; try { p = DeviceOrientationEvent.requestPermission(); } catch (x) { return Promise.resolve('error'); }
@@ -2349,7 +2332,7 @@ function makeDesk(el) {
       el.style.cursor = 'grabbing';
     }
     const now = performance.now(), dy = (e.clientX - d.lx) * lookRadPerPx(), dt = Math.max(8, now - d.lt);
-    LK.drag = clampArc(LK.drag + dy);
+    LK.drag = dClamp(LK.drag + dy);
     LK.dragP = Math.max(-0.05, Math.min(0.05, LK.dragP + (e.clientY - d.ly) * lookRadPerPx() * 0.2));   /* v33: dragging up and down tilts the view a little too (also in VR mode, where drag and tilt work together) */
     d.v = d.v * 0.6 + (dy / dt * 1000) * 0.4;
     d.lx = e.clientX; d.ly = e.clientY; d.lt = now; hoverGroup = null;
@@ -2359,7 +2342,35 @@ function makeDesk(el) {
     const d = LK.dn; LK.dn = null;
     if (d && d.on) { LK.vel = REDUCE ? 0 : Math.max(-3, Math.min(3, d.v)); el.style.cursor = 'default'; }
   }
-  const peekAt = gt => { const k = gt / 1.5; return k > 0 && k < 1 ? Math.sin(k * Math.PI * 2) * Math.sin(k * Math.PI) * 0.07 : 0; };   /* v32: one very slight left-and-right nudge after the page has loaded (classic only), about 3 degrees */
+  const lkHint = document.createElement('div'); lkHint.id = 'lookHint'; lkHint.innerHTML = ICON_GRAB + '<span>drag to look around</span>'; el.appendChild(lkHint);
+  const lkChev = ['l', 'r'].map(sd => { const d = document.createElement('div'); d.className = 'lkChev ' + sd; d.innerHTML = '<svg viewBox="0 0 20 80" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4L4 40l12 36"/></svg>'; el.appendChild(d); return d; });
+  function lookHints(now, classic) {   /* v38: classic only. Hints only while the visitor is idle (not poking the desk), spaced further apart each time, and never again once they have looked around at all */
+    const busyNow = (LK.dn && LK.dn.on) || LK.keys || LK.hot_edge || Math.abs(LK.vel) > 0.02;
+    if (busyNow || Math.abs(LK.drag) > 0.01) PK.looked = true;
+    const lastAct = Math.max(LK.act, PK.act), idle = !busyNow && now - lastAct > 3500, live = classic && !PK.looked;
+    let pk = 0;
+    if (live && now > PK.next) {
+      if (PK.t0) {
+        const k = (now - PK.t0) / 2400;
+        if (!idle) PK.t0 = 0;   /* interrupted: wait for the next quiet moment */
+        else if (k >= 1) { PK.t0 = 0; PK.n++; PK.next = now + Math.min(45000, 10000 * Math.pow(1.7, PK.n - 1)); }   /* about 10 s, 17 s, 29 s, then 45 s */
+        else pk = PK.dir * Math.pow(Math.sin(k * Math.PI), 2) * (PK.n === 0 ? 0.04 : 0.024);
+      } else if (idle) {
+        PK.t0 = now; PK.dir = -PK.dir;
+        if (!PK.hintDone) { PK.hintDone = PK.hintOn = true; PK.hintAt = now; lkHint.classList.add('on'); }   /* the grab-hand note comes once, with the first nudge */
+      }
+    } else if (PK.t0) PK.t0 = 0;
+    if (PK.hintOn && (!live || busyNow || lastAct > PK.hintAt || now > PK.hintAt + 4800)) { PK.hintOn = false; lkHint.classList.remove('on'); }
+    const sl = classic && !intro.busy ? (LK.yaw > ARC - 0.05 ? 'r' : '') + (LK.yaw < -ARC_R + 0.05 ? 'l' : '') : 'x';   /* (no chevron on the side that has run out of room; the left one is the one that turns you left) */
+    const gl = PK.hintOn || (PK.t0 && PK.dir > 0) ? 'L' : '', gr = PK.hintOn || (PK.t0 && PK.dir < 0) ? 'R' : '';
+    const key = sl + '|' + gl + gr;
+    if (key !== PK.chev) {
+      PK.chev = key;
+      lkChev[0].classList.toggle('show', sl !== 'x' && !sl.includes('r')); lkChev[1].classList.toggle('show', sl !== 'x' && !sl.includes('l'));
+      lkChev[0].classList.toggle('glow', !!gl); lkChev[1].classList.toggle('glow', !!gr);
+    }
+    return pk;
+  }
   let lookWas = false;
   const SNAP_ON = !(window.matchMedia && matchMedia('(pointer: coarse)').matches);   /* computers only: on a phone the drag is easy to control, so no snapping */
   function lookTick(now) {
@@ -2370,17 +2381,17 @@ function makeDesk(el) {
     if (okNow) {
       if (!LK.dn && SNAP_ON && now - LK.act > 2500 && Math.abs(LK.drag) < 0.22 && Math.abs(LK.dragP) > 0.001) LK.dragP -= LK.dragP * (1 - Math.exp(-dt * 1.6));   /* (computers: the up / down tilt settles back too, near the desk) */
       if (!LK.dn) {
-        if (Math.abs(LK.vel) > 0.01) { LK.drag = clampArc(LK.drag + LK.vel * dt); LK.vel *= Math.exp(-3.2 * dt); } else LK.vel = 0;
+        if (Math.abs(LK.vel) > 0.01) { LK.drag = dClamp(LK.drag + LK.vel * dt); LK.vel *= Math.exp(-3.2 * dt); } else LK.vel = 0;
         let sp = LK.keys * 0.65;
         LK.hot_edge = false;
         if (LK.hot && !REDUCE) { const a = Math.abs(LK.hx); if (a > 0.72) LK.hot_edge = true; if (a > 0.72) sp -= Math.sign(LK.hx) * 0.55 * Math.pow((a - 0.72) / 0.28, 2); }   /* slow at first, quicker toward the very edge */
-        if (sp) LK.drag = clampArc(LK.drag + sp * dt);
+        if (sp) LK.drag = dClamp(LK.drag + sp * dt);
         else if (SNAP_ON && Math.abs(LK.vel) < 0.02 && !LK.hot_edge && now - LK.act > 2500 && Math.abs(LK.drag) < 0.22 && Math.abs(LK.drag) > 0.0008) LK.drag -= LK.drag * (1 - Math.exp(-dt * 1.6));   /* a few seconds of nothing, and nearly centered on the desk: glide the rest of the way (not when you are over by the Dojo or the Store) */
       }
       if (!stBuilt) { if (!LK.stT) LK.stT = now; if (now - LK.stT > 700) buildStations(); }
     } else LK.vel = 0;
-    if (intro.peekT && (LK.dn || LK.keys || LK.hot_edge || Math.abs(LK.drag) > 0.01 || now - intro.peekT > 1700)) intro.peekT = 0;   /* (anything the visitor does cancels it) */
-    LK.peek = intro.peekT && now > intro.peekT ? peekAt((now - intro.peekT) / 1000) : 0;
+    LK.peek = lookHints(now, okNow && !MO.on);
+    if (CANDLE.flame && stG.dojo.visible && !REDUCE) { const fl = 1 + Math.sin(now * 0.021) * 0.08 + Math.sin(now * 0.057) * 0.06 + Math.sin(now * 0.0113) * 0.05; CANDLE.flame.scale.set(0.75 / Math.sqrt(fl), 1.6 * fl, 0.75 / Math.sqrt(fl)); CANDLE.glow.material.opacity = 0.75 + (fl - 1) * 1.4; CANDLE.pool.material.opacity = 0.3 + (fl - 1) * 0.8; }   /* v39: the little candle flicker */
     const tgt = intro.busy ? 0 : clampArc(LK.drag + LK.gyro + LK.peek), tp = intro.busy ? 0 : Math.max(-0.06, Math.min(0.06, LK.dragP + LK.gpitch)), k = 1 - Math.exp(-dt * 12);
     const y1 = LK.yaw + (tgt - LK.yaw) * k, p1 = LK.pitch + (tp - LK.pitch) * k;
     if (Math.abs(y1 - LK.yaw) > 1e-5 || Math.abs(p1 - LK.pitch) > 1e-5 || LK.dirty) { LK.yaw = y1; LK.pitch = p1; LK.dirty = false; v.applyLook(); }
@@ -2401,7 +2412,7 @@ function makeDesk(el) {
   function cyl(rt, rb, h, mat, x, y, z, par, seg) { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 14), mat); m.position.set(x, y, z); (par || stage).add(m); return m; }
   function buildStoreStation() {   /* a plain table with one white tee, one record and one CD, under a sign */
     const g = stG.store;
-    const topM = new THREE.MeshStandardMaterial({ map: wood, roughness: 0.75 }), sideM = std(0x47291a, 0.8), legM = std(0x573822, 0.75);
+    const topM = std(0x1d1d20, 0.5, 0.08), sideM = std(0x151517, 0.6, 0.05), legM = std(0x19191b, 0.6, 0.05);   /* v39: dark dark gray, not wood */
     const top = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.16, 2.8), [sideM, sideM, topM, sideM, sideM, sideM]); top.position.y = -0.08; g.add(top);
     [[-2.15, -1.1], [2.15, -1.1], [-2.15, 1.1], [2.15, 1.1]].forEach(p => box(0.22, -0.16 - FLOOR, 0.22, legM, p[0], (FLOOR - 0.16) / 2, p[1], g));
     const sh = blob(6.0, 3.6, 0, 0, 0.7, g); sh.position.y = FLOOR + 0.004;
@@ -2421,8 +2432,7 @@ function makeDesk(el) {
     const cvTop = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 }); if (boardTop.map) { cvTop.map = boardTop.map; cvTop.color.setHex(0xe0e0e0); }
     const cvSide = std(0xf4f1ea, 0.6);
     const cover = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.03, 1.7), [cvSide, cvSide, cvTop, cvSide, cvSide, cvSide]); cover.position.set(0.75, 0.015, -0.5); cover.rotation.y = -0.1; g.add(cover);
-    const vc = new THREE.MeshStandardMaterial({ map: vinylCreamTex, color: 0xc4c4c4, roughness: 0.35, metalness: 0.1 });
-    const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.035, 56), [std(0xb8a878, 0.5), vc, vc]); rec.position.set(1.45, 0.06, 0.45); g.add(rec);
+    const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.035, 56), [vinSide, vCap, vCap]);   /* v37: the same black record with the new label as on the desk */ rec.position.set(1.45, 0.06, 0.45); g.add(rec);
     /* the CD in its clear case */
     const cdG2 = new THREE.Group(); cdG2.position.set(0.1, 0.06, 0.9); cdG2.rotation.set(-Math.PI / 2, 0, 0.1); g.add(cdG2);
     const cdM2 = new THREE.MeshStandardMaterial({ map: bagCdTex, roughness: 0.3, metalness: 0.1, emissive: 0x808286, emissiveMap: bagCdTex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });
@@ -2431,12 +2441,13 @@ function makeDesk(el) {
     cdG2.add(new THREE.Mesh(new THREE.BoxGeometry(1.14, 1.02, 0.1), new THREE.MeshStandardMaterial({ color: 0xdff3f7, transparent: true, opacity: 0.2, roughness: 0.08, depthWrite: false })));
     new THREE.TextureLoader().load('/images/cd.png', tex => { tex.anisotropy = 4; const a2 = tex.image && tex.image.height ? tex.image.width / tex.image.height : 1; cdDisc2.geometry = new THREE.PlaneGeometry(0.94 * Math.min(1, a2), 0.94 / Math.max(1, a2)); cdM2.map = tex; cdM2.emissiveMap = tex; cdM2.needsUpdate = true; }, undefined, () => {});
     /* the sign on two posts */
-    const postM = std(0x573822, 0.7);
+    const postM = std(0x19191b, 0.55, 0.1);
     [-1.9, 1.9].forEach(x => cyl(0.07, 0.07, 4.95, postM, x, FLOOR + 2.475, -1.2, g, 10)); box(4.0, 0.08, 0.08, postM, 0, 3.6, -1.2, g);
     [-1.5, 1.5].forEach(x => cyl(0.02, 0.02, 0.45, postM, x, 3.35, -1.2, g, 6));
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.5), new THREE.MeshBasicMaterial({ map: signTex(512, 214, 'MERCH', 'visit the store', '#d98ac4', 40) })); sign.position.set(0, 2.65, -1.15); noHit(sign); g.add(sign);
     hitBox(5.2, 5.4, 3.2, 0, 1.2, 0, 'stStore', g);
   }
+  const CANDLE = { flame: null, glow: null, pool: null };   /* v39 */
   function buildDojoStation() {   /* the singing bowl (moved here from the TV) and the rolled yoga mat from the Dojo page, under a sign */
     const g = stG.dojo;
     const matRoot = new THREE.Group(); matRoot.position.set(1.55, FLOOR, 0.45); g.add(matRoot);
@@ -2461,11 +2472,33 @@ function makeDesk(el) {
     bandTex.wrapS = THREE.RepeatWrapping; bandTex.offset.x = 0.43;
     const band = new THREE.Mesh(new THREE.CylinderGeometry(MR + 0.02, MR + 0.02, BAND_L, 40, 1, true), new THREE.MeshStandardMaterial({ map: bandTex, roughness: 0.8, side: THREE.DoubleSide })); band.rotation.z = Math.PI / 2; band.position.y = MR; matG.add(band);
     const mb = blob(3.8, 1.8, 1.55, 0.45, 0.6, g); mb.position.y = FLOOR + 0.004;
-    const postM = std(0x573822, 0.7);
-    [-2.5, 2.5].forEach(x => cyl(0.07, 0.07, 5.4, postM, x, FLOOR + 2.7, -1.4, g, 10)); box(5.2, 0.08, 0.08, postM, 0, 4.05, -1.4, g);
-    [-1.7, 1.7].forEach(x => cyl(0.02, 0.02, 0.45, postM, x, 3.8, -1.4, g, 6));
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.8), new THREE.MeshBasicMaterial({ map: signTex(512, 220, 'DOJO', 'breathe / move', '#7fc9d6', 50) })); sign.position.set(0, 3.0, -1.35); noHit(sign); g.add(sign);
-    hitBox(6.0, 5.6, 3.4, 0, 1.4, 0.1, 'stDojo', g);
+    /* v37: a bamboo stand, shorter than before (canes with a dark joint every so often) */
+    const bamBase = mkTex(64, 256, (c, w, h) => {
+      const gr = c.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#8d9140'); gr.addColorStop(0.35, '#c4c26a'); gr.addColorStop(0.7, '#a6a850'); gr.addColorStop(1, '#7a7e36'); c.fillStyle = gr; c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 14; i++) { c.fillStyle = 'rgba(70,72,20,0.12)'; c.fillRect(Math.random() * w, Math.random() * h, 1.5, 10 + Math.random() * 40); }
+      c.fillStyle = '#5d5f24'; c.fillRect(0, 0, w, 9); c.fillStyle = '#d6d58a'; c.fillRect(0, 9, w, 3); c.fillStyle = '#4b4d1c'; c.fillRect(0, h - 3, w, 3);
+    });
+    bamBase.wrapS = bamBase.wrapT = THREE.RepeatWrapping;
+    const bamMat = ry => { const t = bamBase.clone(); t.needsUpdate = true; t.repeat.set(1, ry); return new THREE.MeshStandardMaterial({ map: t, roughness: 0.55 }); };
+    const PH = 4.1, TOPY = FLOOR + PH;
+    [-2.5, 2.5].forEach(x => cyl(0.1, 0.11, PH, bamMat(PH / 1.1), x, FLOOR + PH / 2, -1.4, g, 12));
+    const bar = cyl(0.085, 0.085, 5.4, bamMat(5.4 / 1.1), 0, TOPY, -1.4, g, 12); bar.rotation.z = Math.PI / 2;
+    [-1.7, 1.7].forEach(x => cyl(0.02, 0.02, 0.45, std(0x6f7332, 0.7), x, TOPY - 0.3, -1.4, g, 6));
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.8), new THREE.MeshBasicMaterial({ map: signTex(512, 220, 'DOJO', 'breathe / move', '#7fc9d6', 50) })); sign.position.set(0, TOPY - 1.05, -1.35); noHit(sign); g.add(sign);
+    hitBox(6.0, 4.6, 3.4, 0, 0.95, 0.1, 'stDojo', g);
+    /* v39: a small candle on the floor, left of the bowl */
+    const cg = new THREE.Group(); cg.position.set(-2.45, FLOOR, 0.75); g.add(cg);
+    const dish = cyl(0.3, 0.26, 0.05, std(0xcf9d3e, 0.4, 0.5), 0, 0.025, 0, cg, 24);
+    cyl(0.17, 0.17, 0.5, std(0xf1e6cf, 0.6), 0, 0.3, 0, cg, 20);
+    cyl(0.17, 0.15, 0.03, std(0xdccfb4, 0.6), 0, 0.555, 0, cg, 20);   /* a slightly melted top */
+    cyl(0.012, 0.012, 0.09, std(0x2a2118, 0.9), 0, 0.6, 0, cg, 6);
+    const flame = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffd27a })); flame.scale.set(0.75, 1.6, 0.75); flame.position.y = 0.72; cg.add(flame);
+    const gc = document.createElement('canvas'); gc.width = gc.height = 64; const gx = gc.getContext('2d'), gr = gx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(255,200,110,0.9)'); gr.addColorStop(0.35, 'rgba(255,160,70,0.35)'); gr.addColorStop(1, 'rgba(255,140,50,0)'); gx.fillStyle = gr; gx.fillRect(0, 0, 64, 64);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })); glow.scale.set(1.5, 1.5, 1); glow.position.y = 0.76; cg.add(glow);
+    const pool = new THREE.Mesh(new THREE.CircleGeometry(0.95, 28), new THREE.MeshBasicMaterial({ map: glow.material.map, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.35 })); pool.rotation.x = -Math.PI / 2; pool.position.y = 0.01; cg.add(pool);
+    [dish, flame, glow, pool].forEach(noHit);
+    CANDLE.flame = flame; CANDLE.glow = glow; CANDLE.pool = pool;
   }
   function buildStations() {
     if (stBuilt) return; stBuilt = true;
@@ -2484,8 +2517,8 @@ function makeDesk(el) {
     const b = document.createElement('div'); b.id = 'introTV';
     b.innerHTML = '<div class="itWel"><span class="itSm">welcome to</span><span class="itBig"><span class="itFit">FEARJOY</span></span></div>' +
       '<div class="itSel"><div class="itLbl">site style:</div>' +
-      '<button type="button" class="itBtn" data-m="classic"><b><span class="itFit">CLASSIC</span></b><i>(drag to look)</i></button>' +
-      '<button type="button" class="itBtn" data-m="vr"><b><span class="itFit">VR</span></b><i>(allow motion)</i></button></div>' +
+      '<button type="button" class="itBtn" data-m="classic"><span class="itIc gr">' + ICON_GRAB + '</span><span class="itTx"><b><span class="itFit">CLASSIC</span></b><i>(drag to look)</i></span></button>' +
+      '<button type="button" class="itBtn" data-m="vr"><span class="itIc ph">' + ICON_PHONE + '</span><span class="itTx"><b><span class="itFit">VR</span></b><i>(allow motion)</i></span></button></div>' +
       '<div class="itFx"></div>';
     el.appendChild(b);
     IU.box = b; IU.wel = b.querySelector('.itWel'); IU.sel = b.querySelector('.itSel');
@@ -2514,7 +2547,7 @@ function makeDesk(el) {
     if (!IU.box) return;
     const W = parseFloat(IU.box.style.width) || 300;
     IU.box.querySelectorAll('.itBig, .itBtn b').forEach(n => {
-      const lim = n.classList.contains('itBig') ? W * 0.9 : W * 0.68 * 0.84, sp = n.firstElementChild;
+      const lim = n.classList.contains('itBig') ? W * 0.9 : W * 0.68 * 0.56, sp = n.firstElementChild;
       if (!sp) return;
       n.style.fontSize = '';
       const w = sp.getBoundingClientRect().width, fs = parseFloat(getComputedStyle(n).fontSize);
@@ -2692,11 +2725,11 @@ function makeDesk(el) {
   const panelBack = new THREE.Mesh(roundedScreenGeo(0.33, 1.28, 0.05), std(0x20140c, 0.8));
   panelBack.position.set(PNX, 1.15, 0.478);
   tv.add(panelBack);
-  const spkCv = document.createElement('canvas'); spkCv.width = 256; spkCv.height = 324;
+  const spkCv = document.createElement('canvas'); spkCv.width = 256; spkCv.height = hasSensor ? 190 : 324;   /* v37: shorter, not just smaller, where the VR button sits below it */
   (() => {   /* the speaker grille: a field of little holes */
     const g = spkCv.getContext('2d');
-    g.fillStyle = '#26282b'; g.fillRect(0, 0, 256, 324);
-    for (let y = 16; y < 324; y += 22) for (let x = 16; x < 256; x += 22) {
+    g.fillStyle = '#26282b'; g.fillRect(0, 0, 256, spkCv.height);
+    for (let y = 16; y < spkCv.height; y += 22) for (let x = 16; x < 256; x += 22) {
       g.fillStyle = '#000'; g.beginPath(); g.arc(x, y + 1, 7, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#7b8086'; g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#2b2e31'; g.beginPath(); g.arc(x + 1, y + 1.5, 4.5, 0, Math.PI * 2); g.fill();
@@ -2704,15 +2737,14 @@ function makeDesk(el) {
   })();
   const spkTex = new THREE.CanvasTexture(spkCv); spkTex.anisotropy = 4;
   const spk = new THREE.Group();
-  spk.position.set(PNX, hasSensor ? 1.665 : 1.55, 0.48); if (hasSensor) spk.scale.setScalar(0.62);   /* v32: smaller, to make room for the VR toggle below it */
+  spk.position.set(PNX, hasSensor ? 1.665 : 1.55, 0.48);   /* v32: smaller, to make room for the VR toggle below it */
   tv.add(spk);
-  const spkRim = new THREE.Mesh(roundedSlab(0.27, 0.34, 0.04, 0.045, 0.012), std(0x4a4e53, 0.45, 0.3));
+  const spkRim = new THREE.Mesh(roundedSlab(0.27, hasSensor ? 0.21 : 0.34, 0.04, 0.045, 0.012), std(0x4a4e53, 0.45, 0.3));
   spkRim.position.z = 0.02;
   spk.add(spkRim);
-  const spkFace = new THREE.Mesh(roundedScreenGeo(0.22, 0.29, 0.03), new THREE.MeshStandardMaterial({ map: spkTex, roughness: 0.7 }));
+  const spkFace = new THREE.Mesh(roundedScreenGeo(0.22, hasSensor ? 0.16 : 0.29, 0.03), new THREE.MeshStandardMaterial({ map: spkTex, roughness: 0.7 }));
   spkFace.position.z = 0.0405;
   spk.add(spkFace);
-  const STREAM_FONT = "'ArchivoExpBlack', 'Arial Black', sans-serif";
   const CHANS = [{ dir: 1, y: 1.21 }, { dir: -1, y: 0.954 }];
   const chBtns = [];
   const chDraws = [];
@@ -2849,12 +2881,13 @@ function makeDesk(el) {
     g.fillStyle = lg; g.fillRect(0, 0, w, h);
   });
   barTex.wrapS = barTex.wrapT = THREE.RepeatWrapping;
+  const glassMats = []; let glassOver = false;
   const glassLayer = (map, add, z, order) => {
-    const m = noHit(new THREE.Mesh(scrGeo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })));
+    const m = noHit(new THREE.Mesh(scrGeo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending }))); glassMats.push(m.material);
     m.position.z = z; m.renderOrder = order; screenGrp.add(m);
     return m;
   };
-  glassLayer(scanTex, false, 0.14, 10);
+  glassLayer(scanTex, false, 0.14, 10);   /* (the glass layers are collected in glassMats: see tvTick) */
   const glowM = glassLayer(glowTex, true, 0.15, 11), barM = glassLayer(barTex, true, 0.16, 12);
 
   /* ---------- retro start menu on the TV: click the TV, the picture flattens and pops, then NEW GAME / CANCEL ---------- */
@@ -3288,22 +3321,12 @@ function makeDesk(el) {
   const vinylTex = mkTex(512, 512, drawVinyl);
   vinLabel.onload = () => { vinLabelOk = true; drawVinyl(vinylTex.image.getContext('2d'), 512, 512); vinylTex.needsUpdate = true; };
   vinLabel.src = CONFIG.vinylLabel;
-  const vinylCreamTex = mkTex(256, 256, (g, w, h) => {   /* (the store's record keeps the old cream look for now) */
-    g.fillStyle = '#e6d6a6'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(90,60,30,0.10)'; g.lineWidth = 1;
-    for (let r = 50; r < 126; r += 3) { g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); }
-    g.strokeStyle = 'rgba(82,42,20,0.17)'; g.lineWidth = 1.8;
-    [[57, 1.6], [72, 2.2], [81, 1.5], [99, 2.0], [113, 1.7]].forEach(q => { g.lineWidth = q[1]; g.beginPath(); g.arc(128, 128, q[0], 0, Math.PI * 2); g.stroke(); });
-    g.fillStyle = '#c8442a'; g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#f6ecd0'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center';
-    g.fillText('FEARJOY', 128, 112); g.fillText('THE GAME', 128, 156);
-    g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(128, 128, 5, 0, Math.PI * 2); g.fill();
-  });
   const vinylG = new THREE.Group();
   vinylG.position.set(VX, VT / 2 + 0.002, VZ);
   stage.add(vinylG);
   const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xe0e0e0, roughness: 0.3, metalness: 0.15 });
-  vinylG.add(new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VT, 72), [std(0x121214, 0.4), vCap, vCap]));
+  const vinSide = std(0x121214, 0.4);
+  vinylG.add(new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VT, 72), [vinSide, vCap, vCap]));
   hitBox(VR * 2, VT * 2, VR * 2, 0, 0, 0, 'vinyl', vinylG);
   let vSlide = 0;
   let wigList = null, wigLast = null;   /* hover wiggle: a quick damped yaw shake when the pointer lands on an item */
@@ -3526,6 +3549,7 @@ function makeDesk(el) {
   const RADX = -1.55, RADZ = 0.95;
   satR.add(radio); radio.position.set(RADX, FLOOR, RADZ); radio.rotation.y = 0.15; radio.scale.setScalar(1.05);
   const radBlob = blob(1.9, 0.95, 0, 0, 0.5); satR.add(radBlob); radBlob.position.set(RADX, FLOOR + 0.004, RADZ);
+  satR.add(satP); satP.position.set(RADX / 2 - 0.15, 0, -1.9);   /* v37: the Patreon painting stand stands behind the bag and the radio */
   satE.add(eggG, eggBlob); eggG.position.set(0, FLOOR, 0); eggG.scale.setScalar(1.25); eggBlob.position.set(0, FLOOR + 0.004, 0); eggBlob.scale.setScalar(1.25);   /* v32: the Clemmy G egg sits on the ground past the Store */
   stG.dojo.add(bowlG, bowlBlob); bowlG.position.set(-1.0, FLOOR, 0.45); bowlG.scale.setScalar(1.5); bowlBlob.position.set(-1.0, FLOOR + 0.006, 0.45); bowlBlob.scale.setScalar(1.5);
 
@@ -3541,7 +3565,7 @@ function makeDesk(el) {
 
   /* ---------- coin: lies flat on the desk, real 50/50 ---------- */
   const COIN_ROT_TOP = Math.PI / 2, COIN_ROT_BOT = Math.PI / 2;   /* keeps the text upright on both faces: JOY is turned the other way so it reads upright while the coin spins on its edge and after a sideways flip */
-  const COIN_SCALE = 1.35, COIN_H = 0.03 * COIN_SCALE, COIN_R = 0.3 * COIN_SCALE, CX = 1.45, CZ = 1.7;
+  const COIN_SCALE = 1.35, COIN_H = 0.03 * COIN_SCALE, COIN_R = 0.3 * COIN_SCALE, CX = 2.5, CZ = 2.05;
   const coinRoot = new THREE.Group();
   coinRoot.position.set(CX, COIN_H, CZ);   /* on the table in front of the joystick (not on the game board) */
   stage.add(coinRoot);
@@ -3717,6 +3741,8 @@ function makeDesk(el) {
     tvBlip(() => { showInfoTV(false, kind); if (!info) defScreen(!menuOn && !secret && !lore); });
   }
   function tvTick(now) {   /* called every frame */
+    const over = !!jesse.visible || (!!info && (infoKind === 'ad' || infoKind === 'vinyl'));   /* v37: while a 3D thing floats in front of the picture (Jesse, the record), the glass lines go over it too */
+    if (over !== glassOver) { glassOver = over; glassMats.forEach(m => { m.depthTest = !over; }); }
     if (blip) {
       if (menuOn || v.tvT || lore || secret || info) cancelBlip();
       else {
@@ -4068,7 +4094,7 @@ function makeDesk(el) {
   }
   function finishIntro() {   /* everything has landed and the words have had their time: static, then a random pearl shoot picture */
     intro.phase = 'done'; intro.busy = false; edgeOn();
-    if (!intro.vr && !intro.peeked) { intro.peeked = true; intro.peekT = performance.now() + 900; }   /* v32: classic only: one very slight nudge to the side, after the load */
+    if (!intro.vr && !intro.peeked) { intro.peeked = true; PK.act = performance.now(); PK.next = PK.act + 3000; }   /* v37: three seconds after landing: the drag-to-look note and one very slight nudge, then a slow slight sway every few seconds */   /* v32: classic only: one very slight nudge to the side, after the load */
     ldM.visible = false; defScreen(!menuOn && !secret && !info && !lore);   /* v33: no static and no pearl shoot picture: the video just carries on as the main channel */
   }
   function introTick(now) {
@@ -4378,16 +4404,6 @@ function makeDesk(el) {
   if (window.ResizeObserver) new ResizeObserver(() => v.fit()).observe(el);
   v.fit();
   return v;
-}
-
-/* Clearer translucent die: front faces only, so the pips on the far side no longer show through and hide the top number */
-function makeClearDie(colorId, alpha) {
-  const c = DIE_COLORS.find(x => x.id === colorId) || DIE_COLORS[0];
-  const pip = lum(c.hex) < 140 ? '#ffffff' : '#111111';
-  const mats = FACES.map(n => new THREE.MeshStandardMaterial({
-    map: pipTexture(n, c.hex, pip, alpha), transparent: true, roughness: 0.18, metalness: 0.05
-  }));
-  return new THREE.Mesh(roundedBox(0.46, 0.07, 12), mats);
 }
 
 /* Dichroic glass die: the body color-shifts, the pips are gold. Two meshes: a tinted body and a gold-pip skin on top. */
