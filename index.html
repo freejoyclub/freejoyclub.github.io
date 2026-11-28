@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- HOME (v39) -->
+<!-- HOME (v41) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -2170,13 +2170,32 @@ function makeDesk(el) {
     { g: satR, side: -1, step: 1, y: 0.8, rk: 0.9, da: 0.07 }, { g: stG.store, side: -1, step: 3, y: 0 }, { g: satE, side: -1, step: 4, y: 0, rk: 1.08 }
   ];
   const ring = { a1: 0.3, hh: 0.4 };
+  const ARC_C = { k: '', l: 0.6, r: 0.8 }, EDGE_MARGIN = 0.12;   /* v41: EDGE_MARGIN is in screen units where the whole width is 2 (0.12 = 6% of the width) */
+  const _ac = new THREE.PerspectiveCamera(), _ao = new THREE.Object3D(), _av = new THREE.Vector3();
+  function edgeArcs(aD, aE) {
+    const cam = _ac, vc = v.camera; cam.fov = vc.fov; cam.aspect = vc.aspect; cam.near = vc.near; cam.far = vc.far; cam.updateProjectionMatrix();
+    const r0 = v.base.z - LOOK.z;
+    const pts = (a, rk, list) => { _ao.position.set(-Math.sin(a) * r0 * rk, 0, v.base.z - Math.cos(a) * r0 * rk); _ao.rotation.y = a; _ao.updateMatrixWorld(true); return list.map(p => _ao.localToWorld(new THREE.Vector3(p[0], p[1], p[2]))); };
+    const F = FLOOR, left = pts(aD, 1, [[-2.8, F + 0.1, 0.75], [-2.8, F + 4.1, -1.4], [-2.8, F, -1.4]]);   /* the candle, the top and the foot of the bamboo post */
+    const right = pts(-aD, 1, [[2.5, F, 1.4], [2.5, F + 4.1, -1.2], [2.5, F, -1.2]]).concat(pts(-aE, 1.08, [[0.45, F, 0]]));   /* the Store table and sign posts, then the egg */
+    const edge = (yaw, P, wantMin) => {
+      cam.position.copy(v.base); cam.lookAt(LOOK); cam.rotateOnWorldAxis(Y_AXIS, yaw); cam.updateMatrixWorld(true);
+      let m = wantMin ? 9 : -9; P.forEach(p => { _av.copy(p).project(cam); m = wantMin ? Math.min(m, _av.x) : Math.max(m, _av.x); }); return m;
+    };
+    const solve = (P, wantMin, target) => { let lo = -1.6, hi = 1.6; for (let i = 0; i < 26; i++) { const mid = (lo + hi) / 2; if (edge(mid, P, wantMin) < target) lo = mid; else hi = mid; } return (lo + hi) / 2; };   /* (turning left moves everything right on the screen, so the edge position only grows with the turn) */
+    ARC_C.l = Math.max(0.2, solve(left, true, -1 + EDGE_MARGIN));
+    ARC_C.r = Math.max(0.2, -solve(right, false, 1 - EDGE_MARGIN));
+  }
   function ringCalc() {
     const hh = Math.atan(Math.tan(15 * DEG) * v.camera.aspect);   /* half of the picture's width, as an angle */
     ring.hh = hh; ring.a1 = Math.max(0.32, Math.min(0.46, hh - 0.1));
     const A = [0, 1, 1.5, 2].map(k => ring.a1 * k);   /* v33: evenly spaced: the mailbox and bag are midway to the rooms; the painting is midway between the mailbox and the Dojo */
     const EGG = A[3] + 0.2;
-    ARC = Math.min(ARC_MAX, A[3] - 0.06);   /* you can turn until the Dojo is about in the middle, no further */
-    ARC_R = Math.min(ARC_MAX, EGG - 0.06);   /* ... and a little more on the right, to the egg */
+    if (v.base) {   /* v41: where the content ends (the candle and bamboo stand on the left, the Store table and the egg on the right) decides how far you can turn, with the same small margin at both ends */
+      const key = v.camera.aspect.toFixed(3) + '|' + v.base.z.toFixed(2) + '|' + ring.a1.toFixed(3);
+      if (key !== ARC_C.k) { try { edgeArcs(A[3], EGG); ARC_C.k = key; } catch (x) { ARC_C.l = A[3] - 0.06; ARC_C.r = EGG - 0.06; } }   /* (FLOOR may not exist yet very early on: use the plain limits until it does) */
+      ARC = Math.min(ARC_MAX, ARC_C.l); ARC_R = Math.min(ARC_MAX, ARC_C.r);
+    } else { ARC = Math.min(ARC_MAX, A[3] - 0.06); ARC_R = Math.min(ARC_MAX, EGG - 0.06); }
     SATS.forEach(s => { s.a = s.side * ((s.step === 4 ? EGG : A[s.step]) + (s.da || 0)); });
     LK.drag = clampArc(LK.drag);
   }
@@ -2241,17 +2260,13 @@ function makeDesk(el) {
     _f.set(0, 0, -1).applyQuaternion(_q);   /* where the back of the phone points */
     const yaw = Math.atan2(-_f.x, -_f.z), pit = Math.asin(Math.max(-1, Math.min(1, _f.y)));
     const tn = performance.now();
-    if (!MO.base) { MO.base = { yaw, pit, t: tn }; MO.pg = null; }   /* wherever you hold it when motion starts counts as "straight ahead" */
+    if (!MO.base) { MO.base = { yaw, pit, t: tn }; MO.rw = 0; }   /* wherever you hold it when motion starts counts as "straight ahead" */
     const dtp = Math.min(0.5, Math.max(0, (tn - (MO.base.t || tn)) / 1000)); MO.base.t = tn;
     MO.base.pit += (pit - MO.base.pit) * (1 - Math.exp(-dtp / 2.5));   /* v33: the up / down "straight ahead" follows how you are sitting or lying, so looking up never gets stuck wanting you to look back down */
     let dy = yaw - MO.base.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
-    const rw = dy * 1.0, g = clampArc(rw), stp = rw - (MO.pg == null ? rw : MO.pg);   /* rw: how far the phone says to turn (before any limit) */
+    const rw = dy * 1.0, g = clampArc(rw);   /* rw: how far the phone says to turn (before any limit) */
     if (rw !== g) MO.base.yaw += (rw - g) / 1.0;   /* v36: turning the phone past an end never banks extra: "straight ahead" is pulled along, so turning back moves the view at once */
-    MO.pg = g; LK.gyro = g;
-    if (!LK.dn) {   /* v36: a dragged-in offset and the phone's turn share one range: turning the phone the other way first uses the offset up (so the far side is always reachable), and nothing is ever stuck past an end */
-      if (LK.drag * stp < 0 && Math.abs(stp) > 0.002) LK.drag -= Math.sign(LK.drag) * Math.min(Math.abs(LK.drag), Math.abs(stp));
-      LK.drag = clampArc(LK.drag + g) - g;
-    }
+    MO.rw = g; LK.gyro = g;   /* (v40: the view is the phone's turn, always inside the range. A drag is folded into MO.base by foldDrag, so it never limits the phone and the phone never limits it) */
     LK.gpitch = Math.max(-0.03, Math.min(0.03, (pit - MO.base.pit) * 0.1));   /* a little more than real life, so you do not have to spin all the way round */
   }
   const mBtn = document.createElement('button');
@@ -2261,8 +2276,13 @@ function makeDesk(el) {
   function motionNote(t) { mNote.textContent = t; mNote.classList.add('on'); clearTimeout(mNoteT); mNoteT = setTimeout(() => mNote.classList.remove('on'), 5200); }
   const vRow = document.getElementById('rackView'), vSw = document.getElementById('viewSw');
   function syncBtn() { mBtn.innerHTML = ICON_PHONE + '<span>' + (MO.on ? 'VR: on' : 'VR: off') + '</span>'; mBtn.classList.toggle('on', MO.on); if (v.vrDraw) v.vrDraw(); if (vRow) { vRow.classList.toggle('vr-on', MO.on); vSw.setAttribute('aria-checked', MO.on ? 'true' : 'false'); } }
+  function foldDrag() {   /* v40: with VR on, a finger drag turns the view by moving the phone's "straight ahead" (clamped to the full range), then the drag offset is zero again */
+    if (!MO.on || !MO.base || !LK.drag) return;
+    const cur = MO.rw || 0, nw = clampArc(cur + LK.drag);
+    MO.base.yaw += cur - nw; MO.rw = nw; LK.gyro = nw; LK.drag = 0;
+  }
   function motionStart() { if (MO.on) return; MO.on = true; MO.base = null; MO.seen = false; window.addEventListener('deviceorientation', onOrient, true); syncBtn(); }
-  function motionStop() { MO.on = false; if (PK.next === Infinity) { PK.act = performance.now(); PK.next = PK.act + 3000; } window.removeEventListener('deviceorientation', onOrient, true); LK.gyro = 0; LK.gpitch = 0; syncBtn(); }
+  function motionStop() { MO.on = false; if (PK.next === Infinity) { PK.act = performance.now(); PK.next = PK.act + 3000; } window.removeEventListener('deviceorientation', onOrient, true); LK.drag = clampArc(LK.drag + LK.gyro); LK.gyro = 0; MO.rw = 0; LK.gpitch = 0; syncBtn(); }
   function motionAsk() {   /* must be called straight from a tap on iPhone / iPad */
     if (!needsAsk) { motionStart(); return Promise.resolve('granted'); }
     let p; try { p = DeviceOrientationEvent.requestPermission(); } catch (x) { return Promise.resolve('error'); }
@@ -2391,6 +2411,7 @@ function makeDesk(el) {
       if (!stBuilt) { if (!LK.stT) LK.stT = now; if (now - LK.stT > 700) buildStations(); }
     } else LK.vel = 0;
     LK.peek = lookHints(now, okNow && !MO.on);
+    foldDrag();
     if (CANDLE.flame && stG.dojo.visible && !REDUCE) { const fl = 1 + Math.sin(now * 0.021) * 0.08 + Math.sin(now * 0.057) * 0.06 + Math.sin(now * 0.0113) * 0.05; CANDLE.flame.scale.set(0.75 / Math.sqrt(fl), 1.6 * fl, 0.75 / Math.sqrt(fl)); CANDLE.glow.material.opacity = 0.75 + (fl - 1) * 1.4; CANDLE.pool.material.opacity = 0.3 + (fl - 1) * 0.8; }   /* v39: the little candle flicker */
     const tgt = intro.busy ? 0 : clampArc(LK.drag + LK.gyro + LK.peek), tp = intro.busy ? 0 : Math.max(-0.06, Math.min(0.06, LK.dragP + LK.gpitch)), k = 1 - Math.exp(-dt * 12);
     const y1 = LK.yaw + (tgt - LK.yaw) * k, p1 = LK.pitch + (tp - LK.pitch) * k;
