@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- HOME (v44) -->
+<!-- HOME (v45) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -160,7 +160,7 @@ max-width: 400px;
 .btn {
 position: relative;
 overflow: hidden;
-font-family: 'KCStrikerSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif;
 text-decoration: none;
 color: #000;
 border: 1.5px solid #000;
@@ -395,7 +395,7 @@ transition: transform 0.2s;
 .sw.dice { width: 48px; height: 48px; border-radius: 12px; border: 2px solid transparent; background-color: rgba(255,255,255,0.05); background-size: 94% 94%; background-position: center; background-repeat: no-repeat; }
 .sw.dice.sel { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.3); background-color: rgba(255,255,255,0.16); }
 .chip {
-font-family: 'KCStrikerSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif;
 font-size: 0.95rem;
 color: #fff;
 background: rgba(255,255,255,0.08);
@@ -408,8 +408,8 @@ transition: all 0.2s;
 .chip:hover { background: rgba(255,255,255,0.18); }
 .chip.sel { background: linear-gradient(135deg, var(--btn-tan-start), var(--btn-tan-end)); color: #000; border-color: #000; }
 
-details.stl { font-family: 'KCStrikerSans', sans-serif; font-size: 0.95rem; }
-.product details.more { font-family: 'KCStrikerSans', sans-serif; font-size: 0.95rem; }
+details.stl { font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.95rem; }
+.product details.more { font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.95rem; }
 .product details.more summary { opacity: 0.9; }
 .product details.more ul.inc { margin: 8px 0 0; }
 details.stl summary { cursor: var(--hand); opacity: 0.9; }
@@ -543,7 +543,7 @@ box-shadow: 0 -6px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2);
 /* chunky 3D rounded buttons. Pressed in and lit in their own color when clicked or switched on. */
 .rk {
 --c: #9ad1ff;
-font-family: 'KCStrikerSans', sans-serif; font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; white-space: nowrap;
 color: #e9e9ee; background: linear-gradient(#70707a, #4a4a52 55%, #3a3a41);
 border: 1px solid #141416; border-radius: 10px; padding: 7px 12px 7px 10px;
 display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -581,7 +581,7 @@ box-shadow: 0 0 0 #131315, inset 0 3px 8px rgba(0,0,0,0.8), 0 0 12px var(--c);
 .rack-lcd.still .lcd-track span + span { display: none; }
 @keyframes lcdScroll { to { transform: translateX(-33.3333%); } }
 /* volume knob */
-.rk-vol { display: inline-flex; align-items: center; gap: 6px; font-family: 'KCStrikerSans', sans-serif; font-size: 0.6rem; letter-spacing: 1.2px; text-transform: uppercase; color: #b8b8c0; }
+.rk-vol { display: inline-flex; align-items: center; gap: 6px; font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.6rem; letter-spacing: 1.2px; text-transform: uppercase; color: #b8b8c0; }
 .rk-knob { position: relative; width: 38px; height: 38px; border-radius: 50%; background: conic-gradient(#5a5a62, #26262a, #707078, #26262a, #5a5a62); border: 2px solid #101012; box-shadow: 0 3px 6px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.3); cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; outline: none; }
 .rk-knob::after { content: ""; position: absolute; left: 50%; top: 3px; width: 3px; height: 13px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 6px #fff; transform-origin: 50% 16px; transform: rotate(var(--a, 0deg)); }
 .rk-knob:hover, .rk-knob:focus-visible, .rk-knob.turning { box-shadow: 0 3px 6px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.3), 0 0 12px rgba(255,194,122,0.75); }
@@ -671,7 +671,7 @@ dialog.big { width: 100vw; max-height: 86vh; max-height: 86dvh; margin: auto 0 0
 .rack-sub { border-color: #7a7a82; box-shadow: 0 10px 28px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,194,122,0.25); }
 .rack-nav { align-items: stretch; }
 .rack-nav > .rk, .rack-nav .rack-sub .rk { min-width: 230px; width: auto; height: 36px; box-sizing: border-box; line-height: 1; justify-content: flex-start; text-align: left; }   /* every menu button the same size, words on the left */
-.rk-slide { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font-family: 'KCStrikerSans', sans-serif; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: #d8d8de; }
+.rk-slide { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: #d8d8de; }
 .rk-slide input { flex: 1; min-width: 110px; accent-color: #ffc27a; cursor: var(--hand); }
 /* v33: the VR / classic switch in the menu */
 .rk-view { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 12px; cursor: default; }
@@ -698,7 +698,7 @@ transition: transform 0.06s, box-shadow 0.06s, filter 0.15s; -webkit-tap-highlig
 .cd-btn:hover { filter: brightness(1.14); }
 .cd-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #131315, inset 0 3px 8px rgba(0,0,0,0.8); }
 .cd-btn:focus-visible { outline: 2px solid #ffd36b; outline-offset: 2px; }
-.cd-face { grid-area: 1 / 1; width: 76%; height: 76%; border-radius: 50%; background: var(--sc, #888); display: grid; place-items: center; overflow: hidden; opacity: 0; transition: opacity 0.6s ease; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.3), inset 0 5px 7px rgba(255,255,255,0.28); font-family: 'KCStrikerSans', sans-serif; color: #fff; text-align: center; white-space: pre; line-height: 1.05; font-size: calc(var(--cd) * 0.165); letter-spacing: 0; }
+.cd-face { grid-area: 1 / 1; width: 76%; height: 76%; border-radius: 50%; background: var(--sc, #888); display: grid; place-items: center; overflow: hidden; opacity: 0; transition: opacity 0.6s ease; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.3), inset 0 5px 7px rgba(255,255,255,0.28); font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; color: #fff; text-align: center; white-space: pre; line-height: 1.05; font-size: calc(var(--cd) * 0.165); letter-spacing: 0; }
 .cd-face.on { opacity: 1; }
 .cd-face img { width: 72%; height: 72%; object-fit: contain; display: block; pointer-events: none; }
 .cd-sub { position: absolute; left: 0; bottom: calc(100% + 16px); display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 14px; background: linear-gradient(#2c2c31, #151517); border: 1px solid #4a4a50; box-shadow: 0 8px 22px rgba(0,0,0,0.6); opacity: 0; transform: translateY(14px); pointer-events: none; visibility: hidden; transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s; }
@@ -736,7 +736,7 @@ html.game-open .lcd-track { animation-play-state: paused; }
 
 /* ============ Home page additions ============ */
 .sheet form { display: flex; flex-direction: column; gap: 12px; margin: 0; }
-.success-message { display: none; font-family: 'KCStrikerSans', sans-serif; color: #fff; margin: 0; text-shadow: 0 0 10px green; font-size: 1.2rem; text-align: center; }
+.success-message { display: none; font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; color: #fff; margin: 0; text-shadow: 0 0 10px green; font-size: 1.2rem; text-align: center; }
 .contact-addr { text-align: center; font-size: 1.1rem; word-break: break-all; }
 .contact-addr a { color: #ffecd2; }
 
@@ -746,7 +746,7 @@ html { scroll-behavior: auto; }
 body, h1, .floating-text, .btn, .section h2, .product.deluxe { animation: none !important; }
 }
 /* v29: the little TILT button (phones and tablets only) and its note */
-#motionBtn { display: none; position: fixed; right: 10px; bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 60; font: 12px/1 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.1em; color: #dcf4f8; background: rgba(20, 12, 24, 0.72); border: 1px solid rgba(127, 201, 214, 0.7); border-radius: 14px; padding: 7px 12px 7px 9px; cursor: pointer; opacity: 0.85; box-shadow: 0 0 10px rgba(127, 201, 214, 0.35); -webkit-tap-highlight-color: transparent; }
+#motionBtn { display: none; position: fixed; right: 10px; bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 60; font: 12px/1 'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.1em; color: #dcf4f8; background: rgba(20, 12, 24, 0.72); border: 1px solid rgba(127, 201, 214, 0.7); border-radius: 14px; padding: 7px 12px 7px 9px; cursor: pointer; opacity: 0.85; box-shadow: 0 0 10px rgba(127, 201, 214, 0.35); -webkit-tap-highlight-color: transparent; }
 html.edge-on #motionBtn.has { display: inline-flex; align-items: center; gap: 6px; }
 #motionBtn svg { width: 15px; height: 15px; flex: none; }
 #motionBtn.on svg { animation: phLook 2.6s ease-in-out infinite; }
@@ -762,18 +762,18 @@ html.edge-on #motionBtn.has { display: inline-flex; align-items: center; gap: 6p
 #introTV.out { opacity: 0; }
 #introTV .itWel { position: absolute; left: 0; right: 0; top: 13%; opacity: 0; line-height: 1; text-shadow: 0 0 calc(var(--u) * 3) rgba(255, 211, 107, 0.7), 0 calc(var(--u) * 0.5) calc(var(--u) * 1.5) rgba(0, 0, 0, 0.9); }
 #introTV .itWel.go { animation: itWel 2s ease-in-out both; }
-#introTV .itSm { display: block; font: calc(var(--u) * 5.2) 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.12em; color: #ffe9b0; }
+#introTV .itSm { display: block; font: calc(var(--u) * 5.2) 'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.12em; color: #ffe9b0; }
 #introTV .itBig { display: block; margin-top: calc(var(--u) * 1.5); font-size: calc(var(--u) * 13); letter-spacing: 0.01em; white-space: nowrap; }
 #introTV .itFit { display: inline-block; white-space: nowrap; }
 @keyframes itWel { 0% { opacity: 0; transform: translateY(calc(var(--u) * -1.5)); } 22% { opacity: 1; transform: none; } 72% { opacity: 1; } 100% { opacity: 0; } }
 #introTV .itSel { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; padding: 4% 0 6%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; opacity: 0; transition: opacity 0.6s; background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) 40%); }
 #introTV .itSel.on { opacity: 1; }
-#introTV .itLbl { font: calc(var(--u) * 4.6) 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.14em; color: #bcd8ff; text-shadow: 0 0 calc(var(--u) * 2) rgba(0, 0, 0, 0.9); margin-bottom: calc(var(--u) * 1.8); }
+#introTV .itLbl { font: calc(var(--u) * 4.6) 'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.14em; color: #bcd8ff; text-shadow: 0 0 calc(var(--u) * 2) rgba(0, 0, 0, 0.9); margin-bottom: calc(var(--u) * 1.8); }
 #introTV .itBtn { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 2.4); pointer-events: none; width: 68%; margin: 0 auto calc(var(--u) * 2); padding: calc(var(--u) * 1.3) 0 calc(var(--u) * 1.2); background: rgba(7, 11, 28, 0.62); border: calc(var(--u) * 0.6) solid #ffd36b; border-radius: calc(var(--u) * 2.4); color: #ffd36b; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; box-shadow: 0 0 calc(var(--u) * 2.5) rgba(255, 211, 107, 0.35); }
 #introTV .itSel.on .itBtn { pointer-events: auto; }
 #introTV .itSel.busy .itBtn { pointer-events: none; opacity: 0.55; }
 #introTV .itBtn b { display: block; font-weight: normal; font-size: calc(var(--u) * 6); letter-spacing: 0.02em; line-height: 1.05; white-space: nowrap; }
-#introTV .itBtn i { display: block; font: calc(var(--u) * 3.8) 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.06em; font-style: normal; color: #bcd8ff; margin-top: calc(var(--u) * 0.6); }
+#introTV .itBtn i { display: block; font: calc(var(--u) * 3.8) 'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.06em; font-style: normal; color: #bcd8ff; margin-top: calc(var(--u) * 0.6); }
 #introTV .itBtn:active { background: rgba(255, 211, 107, 0.25); }
 #introTV .itIc { flex: none; width: calc(var(--u) * 10.5); height: calc(var(--u) * 10.5); color: #ffd36b; }
 #introTV .itIc svg { display: block; width: 100%; height: 100%; }
@@ -781,7 +781,7 @@ html.edge-on #motionBtn.has { display: inline-flex; align-items: center; gap: 6p
 #introTV .itIc.ph svg { animation: phLook 2.6s ease-in-out infinite; }
 #introTV .itTx { display: block; text-align: center; }
 #introTV .itFx { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, 0.3) 100%); }
-#lookHint { position: absolute; left: 50%; bottom: 13%; z-index: 5; transform: translate(-50%, 8px); pointer-events: none; opacity: 0; transition: opacity 0.7s, transform 0.7s; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font: 14px/1 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.12em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.5)); }
+#lookHint { position: absolute; left: 50%; bottom: 13%; z-index: 5; transform: translate(-50%, 8px); pointer-events: none; opacity: 0; transition: opacity 0.7s, transform 0.7s; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font: 14px/1 'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.12em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.5)); }
 #lookHint.on { opacity: 0.92; transform: translate(-50%, 0); }
 #lookHint svg { width: 86px; height: 58px; color: #ffe9b0; }
 .lkChev { position: absolute; top: 40%; width: 16px; height: 62px; margin-top: -31px; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 0.6s; color: #fff; }
@@ -809,6 +809,34 @@ h1 { font-size: 3.2rem; letter-spacing: 2px; }
 :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }   /* v44: a subtle film-grain texture (a tiny tiling noise picture, no file to load) */
 dialog { background-image: var(--grain), linear-gradient(160deg, #6a3328, #3a1a16); background-size: 220px 220px, auto; }
 dialog.big { background-image: var(--grain), linear-gradient(160deg, #5a2c24, #2a1411); background-size: 220px 220px, auto; }
+
+/* v45: headers never use the typewriter (Archivo instead); Striker Sans is now Archivo too (a little smaller, since Archivo is wider) */
+.product h3, .trk-inner h4, .optlabel, .sheet .justthis > summary, .sheet .promo summary, .pat-kicker, .badge, .lyrics .sect, .sheet .gp-name small, .jtlink { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-weight: normal; letter-spacing: 0.8px; }
+.product h3 { font-size: 1.35rem; }
+.optlabel, .sheet .justthis > summary, .sheet .promo summary { font-size: 0.72rem; }
+.sheet .cline { font-size: 1.25rem; }
+.sheet .cl-name, .sheet .gp-name { font-size: 0.85rem; }
+/* v45: the record flying up off the table and flipping into the page (see flyOpen) */
+.fly-wrap { position: fixed; inset: 0; z-index: 200; pointer-events: none; perspective: 1400px; }
+.fly-card, .fly-disc { position: fixed; transform-origin: 50% 50%; transform-style: preserve-3d; }
+.fly-wrap.go .fly-card, .fly-wrap.go .fly-disc { transition: left 0.72s cubic-bezier(.2,1.25,.35,1), top 0.72s cubic-bezier(.2,1.25,.35,1), width 0.72s cubic-bezier(.2,1.25,.35,1), height 0.72s cubic-bezier(.2,1.25,.35,1), transform 0.72s cubic-bezier(.2,1.1,.35,1), opacity 0.2s; }
+.fly-wrap.slide .fly-disc { transition: left 0.45s cubic-bezier(.55,0,.75,.4), transform 0.45s ease-in, opacity 0.2s; }
+.fly-wrap.flip .fly-card { transition: transform 0.6s cubic-bezier(.45,0,.25,1); transform: rotateY(180deg) !important; }
+.fly-wrap.fill .fly-card { transition: left 0.42s cubic-bezier(.6,0,.3,1), top 0.42s cubic-bezier(.6,0,.3,1), width 0.42s cubic-bezier(.6,0,.3,1), height 0.42s cubic-bezier(.6,0,.3,1); transform: rotateY(180deg) !important; }
+.fly-face, .fly-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.55); }
+.fly-face { background: #fff center / cover no-repeat; }
+.fly-back { transform: rotateY(180deg); background-color: #f6f3ec; background-image: var(--grain); }
+.fly-disc { border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, rgba(255,190,195,0.06) 0 1px, rgba(90,0,12,0.07) 1px 2.4px), radial-gradient(circle, rgba(196,0,20,0.9) 0 61%, rgba(120,0,16,0.95) 61.5% 62.5%, rgba(190,0,20,0.9) 63% 100%); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+.fly-disc img { width: 34%; height: 34%; border-radius: 50%; object-fit: cover; }
+/* the page on the white back of the record: fills the screen, dark text on white */
+dialog.whiteback { width: 100vw !important; height: 100vh; height: 100dvh; max-width: none !important; max-height: none !important; margin: 0 !important; border-radius: 0 !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
+dialog.whiteback::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: none; }
+dialog.whiteback .sheet { max-width: 720px; margin: 0 auto; padding-top: 40px; }
+dialog.whiteback .sheet .note, dialog.whiteback .sheet label, dialog.whiteback .optlabel { color: #3a2e27; opacity: 1; }
+dialog.whiteback .sheet .note a, dialog.whiteback a { color: #8a1020; }
+dialog.whiteback .sheet input, dialog.whiteback .sheet textarea { background: #fff; color: #1d1612; border-color: rgba(0,0,0,0.25); }
+dialog.whiteback .sheet .x, dialog.whiteback .sleeve-back { color: #1d1612; border-color: rgba(0,0,0,0.35); background: rgba(255,255,255,0.7); }
+dialog.whiteback .sheet hr, dialog.whiteback .mail-div { border-top-color: rgba(0,0,0,0.15); }
 </style>
 <script>
 /* v10: every load, refresh or return starts at the very top (no remembered scroll spot, no #section jump) */
@@ -1019,6 +1047,39 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
 <script>
+/* v45: tapping the record on the table: the cover and the record fly up off the table toward you and get big, the record slides back into the cover, the cover flips over to a plain white back,
+   and that white back opens out to fill the screen and becomes the page (the album form on home, the product page on the store). Skipped (straight to the page) with "reduce motion" on. */
+function screenRectOf(obj, camera, canvasEl) {   /* where a 3D thing sits on the screen, as a box in page pixels */
+  const b = new THREE.Box3().setFromObject(obj), r = canvasEl.getBoundingClientRect(), v = new THREE.Vector3();
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera); const x = r.left + (v.x + 1) / 2 * r.width, y = r.top + (1 - v.y) / 2 * r.height; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+function flyOpen(o) {   /* o: { face: picture on the cover as it lies on the table, label: the record's label picture, cover: rect, disc: rect, hide: [3D things to hide meanwhile], done: opens the page } */
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !o.cover) { o.done(); return; }
+  (o.hide || []).forEach(m => { m.visible = false; });
+  const W = innerWidth, H = innerHeight, S = Math.min(W * 0.78, H * 0.72, 720), cx = (W - S) / 2, cy = (H - S) / 2;
+  const wrap = document.createElement('div'); wrap.className = 'fly-wrap';
+  const disc = document.createElement('div'); disc.className = 'fly-disc'; disc.innerHTML = `<img alt="" src="${o.label}">`;
+  const card = document.createElement('div'); card.className = 'fly-card'; card.innerHTML = `<div class="fly-face" style="background-image:url('${o.face}')"></div><div class="fly-back"></div>`;
+  wrap.appendChild(disc); wrap.appendChild(card); document.body.appendChild(wrap);
+  const place = (el, r) => { el.style.left = r.x + 'px'; el.style.top = r.y + 'px'; el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; };
+  const c0 = o.cover, sq = Math.max(c0.w, c0.h * 1.25);   /* (seen from above at an angle, the cover looks squashed; it starts as a square of about that size) */
+  place(card, { x: c0.x + c0.w / 2 - sq / 2, y: c0.y + c0.h / 2 - sq / 2, w: sq, h: sq }); card.style.transform = 'rotateX(52deg)';
+  const d0 = o.disc || c0, dsq = Math.max(d0.w, d0.h * 1.25); place(disc, { x: d0.x + d0.w / 2 - dsq / 2, y: d0.y + d0.h / 2 - dsq / 2, w: dsq, h: dsq }); disc.style.transform = 'rotateX(52deg)';
+  void wrap.offsetWidth;
+  wrap.classList.add('go');
+  const D = S * 0.94;
+  requestAnimationFrame(() => {
+    place(card, { x: cx, y: cy, w: S, h: S }); card.style.transform = 'rotateX(0deg)';   /* 1: up off the table and toward you */
+    place(disc, { x: cx + S * 0.5, y: cy + (S - D) / 2, w: D, h: D }); disc.style.transform = 'rotateX(0deg) rotate(200deg)';
+  });
+  setTimeout(() => { wrap.classList.add('slide'); place(disc, { x: cx + (S - D) / 2, y: cy + (S - D) / 2, w: D, h: D }); disc.style.transform = 'rotate(320deg)'; }, 760);   /* 2: the record slides back into the cover */
+  setTimeout(() => { disc.style.opacity = '0'; wrap.classList.add('flip'); }, 1260);   /* 3: the cover flips over to its white back */
+  setTimeout(() => { wrap.classList.add('fill'); place(card, { x: 0, y: 0, w: W, h: H }); }, 1900);   /* 4: the white back opens out to fill the screen */
+  setTimeout(() => { o.done(); setTimeout(() => wrap.remove(), 60); }, 2340);   /* 5: it becomes the page */
+}
 // HOME (v31): look-around room. A 360 room picture sits behind the desk; drag, mouse at the screen edge, arrow keys or phone tilt turn the view (Dojo stand-in on the left, Store stand-in on the right). On iPhone / iPad the page opens on an INSERT COIN screen that asks for motion.
 const toTop = () => { try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, 0); } };
 toTop();
@@ -1196,6 +1257,7 @@ function openPatreon() {
   openPopup(patDlg);
 }
 mailDlg.addEventListener('click', e => { if (e.target === mailDlg) mailDlg.close(); });
+mailDlg.addEventListener('close', () => { mailDlg.classList.remove('whiteback'); if (window.__vinylBack) window.__vinylBack(); });   /* v45: the record goes back on the table */
 $('#mailClose').addEventListener('click', () => mailDlg.close());
 contactDlg.addEventListener('click', e => { if (e.target === contactDlg) contactDlg.close(); });
 $('#contactClose').addEventListener('click', () => contactDlg.close());
@@ -2096,6 +2158,30 @@ function roundedRectShape(w, h, r) {
   s.lineTo(x0, y0 + r); s.absarc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, false);
   return s;
 }
+/* v45: the sleeve spine (the left edge): the sleeve's own color with tiny FEARJOY (1/3 of the way along) and THE GAME (2/3) titles, red on the white sleeve and white on the colored ones.
+   A = how many times longer the spine is than it is thick (so the titles keep their shape); upright = the sleeve stands up (titles read top to bottom) instead of lying flat. */
+const TITLE_SVG = {};
+function titleImg(n, cb) { let a = TITLE_SVG[n]; if (!a) { a = TITLE_SVG[n] = { im: new Image(), ok: false, cbs: [] }; a.im.onload = () => { a.ok = true; a.cbs.splice(0).forEach(f => f()); }; a.im.src = '/images/album/title-' + n + '.svg'; } if (a.ok) cb && cb(); else if (cb) a.cbs.push(cb); return a; }
+const SPINE_TEX = {};
+function spineTex(c, A, upright) {
+  const key = c.id + '|' + A + '|' + (upright ? 1 : 0); if (SPINE_TEX[key]) return SPINE_TEX[key];
+  const L = 1024, T = 32, cv = document.createElement('canvas'); cv.width = upright ? T : L; cv.height = upright ? L : T;
+  const t = new THREE.CanvasTexture(cv); t.anisotropy = 8; SPINE_TEX[key] = t;
+  const ink = c.id === 'white' ? 'red' : 'white', squeeze = (L / T) / A;   /* (the canvas is not as long and thin as the real spine, so the titles are drawn narrower to come out right) */
+  const draw = () => {
+    const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = c.hex; g.fillRect(0, 0, cv.width, cv.height);
+    if (upright) { g.translate(T, 0); g.rotate(Math.PI / 2); }   /* now x runs down the spine, top to bottom */
+    [['fearjoy', L / 3], ['thegame', L * 2 / 3]].forEach(([n, at]) => { const a = TITLE_SVG[n + '-' + ink]; if (!a || !a.ok) return; const h = T * 0.5, w = h * a.im.width / a.im.height * squeeze; g.drawImage(a.im, at - w / 2, (T - h) / 2, w, h); });
+    t.needsUpdate = true;
+  };
+  draw(); ['fearjoy', 'thegame'].forEach(n => titleImg(n + '-' + ink, draw));
+  return t;
+}
+function sleeveMats(c, A, upright) {   /* the 4 edges of a sleeve box in its own color, the left one (the spine) with the titles: [+x, -x, +y, -y] in box face order */
+  const edge = new THREE.MeshStandardMaterial({ color: new THREE.Color(c.hex), roughness: 0.7 });
+  const spine = new THREE.MeshStandardMaterial({ map: spineTex(c, A, upright), roughness: 0.7 });
+  return { edge, spine };
+}
 /* a box with rounded corners (seen from the front) and softly rounded edges. r = corner radius, b = edge rounding */
 function roundedSlab(w, h, d, r, b) {
   const iw = w - 2 * b, ih = h - 2 * b, rr = Math.max(0.005, Math.min(r, iw / 2 - 0.001, ih / 2 - 0.001));
@@ -2122,6 +2208,7 @@ function applyGlow(group, k, strength) {
       let b = glowBase.get(m);
       if (!b) { b = { c: m.color ? m.color.clone() : null, e: m.emissive ? m.emissive.clone() : null, i: m.emissiveIntensity }; glowBase.set(m, b); }
       if (m.isMeshMatcapMaterial) { if (b.c) m.color.copy(b.c).multiplyScalar(1 + k * 0.18 * strength); }
+      else if (m.emissive && m.userData.glowUp) { m.emissive.copy(b.e); m.emissiveIntensity = b.i + k * 0.75 * strength; }   /* v45: the CDs: hover turns their own shine up */
       else if (m.emissive) { if (k > 0) { m.emissive.copy(GLOW_COLOR); m.emissiveIntensity = k * 0.11 * strength; } else { m.emissive.copy(b.e); m.emissiveIntensity = b.i; } }
     });
   });
@@ -2543,11 +2630,11 @@ function makeDesk(el) {
     const cvTop = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 });
     new THREE.TextureLoader().load('/images/album/front-red.jpg', t => { t.anisotropy = 4; cvTop.map = t; cvTop.color.setHex(0xe0e0e0); cvTop.needsUpdate = true; }, undefined, () => { if (boardTop.map) { cvTop.map = boardTop.map; cvTop.color.setHex(0xe0e0e0); cvTop.needsUpdate = true; } });   /* v43: the real white front cover (the game board if it is missing) */
     const cvSide = std(0xf4f1ea, 0.6);
-    const cover = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.03, 1.7), [cvSide, cvSide, cvTop, cvSide, cvSide, cvSide]); cover.position.set(0.75, 0.015, -0.5); cover.rotation.y = -0.1; g.add(cover);
+    const cover = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.03, 1.7), [cvSide, sleeveMats({ id: 'white', hex: '#FFFFFF' }, 1.7 / 0.03, false).spine, cvTop, cvSide, cvSide, cvSide]);   /* v45: the spine has the red titles */ cover.position.set(0.75, 0.015, -0.5); cover.rotation.y = -0.1; g.add(cover);
     const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.035, 56), [vinSide, vCap, vHid]);   /* v37: the same record with the new label as on the desk (v42: ruby red) */ rec.position.set(1.45, 0.06, 0.45); g.add(rec);
     /* the CD in its clear case */
     const cdG2 = new THREE.Group(); cdG2.position.set(0.1, 0.06, 0.9); cdG2.rotation.set(-Math.PI / 2, 0, 0.1); g.add(cdG2);
-    const cdM2 = new THREE.MeshStandardMaterial({ map: bagCdTex, roughness: 0.3, metalness: 0.1, emissive: 0x808286, emissiveMap: bagCdTex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });
+    const cdM2 = new THREE.MeshStandardMaterial({ map: bagCdTex, roughness: 0.3, metalness: 0.1, emissive: 0x808286, emissiveMap: bagCdTex, emissiveIntensity: 0.25, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide }); cdM2.userData.glowUp = true;   /* v45: calm until hovered, then it brightens (it used to be bright, then dim on hover) */
     cdG2.add(new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.98, 0.04), std(0x2b2d33, 0.6)));
     const cdDisc2 = new THREE.Mesh(new THREE.CircleGeometry(0.46, 48), cdM2); cdDisc2.position.z = 0.025; cdG2.add(cdDisc2);
     cdG2.add(new THREE.Mesh(new THREE.BoxGeometry(1.14, 1.02, 0.1), new THREE.MeshStandardMaterial({ color: 0xdff3f7, transparent: true, opacity: 0.2, roughness: 0.08, depthWrite: false })));
@@ -3444,7 +3531,7 @@ function makeDesk(el) {
   const vinLabel = new Image(); let vinLabelOk = false;
   const drawVinyl = (g, w, h) => {   /* v42: see-through ruby red (was black), with the grooves, the darker gaps between songs, and a round label */
     g.save(); g.clearRect(0, 0, w, h); g.scale(w / 256, h / 256);   /* cleared first: the ruby is see-through, so drawing over the old picture would stack up */
-    g.fillStyle = 'rgba(214,8,26,0.5)'; g.fillRect(0, 0, 256, 256);   /* v44: a brighter, straight-up ruby red; the alpha (0.5) is how see-through it is */
+    g.fillStyle = 'rgba(196,0,20,0.7)'; g.fillRect(0, 0, 256, 256);   /* v45: a deeper, bolder ruby red, a little less see-through; the alpha (0.7) is how see-through it is */
     drawRubyGrooves(g, 128, 128, 1);
     if (vinLabelOk) {
       g.save(); g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.clip();   /* the picture's corners are cut off by the round clip */
@@ -3464,10 +3551,12 @@ function makeDesk(el) {
   vinylG.position.set(VX, VT / 2 + 0.002, VZ);
   stage.add(vinylG);
   const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xffffff, roughness: 0.15, metalness: 0.05, transparent: true });   /* v42: ruby, see-through (the label stays solid) */
-  const vinSide = new THREE.MeshStandardMaterial({ color: 0xc40a1e, roughness: 0.25, transparent: true, opacity: 0.85 });
+  const vinSide = new THREE.MeshStandardMaterial({ color: 0xa8001a, roughness: 0.25, transparent: true, opacity: 0.9 });
   const vHid = new THREE.MeshBasicMaterial({ visible: false });   /* v42: the underside is not drawn, so you see through one layer of ruby, not two */
   vinylG.add(new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VT, 72), [vinSide, vCap, vHid]));
   hitBox(VR * 2, VT * 2, VR * 2, 0, 0, 0, 'vinyl', vinylG);
+  window.__vinylBack = () => { vinylG.visible = true; };
+  [ '/images/album/back-white.jpg', CONFIG.vinylLabel ].forEach(u => { new Image().src = u; });   /* v45: ready for the fly-up */
   let vSlide = 0;
   let wigList = null, wigLast = null;   /* hover wiggle: a quick damped yaw shake when the pointer lands on an item */
   let hoverGroup = null, glowItems = null, knobDrag = null, knobMoved = 0, ledOn = false, coinLand = 0, dieLand = 0;
@@ -3568,7 +3657,7 @@ function makeDesk(el) {
     g.fillStyle = '#d8d8de'; g.beginPath(); g.arc(c, c, 24, 0, Math.PI * 2); g.fill();   /* the clear hub */
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(c, c, 9, 0, Math.PI * 2); g.fill();   /* the hole */
   });
-  const bagCdMat = new THREE.MeshStandardMaterial({ map: bagCdTex, roughness: 0.3, metalness: 0.1, emissive: 0x808286, emissiveMap: bagCdTex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });   /* the glow keeps the silver bright in the dim bag */
+  const bagCdMat = new THREE.MeshStandardMaterial({ map: bagCdTex, roughness: 0.3, metalness: 0.1, emissive: 0x808286, emissiveMap: bagCdTex, emissiveIntensity: 0.25, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide }); bagCdMat.userData.glowUp = true;   /* v45: calm until hovered, then it brightens */   /* the glow keeps the silver bright in the dim bag */
   const cdG = new THREE.Group(); cdG.position.set(0.22, BGH + 0.12, -0.12); cdG.rotation.set(0, -0.12, -0.14); cdG.scale.setScalar(1.3); bagG.add(cdG);   /* bigger, and it stands deeper in the bag */
   const cdW = 0.56, cdH = 0.5;
   const cdClear = new THREE.MeshStandardMaterial({ color: 0xdff3f7, transparent: true, opacity: 0.2, roughness: 0.08, depthWrite: false });
@@ -4384,7 +4473,12 @@ function makeDesk(el) {
     else if (tag === 'vinyl') {
       vinylG.userData.wig = performance.now();
       Sound.slide();
-      setTimeout(() => { if (CONFIG.vinylUrl) window.open(CONFIG.vinylUrl, '_blank', 'noopener'); else openMail(true); }, REDUCE ? 0 : 650);   /* no record link yet: the "Send me the album" form opens */
+      if (CONFIG.vinylUrl) setTimeout(() => window.open(CONFIG.vinylUrl, '_blank', 'noopener'), REDUCE ? 0 : 650);
+      else setTimeout(() => flyOpen({   /* v45: no record link yet: the record and its cover fly up, the record slides in, the cover flips to its white back and that becomes the "Send me the album" form */
+        face: '/images/album/back-white.jpg', label: CONFIG.vinylLabel,
+        cover: screenRectOf(board, v.camera, v.renderer.domElement), disc: screenRectOf(vinylG, v.camera, v.renderer.domElement), hide: [vinylG],
+        done: () => { mailDlg.classList.add('whiteback'); openMail(true); }
+      }), REDUCE ? 0 : 250);
     }
     else if (tag === 'radio') openSoon('Streaming', 'Streaming links coming soon.');
     else if (tag === 'knob') {   /* a plain tap on the knob steps the volume; dragging turns it */
