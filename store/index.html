@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v32) -->
+<!-- STORE (v33) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -25,13 +25,13 @@ unicode-range: U+0020-0022, U+0024, U+0026-0029, U+002B-002E, U+0030-003B, U+003
 }
 /* Body text. unicode-range = only the characters this font really draws. Characters it shows as a filler logo (# & * + ; < > @ [ \ ] ^ ` { | } ~) fall through to Courier New. */
 @font-face {
-font-family: 'KCPelletierLight';
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 src: url('/KCPelletierTyped-Light.otf') format('opentype');
 unicode-range: U+0020-0022, U+0024-0025, U+0027-0029, U+002C-003A, U+003D, U+003F, U+0041-005A, U+005F, U+0061-007A, U+00C0-00FF, U+2018-2019, U+201C-201D;
 }
 /* Body headers (Verse 1, Chorus, Credits, Lyrics). Same filler-character rule as above. */
 @font-face {
-font-family: 'KCPelletierTyped';
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 src: url('/KCPelletierTyped(typewriter-cool).otf') format('opentype');
 unicode-range: U+0020-0022, U+0024-0025, U+0027-0029, U+002C-003A, U+003D, U+003F, U+0041-005A, U+005F, U+0061-007A, U+00C0-00FF, U+2018-2019, U+201C-201D;
 }
@@ -158,7 +158,7 @@ h1.title .title-die { width: 1.05em; height: 1.05em; margin: -0.14em 0; }
 }
 
 .floating-text {
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 1.6rem;
 margin: 20px 0 30px 0;
 text-shadow: 0 0 10px var(--glow-color);
@@ -264,7 +264,7 @@ animation: flicker 5s infinite;
 }
 
 .section .sub {
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 1.1rem;
 line-height: 1.5;
 margin: 0 0 26px;
@@ -289,7 +289,7 @@ bottom: 110px;
 transform: translateX(-50%) translateY(10px);
 background: rgba(0,0,0,0.8);
 color: #fff;
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 padding: 12px 22px;
 border-radius: 40px;
 border: 1px solid rgba(255,255,255,0.2);
@@ -309,7 +309,7 @@ max-width: 88vw;
 
 /* Print-your-own STL button, under the single piece display */
 .diy-row { display: flex; justify-content: center; margin: -4px 0 0; }
-.btn.diy-btn { width: auto; max-width: 100%; padding: 10px 20px; font-family: 'KCPelletierTyped', 'Courier New', monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; animation: none; }
+.btn.diy-btn { width: auto; max-width: 100%; padding: 10px 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; animation: none; }
 .diy-btn[aria-disabled="true"] { pointer-events: none; }
 
 /* Symbols the heading font does not have: plain outlined sans-serif */
@@ -367,21 +367,28 @@ user-select: none;
 .viewer.grabbing { cursor: grabbing; }
 .viewer canvas { width: 100%; height: 100%; display: block; }
 /* v51: the game pieces add-on on the vinyl page: a quiet row under the album that opens into a small 3D tray, Trio / Full band and the package price */
-.gpb { margin-top: 18px; border-top: 1px dashed rgba(29,22,18,0.22); padding-top: 12px; }
-.gpb-head { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 4px 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
-.gpb-head canvas { width: 84px; height: 56px; flex: none; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #fff, #e4ddd0); }
-.gpb-head .t { flex: 1; font-weight: 700; line-height: 1.2; } .gpb-head .t small { display: block; font-weight: 400; opacity: 0.65; font-size: 0.78rem; margin-top: 2px; }
-.gpb-head .from { white-space: nowrap; font-size: 0.9rem; } .gpb s { opacity: 0.5; font-weight: 400; }
-.gpb-head .chev { transition: transform 0.25s; opacity: 0.6; } .gpb.open .gpb-head .chev { transform: rotate(180deg); }
-.gpb-body { display: none; margin-top: 10px; } .gpb.open .gpb-body { display: block; }
-.gpb .viewer.gpb-3d { aspect-ratio: 16 / 9; border-radius: 14px; background: radial-gradient(circle at 50% 38%, #ffffff, #ddd5c6); }
-.gpb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.gpb { margin-top: 18px; border-top: 1px dashed rgba(29,22,18,0.22); padding-top: 12px; }   /* v52: always open: the pieces in a row, simple selectors, then the details */
+.gpb-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gpb-top .t { font-weight: 700; line-height: 1.2; } .gpb-top .t small { display: block; font-weight: 400; opacity: 0.65; font-size: 0.78rem; margin-top: 2px; }
+.gpb s { opacity: 0.5; font-weight: 400; }
+.gpb .viewer.gpb-3d { aspect-ratio: 3 / 1; margin-top: 6px; border-radius: 14px; background: none; }
+.gpb-row { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin-top: 8px; }
 .gpb .seg { display: inline-flex; border-radius: 999px; border: 1px solid rgba(29,22,18,0.3); overflow: hidden; }
 .gpb .seg button { border: 0; background: none; padding: 6px 14px; font: inherit; font-size: 0.88rem; cursor: pointer; color: inherit; }
 .gpb .seg button.on { background: #1d1612; color: #f6f3ec; }
+.gpb-dice { display: flex; flex-wrap: wrap; gap: 6px; }
+.gpb-dice .sw.dice { width: 32px; height: 32px; border-radius: 9px; background-color: rgba(0,0,0,0.04); }
+.gpb-dice .sw.dice.sel { border-color: currentColor; box-shadow: 0 0 0 2px rgba(128,128,128,0.25); background-color: rgba(0,0,0,0.06); }
 .gpb-price { font-size: 1rem; white-space: nowrap; } .gpb-price b { font-size: 1.2rem; }
-.gpb.deal .gpb-head .t::before { content: 'Package deal'; display: block; font-size: 0.68rem; letter-spacing: 1.2px; text-transform: uppercase; color: #d23a4a; margin-bottom: 2px; }
-.gpb-angel { margin-top: 14px; font-size: 0.85rem; }
+.gpb-add { display: block; width: 100%; margin-top: 12px; padding: 11px 18px; border: 0; border-radius: 999px; background: #a3142a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+.gpb-add:hover { background: #7e0f20; } .gpb-add:active { transform: scale(0.98); }
+.gpb.deal .gpb-top .t::before { content: 'Package deal'; display: block; font-size: 0.68rem; letter-spacing: 1.2px; text-transform: uppercase; color: #d23a4a; margin-bottom: 2px; }
+.gpb-by { margin: 12px 0 0; font-size: 0.85rem; opacity: 0.75; }
+.gpb-more { margin-top: 4px; font-size: 0.85rem; }
+.gpb-more > summary { cursor: pointer; list-style: none; display: inline-flex; gap: 6px; align-items: center; opacity: 0.8; } .gpb-more > summary::-webkit-details-marker { display: none; }
+.gpb-more > summary::after { content: '\25BE'; transition: transform 0.25s; } .gpb-more[open] > summary::after { transform: rotate(180deg); }
+.gpb-more ul { margin: 8px 0 0; padding-left: 18px; opacity: 0.85; } .gpb-more ul li { margin: 2px 0; }
+.gpb-angel { margin-top: 12px; font-size: 0.85rem; }
 .gpb-angel summary { cursor: pointer; color: #8a5c0c; list-style: none; display: inline-flex; gap: 8px; align-items: center; } .gpb-angel summary::-webkit-details-marker { display: none; }
 .gpb-angel summary .d { font-weight: 800; letter-spacing: 2px; color: #b8860b; }
 .gpb-angel p { margin: 6px 0 8px; opacity: 0.8; }
@@ -390,7 +397,7 @@ user-select: none;
 position: absolute;
 bottom: 8px;
 right: 14px;
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 0.75rem;
 letter-spacing: 1px;
 opacity: 0.7;
@@ -403,13 +410,13 @@ inset: 0;
 display: flex;
 align-items: center;
 justify-content: center;
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 opacity: 0.7;
 }
 
 .product .info { display: flex; flex-direction: column; gap: 10px; padding: 4px 6px 6px; }
 .product h3 {
-font-family: 'KCPelletierTyped', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-weight: 700;
 font-size: 1.9rem;
 letter-spacing: 1px;
@@ -418,7 +425,7 @@ margin: 0;
 }
 .badge {
 align-self: flex-start;
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 0.8rem;
 letter-spacing: 1.5px;
 text-transform: uppercase;
@@ -427,9 +434,9 @@ border-radius: 30px;
 background: linear-gradient(135deg, var(--btn-tan-start), var(--btn-tan-end));
 color: #000;
 }
-.product .blurb { font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 1.05rem; line-height: 1.45; margin: 0; }
-.product ul.inc { margin: 0; padding-left: 20px; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 0.95rem; line-height: 1.6; opacity: 0.9; }
-.optlabel { font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
+.product .blurb { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1.05rem; line-height: 1.45; margin: 0; }
+.product ul.inc { margin: 0; padding-left: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.95rem; line-height: 1.6; opacity: 0.9; }
+.optlabel { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
 
 .buyrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
 .price { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2.3rem; }
@@ -474,7 +481,7 @@ details.stl a { color: #ffecd2; }
 
 /* ============ Credits ============ */
 
-.album-credits { margin-top: 14px; padding: 16px 22px; text-align: center; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 1rem; line-height: 1.6; }
+.album-credits { margin-top: 14px; padding: 16px 22px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; line-height: 1.6; }
 .album-credits p { margin: 0 0 0.6em; opacity: 0.92; }
 .album-credits p:last-child { margin-bottom: 0; }
 
@@ -503,7 +510,7 @@ border: none;
 color: #fff;
 cursor: var(--hand);
 text-align: left;
-font-family: 'KCPelletierTyped', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 1.25rem;
 }
 .trk-head .num { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; opacity: 0.6; min-width: 2ch; }
@@ -515,22 +522,22 @@ font-size: 1.25rem;
 .trk.open .trk-body { grid-template-rows: 1fr; }
 .trk-inner { overflow: hidden; min-height: 0; padding: 0 4px; }
 .trk-inner h4 {
-font-family: 'KCPelletierTyped', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 0.85rem;
 letter-spacing: 2px;
 text-transform: uppercase;
 opacity: 0.7;
 margin: 6px 0 8px;
 }
-.cr { display: block; line-height: 1.5; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 1rem; margin: 0 0 14px; }
+.cr { display: block; line-height: 1.5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; margin: 0 0 14px; }
 .cr dt { display: inline; opacity: 0.7; }
 .cr dt::after { content: ': '; }
 .cr dd { display: inline; margin: 0; }
 .cr dd::after { content: '\A'; white-space: pre; }
-.lyrics .sect { font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; display: inline-block; margin-top: 0.7em; }
+.lyrics .sect { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; display: inline-block; margin-top: 0.7em; }
 .lyrics .sect:first-child { margin-top: 0; }
-.lyrics { white-space: pre-wrap; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 1.05rem; line-height: 1.6; margin: 0 0 20px; }
-.trk-inner .empty { font-family: 'KCPelletierLight', 'Courier New', monospace; opacity: 0.6; margin: 0 0 16px; }
+.lyrics { white-space: pre-wrap; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1.05rem; line-height: 1.6; margin: 0 0 20px; }
+.trk-inner .empty { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; opacity: 0.6; margin: 0 0 16px; }
 
 /* ============ Order sheet ============ */
 dialog {
@@ -544,16 +551,17 @@ color: #fff;
 box-shadow: 0 20px 60px rgba(0,0,0,0.7);
 }
 dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+dialog[open]::backdrop { animation: fjDim 0.4s ease both; } @keyframes fjDim { from { opacity: 0; } to { opacity: 1; } }   /* v52: the dim fades in (it used to snap on) */
 /* the Patreon popup (tap the framed painting): PATREON, the framed picture, a header and a line about what you get */
 .pat { align-items: center; text-align: center; gap: 14px; padding-top: 22px; }
-.pat-kicker { margin: 0; font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 1rem; letter-spacing: 6px; text-transform: uppercase; color: #ffd9a0; }
+.pat-kicker { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; letter-spacing: 6px; text-transform: uppercase; color: #ffd9a0; }
 .pat-frame { max-width: 100%; padding: 9px; background: #5e3a20; border-radius: 3px; box-shadow: inset 0 0 0 2px #8a5a32, inset 0 0 0 5px #3f2512, 0 10px 28px rgba(0,0,0,0.6); }
 .pat-frame img { display: block; max-width: 100%; max-height: 38vh; width: auto; height: auto; box-shadow: 0 0 0 2px rgba(0,0,0,0.55); }
 .pat h3 { padding-right: 0; font-size: 1.55rem; line-height: 1.15; text-align: center; letter-spacing: 1.5px; text-wrap: balance; }
 .pat-sub { margin: 0; font-size: 1.02rem; line-height: 1.45; opacity: 0.93; }
 .pat .lore-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .pat .btn:disabled { opacity: 0.55; cursor: default; }
-.sheet { padding: 24px 22px 26px; text-align: left; font-family: 'KCPelletierLight', 'Courier New', monospace; display: flex; flex-direction: column; gap: 12px; }
+.sheet { padding: 24px 22px 26px; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 12px; }
 .sheet h3 { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; margin: 0; padding-right: 36px; }
 .sheet .x {
 position: absolute;
@@ -570,7 +578,7 @@ cursor: var(--hand);
 }
 .sheet label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.9; }
 .sheet input, .sheet textarea {
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 padding: 12px;
 border-radius: 15px;
 border: 1px solid #000;
@@ -616,14 +624,14 @@ box-sizing: border-box;
 .acc-arrow[aria-expanded="true"]::before, .acc-head[aria-expanded="true"] .acc-chev::before { transform: translateY(3px) rotate(-135deg); }
 .btn.acc-head { width: 100%; justify-content: space-between; gap: 12px; animation: none; padding: 14px 22px; }
 .diy-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.diy-list .note { font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 0.9rem; opacity: 0.8; margin: 0; }
+.diy-list .note { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; opacity: 0.8; margin: 0; }
 .btn.diy-btn[aria-disabled="true"] { opacity: 0.55; }
-.pnote { font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 0.95rem; margin-left: 6px; opacity: 0.85; }
+.pnote { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.95rem; margin-left: 6px; opacity: 0.85; }
 .sheet .pq { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 1rem; }
 .sheet .pq .stepper { font-size: 1.1rem; gap: 10px; }
 .sheet .pq .stepper button { width: 32px; height: 32px; font-size: 1.1rem; }
 .sheet .shipnote { font-size: 0.8rem; opacity: 0.75; margin: 6px 0 0; line-height: 1.4; }
-.sheet .promo summary { font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; cursor: var(--hand); }
+.sheet .promo summary { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; cursor: var(--hand); }
 .sheet .promorow { display: flex; gap: 8px; margin-top: 8px; }
 .sheet .promorow input { flex: 1; min-width: 0; text-transform: uppercase; }
 .sheet .promorow .btn { width: auto; font-size: 1.05rem; padding: 10px 18px; }
@@ -823,10 +831,10 @@ dialog.big { width: 100vw; max-height: 86vh; max-height: 86dvh; margin: auto 0 0
 .sheet .gp-die img { width: 100%; height: 100%; display: block; }
 .sheet .gp-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 .sheet .gp .sw.on { outline: 2px solid #ffd36b; outline-offset: 2px; }
-.sheet .gp-name small { display: block; font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.72rem; letter-spacing: 0; opacity: 0.7; margin-top: 2px; }
+.sheet .gp-name small { display: block; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.72rem; letter-spacing: 0; opacity: 0.7; margin-top: 2px; }
 .topbar { position: fixed; top: 14px; right: 14px; z-index: 90; display: flex; align-items: center; gap: 10px; }
 html.game-open .topbar { display: none; }
-.viewtog { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 12px 8px; border-radius: 12px; background: linear-gradient(#2c2c31, #151517); border: 1px solid #4a4a50; color: #f3e6c8; box-shadow: 0 4px 12px rgba(0,0,0,0.5); font-family: 'KCPelletierTyped', 'Courier New', monospace; text-transform: uppercase; white-space: nowrap; }
+.viewtog { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 12px 8px; border-radius: 12px; background: linear-gradient(#2c2c31, #151517); border: 1px solid #4a4a50; color: #f3e6c8; box-shadow: 0 4px 12px rgba(0,0,0,0.5); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; text-transform: uppercase; white-space: nowrap; }
 .vt-lbl { font-size: 0.62rem; letter-spacing: 3px; opacity: 0.6; line-height: 1; }
 .vt-row { display: flex; align-items: center; gap: 8px; }
 .vt-opt { background: none; border: 0; padding: 2px 0; color: inherit; font: inherit; font-size: 0.78rem; letter-spacing: 1.2px; opacity: 0.5; cursor: var(--hand); -webkit-tap-highlight-color: transparent; }
@@ -854,23 +862,23 @@ html.list-view .scene-tip { display: none; }
 .lvis img { max-width: 92%; max-height: 92%; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.55); }
 .linfo { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .linfo h3 { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.55rem; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; line-height: 1.1; }
-.linfo p { white-space: pre-line; margin: 0; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 0.9rem; line-height: 1.4; opacity: 0.85; }
+.linfo p { white-space: pre-line; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; line-height: 1.4; opacity: 0.85; }
 .lact { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 2px; }
 .lprice { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.5rem; }
 .lact .btn.small { font-size: 1rem; padding: 8px 18px; }
 @media (max-width: 520px) { .listview { padding: 62px 10px 22px 34px; } .lrow { grid-template-columns: 104px 1fr; gap: 10px; padding: 8px; } .linfo h3 { font-size: 1.2rem; } .linfo p { font-size: 0.8rem; } .lprice { font-size: 1.2rem; } .lact .btn.small { font-size: 0.9rem; padding: 7px 14px; } }
-.jtlink { background: none; border: 0; padding: 4px 2px; color: #ffecd2; font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.78rem; letter-spacing: 0.8px; text-decoration: underline; opacity: 0.8; cursor: var(--hand); }
+.jtlink { background: none; border: 0; padding: 4px 2px; color: #ffecd2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.78rem; letter-spacing: 0.8px; text-decoration: underline; opacity: 0.8; cursor: var(--hand); }
 .jtlink:hover { opacity: 1; }
 .buyact { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .sheet .sheetprice { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 1rem; }
 .sheet .sheetprice b { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.9rem; font-weight: normal; }
-.sheet .justthis > summary { cursor: var(--hand); font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 0; text-align: center; opacity: 0.9; list-style: none; text-decoration: underline; }
+.sheet .justthis > summary { cursor: var(--hand); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 0; text-align: center; opacity: 0.9; list-style: none; text-decoration: underline; }
 .sheet .justthis > summary::-webkit-details-marker { display: none; }
 .sheet .justthis[open] > summary { opacity: 0.7; }
 .sheet .justthis.inq > summary { display: none; }
 .sheet .jt-body { display: flex; flex-direction: column; gap: 12px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.18); }
 html.list-view .edge { z-index: 70; }
-.scene-tip { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; padding: 5px 9px; border-radius: 7px; background: rgba(20,14,12,0.82); border: 1px solid rgba(255,236,210,0.18); color: #f3e6c8; font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 12px; line-height: 1.35; letter-spacing: 0.3px; white-space: nowrap; opacity: 0; transition: opacity 0.14s; }
+.scene-tip { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; padding: 5px 9px; border-radius: 7px; background: rgba(20,14,12,0.82); border: 1px solid rgba(255,236,210,0.18); color: #f3e6c8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 12px; line-height: 1.35; letter-spacing: 0.3px; white-space: nowrap; opacity: 0; transition: opacity 0.14s; }
 .scene-tip.on { opacity: 1; }
 .scene-tip small { display: block; opacity: 0.65; font-size: 11px; }
 @media (hover: none) { .scene-tip { display: none; } }
@@ -933,7 +941,7 @@ transition: transform 0.06s, box-shadow 0.06s, filter 0.15s; -webkit-tap-highlig
 @keyframes crtOn { 0% { transform: scaleY(0.02); filter: brightness(3); } 55% { transform: scaleY(1.02); filter: brightness(1.8); } 100% { transform: none; filter: none; } }
 .go-x { position: absolute; top: 12px; right: 12px; z-index: 5; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: rgba(12, 6, 8, 0.88); color: #fff; font-size: 1rem; font-weight: 700; line-height: 1; opacity: 1; cursor: var(--hand); box-shadow: 0 0 0 2px rgba(0,0,0,0.65), 0 3px 12px rgba(0,0,0,0.7); transition: background 0.15s, transform 0.15s; }   /* clear to see on any picture: solid dark button, white ring and X (same size as before) */
 .go-x:hover, .go-x:focus-visible { background: #d4181f; transform: scale(1.06); outline: none; }
-.go-ask { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: min(86vw, 340px); padding: 18px; border-radius: 22px; background: linear-gradient(160deg, #6a3328, #3a1a16); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 16px 50px rgba(0,0,0,0.8); font-family: 'KCPelletierLight', 'Courier New', monospace; }
+.go-ask { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: min(86vw, 340px); padding: 18px; border-radius: 22px; background: linear-gradient(160deg, #6a3328, #3a1a16); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 16px 50px rgba(0,0,0,0.8); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
 .go-ask[hidden] { display: none; }
 .go-ask p { margin: 0 0 14px; font-size: 1.05rem; line-height: 1.4; }
 .go-ask-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
@@ -953,7 +961,7 @@ html { scroll-behavior: auto; }
 body, h1, .floating-text, .btn, .floating-logo, .section h2, .product.deluxe { animation: none !important; }
 }
 /* the side buttons are little neon signs bolted to the edges of the window. Wide screens: a bigger sign (words stacked, a curved arrow down and over toward that room) on two mounting bars. Thin, tall and phone screens: a small vertical neon tab (one short word, one tube outline) on two tiny bars. */
-.edge { --neon: #d98ac4; --neon-rgb: 217, 138, 196; position: fixed; top: 50%; transform: translateY(-50%); z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 30px; padding: 12px 0 10px; text-decoration: none; color: #f2dcee; background: rgba(12, 6, 14, 0.72); border: 1.5px solid rgba(var(--neon-rgb), 0.55); border-radius: 10px; box-shadow: 0 0 5px rgba(var(--neon-rgb), 0.35), 0 0 14px rgba(var(--neon-rgb), 0.18), inset 0 0 7px rgba(var(--neon-rgb), 0.16); text-shadow: 0 0 2px rgba(255, 255, 255, 0.6), 0 0 7px rgba(var(--neon-rgb), 0.8), 0 0 14px rgba(var(--neon-rgb), 0.45); font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; transition: opacity 0.2s, background 0.2s, box-shadow 0.2s, text-shadow 0.2s; cursor: var(--hand); -webkit-tap-highlight-color: transparent; }
+.edge { --neon: #d98ac4; --neon-rgb: 217, 138, 196; position: fixed; top: 50%; transform: translateY(-50%); z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 30px; padding: 12px 0 10px; text-decoration: none; color: #f2dcee; background: rgba(12, 6, 14, 0.72); border: 1.5px solid rgba(var(--neon-rgb), 0.55); border-radius: 10px; box-shadow: 0 0 5px rgba(var(--neon-rgb), 0.35), 0 0 14px rgba(var(--neon-rgb), 0.18), inset 0 0 7px rgba(var(--neon-rgb), 0.16); text-shadow: 0 0 2px rgba(255, 255, 255, 0.6), 0 0 7px rgba(var(--neon-rgb), 0.8), 0 0 14px rgba(var(--neon-rgb), 0.45); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; transition: opacity 0.2s, background 0.2s, box-shadow 0.2s, text-shadow 0.2s; cursor: var(--hand); -webkit-tap-highlight-color: transparent; }
 .edge-r { --neon: #7fc9d6; --neon-rgb: 127, 201, 214; color: #dcf4f8; }
 .edge-l { left: 5px; }
 .edge-r { right: 5px; }
@@ -998,11 +1006,16 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 .sheet .prev canvas { width: 100%; max-width: 360px; height: auto; }
 /* v44: the album viewer in the vinyl order sheet: as wide as the sheet, with a label under it and a back button */
 .sheet .prev.has-sleeve { display: block; }
+.crew-wrap { width: 100%; } .crew3d { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; } .crew3d.grabbing { cursor: grabbing; }   /* v52: the crewneck viewer */
 .sleeve-wrap { position: relative; width: 100%; }
 .sheet .prev canvas.sleeve3d { display: block; width: 100%; max-width: none; aspect-ratio: 5 / 4; touch-action: pan-y; } .sheet .prev canvas.sleeve3d.grabbing { cursor: grabbing !important; }
 .sleeve-label { text-align: center; font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; margin-top: 2px; min-height: 1.3em; }
 .sleeve-back { position: absolute; left: 4px; top: 4px; font: inherit; font-size: 1rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
 .sleeve-back[hidden] { display: none; }
+.sleeve-cta { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 8px 18px; border-radius: 999px; background: rgba(20,14,12,0.5); color: #fff; font: 600 0.95rem -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.4px; opacity: 0; transition: opacity 0.6s; pointer-events: none; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); white-space: nowrap; } .sleeve-cta.on { opacity: 1; }   /* v52: "tap to open" over the spinning sleeve after 3 seconds */
+.sleeve-tools { position: absolute; right: 4px; top: 4px; display: flex; gap: 6px; } .sleeve-tools[hidden] { display: none; }
+.sleeve-tools button { font: inherit; font-size: 0.9rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
+dialog.whiteback .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0,0.35); background: rgba(255,255,255,0.7); }   /* v52: Zoom and Flip on the chosen piece */
 .sleeve-hint { text-align: center; font-size: 0.72rem; opacity: 0; transition: opacity 0.4s; margin-top: 2px; letter-spacing: 0.5px; } .sleeve-hint.on { opacity: 0.55; }   /* v45 */
 .sleeve-hint.big { font-size: 1rem; font-weight: 600; letter-spacing: 0.6px; } .sleeve-hint.big.on { opacity: 0.85; }   /* v51: the closed sleeve's "tap to look inside" is bigger */
 .sleeve-tag { position: absolute; transform: translate(-50%, 4px); font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0; transition: opacity 0.4s; pointer-events: none; white-space: nowrap; } .sleeve-tag.on { opacity: 0.8; }
@@ -1053,7 +1066,7 @@ body { background-image: var(--grain), linear-gradient(45deg, #884a40, #64332b, 
 .pnote, .diy-list .note { font-size: 1rem; }
 .sheet input, .sheet textarea { font-size: 1.05rem; }
 /* v45: the record flying up off the table and flipping into the page (see flyOpen) */
-.fly-wrap { position: fixed; inset: 0; z-index: 200; pointer-events: none; perspective: 1400px; }
+.fly-wrap { position: fixed; inset: 0; z-index: 200; pointer-events: none; perspective: 1400px; background: rgba(0,0,0,0); transition: background 0.9s ease; } .fly-wrap.go { background: rgba(0,0,0,0.6); }   /* v52: the room dims while the record flies up, so the page opens onto the same dim with no snap */
 .fly-card, .fly-disc { position: fixed; transform-origin: 50% 50%; transform-style: preserve-3d; }
 .fly-wrap.go .fly-card, .fly-wrap.go .fly-disc { transition: left 0.72s cubic-bezier(.2,1.25,.35,1), top 0.72s cubic-bezier(.2,1.25,.35,1), width 0.72s cubic-bezier(.2,1.25,.35,1), height 0.72s cubic-bezier(.2,1.25,.35,1), transform 0.72s cubic-bezier(.2,1.1,.35,1), opacity 0.2s; }
 .fly-wrap.slide .fly-disc { transition: left 0.45s cubic-bezier(.55,0,.75,.4), transform 0.45s ease-in, opacity 0.2s; }
@@ -1072,8 +1085,8 @@ body { background-image: var(--grain), linear-gradient(45deg, #884a40, #64332b, 
   background: conic-gradient(from -28deg, rgba(255,230,225,0) 0deg, rgba(255,230,225,0.42) 4deg, rgba(255,230,225,0) 8deg, rgba(255,230,225,0) 180deg, rgba(255,230,225,0.3) 184deg, rgba(255,230,225,0) 188deg);
   -webkit-mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); }
 /* the page on the white back of the record: fills the screen, dark text on white */
-dialog.whiteback { width: min(calc(100vw - 48px), calc(100vh - 48px)) !important; width: min(calc(100vw - 48px), calc(100dvh - 48px)) !important; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-width: none !important; max-height: none !important; margin: auto !important; border-radius: 18px !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
-dialog.whiteback::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: none; }
+dialog.whiteback { width: min(calc(100vw - 48px), calc(100vh - 48px)) !important; width: min(calc(100vw - 48px), calc(100dvh - 48px)) !important; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-width: none !important; max-height: none !important; margin: auto !important; border-radius: 0 !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
+dialog.whiteback::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: none; } dialog.whiteback[open]::backdrop { animation: none; }
 dialog.whiteback .sheet { max-width: 720px; margin: 0 auto; padding-top: 40px; }
 dialog.whiteback .sheet .note, dialog.whiteback .sheet label, dialog.whiteback .optlabel { color: #3a2e27; opacity: 1; }
 dialog.whiteback .sheet .note a, dialog.whiteback a { color: #8a1020; }
@@ -1320,7 +1333,7 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <button type="button" class="rk rk-back rk-keep">&#9666; Menu</button>
 <button type="button" class="rk c-vinyl" data-open="vinyl">Vinyl</button>
 <button type="button" class="rk c-poster" data-open="poster">Poster</button>
-<button type="button" class="rk c-shirt" data-open="shirt">Shirts</button>
+<button type="button" class="rk c-shirt" data-open="shirt">Crewneck</button>
 <button type="button" class="rk c-floppy" data-open="floppy">Digital</button>
 </div>
 <div class="rack-sub" id="sub-bm" role="menu">
@@ -1536,7 +1549,7 @@ const PRODUCTS = [
     id: 'deluxe', type: 'deluxe', name: 'Angel Investor Edition', price: 444, cta: 'Inquire', badge: 'One of one',
     pieces: ['jesse', 'marco', 'grant'],
     blurb: 'The only one ever made. Made by Jesse and hand-painted by Justin, it is the best way to support our fully-independent art.',
-    includes: ['Hand-painted resin pieces (Jesse, Marco, Grant)', 'Signed record: The Game on transparent ruby red vinyl', 'Dichroic glass die (color-shifting, iridescent)', 'Brass Fearjoy coin (made by Jesse)', 'Any piece of clothing from the merch store', 'Free entry to any future show'],
+    includes: ['Hand-painted resin pieces (Jesse, Marco, Grant)', 'Signed record: The Game on transparent ruby red vinyl', 'Dichroic glass die (color-shifting, iridescent)', 'Brass Fearjoy coin (made by Jesse)', 'Any piece of clothing from the merch store', 'Entry to any one future show'],
     more: ['Fully unique and collectible', 'Handwritten lyric sheet', "You'll be added to the album credits", 'Heads are high-quality resin, not plastic']
   }
 ];
@@ -1592,9 +1605,8 @@ function sleeveMats(c, A, upright) {   /* the 4 edges of a sleeve box in its own
   const spine = new THREE.MeshStandardMaterial({ map: spineTex(c, A, upright), roughness: 0.7 });
   return { edge, spine };
 }
-const SHIRT_COLORS = [
-  { id: 'white', name: 'White', hex: '#EFEDE6', ink: '#111111', design: 'camcorder', print: 'camcorder print' },
-  { id: 'black', name: 'Black', hex: '#141414', ink: '#FFFFFF', design: 'crew', print: 'game pieces print' }
+const SHIRT_COLORS = [   /* v52: the one Fearjoy crewneck (was a white and a black tee) */
+  { id: 'black', name: 'Black', hex: '#141414', ink: '#FFFFFF', design: 'crewneck', print: 'embroidered FEARJOY patch' }
 ];
 /* the shirt prints are made once the pictures and busts are ready (see the cart section): ART.cam = the feathered camcorder picture, ART.crew = the three busts */
 const ART = { cam: null, crew: null, listeners: [] };
@@ -1608,7 +1620,7 @@ const SHIRT_SIZES = ['S', 'M', 'L', 'XL', 'XXL'];
 const ITEMS = [
   { id: 'vinyl',  item: true, kind: 'vinyl',  type: 'item', name: 'The Game on vinyl', price: CONFIG.prices.vinyl },
   { id: 'poster', item: true, kind: 'poster', type: 'item', name: 'Camcorder poster',  price: CONFIG.prices.poster },
-  { id: 'shirt',  item: true, kind: 'shirt',  type: 'item', name: 'Fearjoy tee',       price: CONFIG.prices.shirt }
+  { id: 'shirt',  item: true, kind: 'shirt',  type: 'item', name: 'Fearjoy crewneck', price: CONFIG.prices.shirt }
 ];
 
 /* Songs in album order. Credits are [label, value] pairs shown as written in your docs. Empty credits or lyrics show "coming soon". */
@@ -2613,7 +2625,7 @@ function buildExtras(v, painted, st) {
       g.strokeStyle = '#8a5a08'; g.lineWidth = 4; g.setLineDash([10, 7]); g.strokeRect(16, 16, W - 32, H - 32); g.setLineDash([]);
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#5a3604';
       let tpx = 46; g.font = tpx + "px " + FONT_S; while (tpx > 20 && g.measureText('ADMIT ONE').width > W - 90) { tpx -= 2; g.font = tpx + "px " + FONT_S; } g.fillText('ADMIT ONE', W / 2, H * 0.4);   /* v50b: smaller (was 62px) */
-      g.font = "46px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText('any show', W / 2, H * 0.72);
+      g.font = "600 62px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"; g.fillText('any show', W / 2, H * 0.72);   /* v52: bigger, plain sans (was the typewriter) */
       tkTex.needsUpdate = true;
     };
     drawTicket();
@@ -2743,7 +2755,7 @@ function buildScene(v, p) {
 
   const n = ids.length;
   const R = n === 1 ? 0 : (n <= 3 ? (painted ? 1.0 : 1.2) : 1.6);   /* Angel edition: the painted pieces sit a little closer together */
-  v.zoom = painted ? 1.06 : 1;   /* v50: was 0.96; a little further back so the sleeve in the back fits */   /* and the camera moves in, so they look a little bigger than on the other cards */
+  v.zoom = painted ? 1.2 : 1;   /* v50: was 0.96; a little further back so the sleeve in the back fits */   /* and the camera moves in, so they look a little bigger than on the other cards */
   v.glowMain = [];
   ids.forEach((id, i) => {
     const idx = PEOPLE.findIndex(x => x.id === id);
@@ -2756,10 +2768,18 @@ function buildScene(v, p) {
     v.stage.add(head);
   });
 
-  if (withExtras && p.bundleTray) bundleBits(v, st);   /* v51: the vinyl page add-on: die and coin on the same tray */
-  else if (withExtras) buildExtras(v, painted, st);   /* die + coin now live on their own trays */
+  if (p.bundleTray) {   /* v52: the vinyl page add-on: the pieces small and in a line, the die on the left and the coin on the right, no tray */
+    const gap = 1.08, half = (n - 1) * gap / 2;
+    v.stage.children.slice().forEach((h, i) => { h.position.set(-half + i * gap, 0, 0); h.rotation.y = 0; h.userData.ph = i * 1.3; });
+    bundleBits(v, st, half + 1.15);
+    v.tray = null; v.fixed = true; v.stage.rotation.y = 0;
+    v.radius = half + 1.6; v.fit();
+    if (v.visible) kickLoads(v);
+    return;
+  }
+  if (withExtras) buildExtras(v, painted, st);   /* die + coin now live on their own trays */
 
-  const pr = (n === 1 ? 1.1 : R + 0.85);
+  const pr = (n === 1 ? 1.1 : R + (painted ? 0.62 : 0.85));   /* v52: the Angel edition pieces tray is a little smaller, so the record tray behind it has room */
   v.tray = { pr, pts: ids.map((id, i) => { const a = (i / n) * Math.PI * 2; return [Math.sin(a) * R, Math.cos(a) * R]; }) };   /* where the tray and the pieces are, for the tap test */
   const mainPed = pedestal(pr, painted);
   v.stage.add(mainPed);
@@ -2768,7 +2788,7 @@ function buildScene(v, p) {
     angelLights(v.scene);
     v.stage.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial && !o.material.envMap) { o.material.envMap = goldEnv(); o.material.envMapIntensity = 0.25; o.material.needsUpdate = true; } });
     if (!v.angelVinyl) { v.angelVinyl = angelVinyl(); v.scene.add(v.angelVinyl); }
-    v.angelVinyl.position.set(0, -0.05, -(pr + 0.55));
+    v.angelVinyl.position.set(0, -0.05, -(pr + 0.98));   /* v52: back far enough that the two trays never touch */
     const of = v.onFrame; v.onFrame = t => { if (of) of(t); v.angelVinyl.userData.spin.rotation.y = REDUCE ? 0.4 : t * 0.0005; };
   }
   v.radius = pr;
@@ -2820,18 +2840,28 @@ function applyGlow(group, k, strength) {
    Click the TV to play, click the coin to flip it (real 50/50), click the die to roll it. */
 /* 3D merch table at a show: a drape backdrop with a banner, a poster and two shirts, and a table with the record and board, the radio, a floppy disk, the player pieces on a tray, and the mailbox and letter. Records lean in a stack under the table.
    Everything opens a buy popup (the same order sheet as LP1) or one of the page popups. */
-function loadCrewneck(cb) {   /* v52: the crewneck model: Draco-packed (about 4 MB) where the browser can unpack it, else the plain file (about 7 MB) */
-  if (!THREE.GLTFLoader) return;
-  let done = false, triedPlain = false;
-  const got = g => { if (done) return; done = true; cb(g.scene); };
-  const plain = () => { if (done || triedPlain) return; triedPlain = true; new THREE.GLTFLoader().load('/models/fearjoy-crewneck.glb', got, undefined, () => {}); };
-  if (THREE.DRACOLoader && typeof WebAssembly === 'object') {
-    const gl = new THREE.GLTFLoader(), dl = new THREE.DRACOLoader();
-    dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/'); gl.setDRACOLoader(dl);
-    gl.load('/models/fearjoy-crewneck-draco.glb', got, undefined, plain);
-    setTimeout(plain, 9000);   /* if the unpacker never arrives (blocked or offline), fall back to the plain file */
-  } else plain();
+let CREW_P = null;
+function crewModel() {   /* v52: the crewneck model, loaded once: Draco-packed (about 4 MB) where the browser can unpack it, else the plain file (about 7 MB). Its colors are adjusted once for how these scenes draw color. */
+  if (CREW_P) return CREW_P;
+  CREW_P = new Promise(res => {
+    if (!THREE.GLTFLoader) return;
+    let done = false, triedPlain = false;
+    const got = g => {
+      if (done) return; done = true;
+      g.scene.traverse(o => { if (o.isMesh) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => { if (m.color) m.color.convertLinearToSRGB(); ['map', 'emissiveMap'].forEach(k => { if (m[k]) { m[k].encoding = THREE.LinearEncoding; m[k].needsUpdate = true; } }); m.needsUpdate = true; }); } });
+      res(g.scene);
+    };
+    const plain = () => { if (done || triedPlain) return; triedPlain = true; new THREE.GLTFLoader().load('/models/fearjoy-crewneck.glb', got, undefined, () => {}); };
+    if (THREE.DRACOLoader && typeof WebAssembly === 'object') {
+      const gl = new THREE.GLTFLoader(), dl = new THREE.DRACOLoader();
+      dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/'); gl.setDRACOLoader(dl);
+      gl.load('/models/fearjoy-crewneck-draco.glb', got, undefined, plain);
+      setTimeout(plain, 9000);   /* if the unpacker never arrives (blocked or offline), fall back to the plain file */
+    } else plain();
+  });
+  return CREW_P;
 }
+function loadCrewneck(cb) { crewModel().then(m => { const c = m.clone(true); c.traverse(o => { if (o.isMesh) o.userData.noHit = true; }); cb(c); }); }   /* each caller gets its own copy (the materials are shared) */
 function makeStore(el) {
   const v = { el, visible: false, fixed: true, navigated: false, onFrame: null };
   try {
@@ -3127,7 +3157,7 @@ function makeStore(el) {
     loadCrewneck(model => {
       const CS = 2.15;   /* the model is 0.83 tall; this makes it about the size the tees were */
       model.scale.setScalar(CS); model.position.y = -0.83 * CS + 0.02; model.rotation.y = Math.PI;   /* (the model's front, with the patch, faces the other way) */
-      model.traverse(o => { if (o.isMesh) { noHit(o); const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => { if (m.color) m.color.convertLinearToSRGB(); ['map', 'emissiveMap'].forEach(k => { if (m[k]) { m[k].encoding = THREE.LinearEncoding; m[k].needsUpdate = true; } }); m.needsUpdate = true; }); } });   /* (this scene draws its colors without the sRGB step, so the model's pictures are read the same way) */
+      model.traverse(o => { if (o.isMesh) noHit(o); });
       sw.add(model);
     });
     shirts.push(grp);
@@ -4003,6 +4033,7 @@ if (HAVE_GL) {
     whenNear(el, () => { viewers[p.id] = makeViewer(el, p); });
   });
   viewers['desk'] = makeStore($('[data-viewer="desk"]'));
+  setTimeout(crewSnapshot, 1500);   /* v52 */
   $$('[data-title-die]').forEach((tel, i) => whenNear(tel, () => { const tv2 = makeTitleDie(tel); if (tv2) viewers['title' + i] = tv2; else tel.classList.add('nogl'); }));
   requestAnimationFrame(frame);
 } else {
@@ -4101,9 +4132,8 @@ function sheetOptionsHTML(p) {
       <div class="swatches" role="group" aria-label="Sleeve color">${ALBUM_COLORS.map((c, i) => `<button type="button" class="sw color" data-opt="vinyl:color:${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')}</div>
       <p class="note cname" id="itemNote"></p>${qtyHTML(p)}${gpbHTML()}`;   /* v51: + the game pieces add-on */
   }
-  if (p.kind === 'shirt') {
-    return `<div class="prev"><canvas id="itemPrev" width="360" height="250"></canvas></div><div class="optlabel">Color</div>
-      <div class="swatches" role="group" aria-label="Shirt color">${SHIRT_COLORS.map((c, i) => `<button type="button" class="sw color" data-opt="shirt:color:${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')}</div>
+  if (p.kind === 'shirt') {   /* v52: the crewneck comes in one color, so no color swatches */
+    return `<div class="prev"><canvas id="itemPrev" width="360" height="250"></canvas></div>
       <p class="note cname" id="shirtNote"></p>
       <div class="optlabel" style="margin-top:12px">Size</div>
       <div class="chips" role="group" aria-label="Size">${SHIRT_SIZES.map(z => `<button type="button" class="chip" data-opt="shirt:size:${z}">${z}</button>`).join('')}</div>${qtyHTML(p)}`;
@@ -4216,19 +4246,21 @@ function sleeveViewer() {
   const label = document.createElement('div'); label.className = 'sleeve-label'; wrap.appendChild(label);
   const hint = document.createElement('div'); hint.className = 'sleeve-hint'; const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches; const HINTS = { closed: 'tap to look inside', focus: 'tap or drag to flip' };   /* v51: Grant's wording */   /* v46: a hint on the closed sleeve too */ wrap.appendChild(hint);
   const tags = ['cover', 'insert', 'vinyl'].map(n => { const d = document.createElement('div'); d.className = 'sleeve-tag'; d.textContent = n; wrap.appendChild(d); return d; });   /* the little names under each piece */
+  const cta = document.createElement('div'); cta.className = 'sleeve-cta'; cta.textContent = 'tap to open'; wrap.appendChild(cta);   /* v52 */
+  const tools = document.createElement('div'); tools.className = 'sleeve-tools'; tools.hidden = true; tools.innerHTML = '<button type="button" data-st="zoom">Zoom</button><button type="button" data-st="flip">Flip</button>'; wrap.appendChild(tools);
   const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'sleeve-back'; backBtn.textContent = '\u2190 back'; backBtn.hidden = true; wrap.appendChild(backBtn);
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   canvas.addEventListener('webglcontextlost', ev => ev.preventDefault(), false);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 16 / 11, 0.1, 80);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x7a5a50, 0.62));   /* v45: softer light, so the art is not washed out */
-  const key = new THREE.DirectionalLight(0xffffff, 0.42); key.position.set(2, 3, 6); scene.add(key);
-  const back = new THREE.DirectionalLight(0xffffff, 0.42); back.position.set(-2, 2, -6); scene.add(back);
-  [[-6, 0.5, 3], [6, 0.5, 3]].forEach(p => { const f = new THREE.DirectionalLight(0xfff0e0, 0.18); f.position.set(p[0], p[1], p[2]); scene.add(f); });
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x7a5a50, 0.72));   /* v45: softer light, so the art is not washed out (v52: a little brighter again, was 0.62) */
+  const key = new THREE.DirectionalLight(0xffffff, 0.5); key.position.set(2, 3, 6); scene.add(key);
+  const back = new THREE.DirectionalLight(0xffffff, 0.48); back.position.set(-2, 2, -6); scene.add(back);
+  [[-6, 0.5, 3], [6, 0.5, 3]].forEach(p => { const f = new THREE.DirectionalLight(0xfff0e0, 0.22); f.position.set(p[0], p[1], p[2]); scene.add(f); });
   const tex = n => { const t = new THREE.Texture(); t.anisotropy = 4; artImg(n, im => { t.image = im; t.needsUpdate = true; }); return t; };
   const edge = new THREE.MeshStandardMaterial({ color: 0xf0ece2, roughness: 0.8 });
   const frontM = new THREE.MeshStandardMaterial({ color: 0xe8e8e8, roughness: 0.7 }), backM = new THREE.MeshStandardMaterial({ color: 0xe8e8e8, roughness: 0.7 });
-  const piece = (name, obj) => { const g = new THREE.Group(); g.add(obj); obj.userData.piece = name; scene.add(g); return { name, g, obj, p: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, v: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, t: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, spin: 0 }; };
+  const piece = (name, obj) => { const g = new THREE.Group(); g.add(obj); obj.userData.piece = name; scene.add(g); return { name, g, obj, p: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, v: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, t: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, spin: 0, sw: 0 }; };   /* v52: sw = the sway it has right now (eased, so it never jumps) */
   const jacket = piece('jacket', new THREE.Mesh(new THREE.BoxGeometry(2, 2, 0.05), [edge, edge, edge, edge, frontM, backM]));   /* (the edges and the spine take the sleeve color in show()) */
   const insert = piece('insert', new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.92, 0.006), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: tex('insert-front'), color: 0xe8e8e8, roughness: 0.75 }), new THREE.MeshStandardMaterial({ map: tex('insert-back'), color: 0xe8e8e8, roughness: 0.75 })]));
   const discTex = side => { const c = document.createElement('canvas'); c.width = c.height = 512; drawRubyDisc(c.getContext('2d'), 512, 512, null, 0.9); const t = new THREE.CanvasTexture(c); t.center.set(0.5, 0.5); t.rotation = LABEL_TURN; artImg(side, im => { drawRubyDisc(c.getContext('2d'), 512, 512, im, 0.9); t.needsUpdate = true; }); return t; };
@@ -4238,7 +4270,7 @@ function sleeveViewer() {
   const record = piece('record', recMesh);
   const PIECES = [jacket, insert, record], NAMES = { jacket: 'Album art', insert: 'Insert', record: 'Vinyl' };
   PIECES.forEach((p, i) => { p.ph = i * 2.1; });   /* each piece sways on its own beat */
-  let hover = null, hoverK = 0;   /* v51: the piece under the mouse grows a little and wiggles */
+  let hover = null, hoverK = 0, zoomed = false, lastAct = 0;   /* v52: zoomed = the chosen piece is shown extra big; lastAct = last time anyone touched the viewer */   /* v51: the piece under the mouse grows a little and wiggles */
   let mode = 'closed', focus = null, openAt = 0, t0 = 0, last = 0, raf = 0, color = '', drag = null, spinA = 0, camZ = 0;   /* spinA: the closed sleeve's slow full turn; camZ: the camera eases in close for the lone sleeve and back out for all three */
   const setT = (pc, x, y, z, s, ry) => { const t = pc.t; t.x = x; t.y = y; t.z = z; t.s = s; if (ry != null) t.ry = ry; };
   const nearestFace = ry => Math.round(ry / Math.PI) * Math.PI;   /* (0 = front, PI = back, ...) */
@@ -4246,11 +4278,12 @@ function sleeveViewer() {
     if (mode === 'closed') { setT(jacket, 0, 0, 0, 1.55); return; }
     if (mode === 'open') { setT(jacket, -2.25, 0, 0, 1, nearestFace(jacket.t.ry)); setT(insert, 0, 0, 0, 1, nearestFace(insert.t.ry)); setT(record, 2.2, 0, 0, 1.02, nearestFace(record.t.ry)); return; }
     const others = PIECES.filter(p => p !== focus);   /* focus: the chosen piece comes forward and big, the other two step back to the lower corners */
+    if (zoomed) { setT(focus, 0, 0.05, 1.15, 2.05); others.forEach((p, i) => setT(p, i ? 3.9 : -3.9, -1.6, -4, 0.35, nearestFace(p.t.ry))); return; }   /* v52: Zoom: the chosen piece fills the view */
     setT(focus, 0, 0.12, 0.6, 1.62);
     others.forEach((p, i) => setT(p, i ? 2.75 : -2.75, -0.95, -2.2, 0.5, nearestFace(p.t.ry)));
   }
   function setLabel() {
-    hint.textContent = mode === 'closed' ? HINTS.closed : HINTS.focus; hint.classList.toggle('on', mode === 'focus' || mode === 'closed'); hint.classList.toggle('big', mode === 'closed');
+    hint.textContent = HINTS.focus; hint.classList.toggle('on', mode === 'focus'); tools.hidden = mode !== 'focus'; tools.querySelector('[data-st="zoom"]').textContent = zoomed ? 'Zoom out' : 'Zoom';   /* v52: the closed sleeve's hint sits over it now (cta) */
     if (mode !== 'focus') { label.textContent = ''; return; }
     const side = Math.cos(focus.p.ry) >= 0 ? 'front' : 'back';
     label.textContent = NAMES[focus.name] + ' \u2013 ' + (focus.name === 'record' ? (side === 'front' ? 'A side' : 'B side') : side);   /* v51: the record says A side / B side */
@@ -4258,17 +4291,22 @@ function sleeveViewer() {
   function expand() {
     if (mode !== 'closed') return;
     mode = 'open'; openAt = performance.now();
-    const a = ((spinA % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); jacket.p.ry = a > Math.PI ? a - Math.PI * 2 : a; spinA = 0;   /* (it comes out of its spin facing front) */
+    const a = ((spinA % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); jacket.p.ry = a > Math.PI ? a - Math.PI * 2 : a; spinA = 0; PIECES.forEach(q => { q.sw = 0; });   /* (it comes out of its spin facing front) */
     [insert, record].forEach(p => { p.g.visible = false; Object.assign(p.p, { x: jacket.p.x, y: jacket.p.y, z: -0.03, s: 1, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
     setT(jacket, -2.25, 0, 0, 1, 0); jacket.t.ry = 0;
     setT(insert, jacket.p.x, 0, -0.03, 1, 0); setT(record, jacket.p.x, 0, -0.03, 1.02, 0);
-    setTimeout(() => { insert.g.visible = true; if (mode === 'open') setT(insert, 0, 0, 0, 1, 0); }, 260);   /* the insert slides out first... */
-    setTimeout(() => { record.g.visible = true; if (mode === 'open') setT(record, 2.2, 0, 0, 1.02, 0); }, 620);   /* ...then the record */
+    setTimeout(() => { insert.g.visible = true; if (mode === 'open') setT(insert, 0, 0, -0.35, 1, 0); }, 260);   /* the insert slides out first... (v52: a little behind the sleeve, so they never pass through each other) */
+    setTimeout(() => { record.g.visible = true; if (mode === 'open') setT(record, 2.2, 0, -0.7, 1.02, 0); }, 620);   /* ...then the record, further behind */
+    setTimeout(() => { if (mode === 'open') { insert.t.z = 0; record.t.z = 0; } }, 1250);   /* once they are clear of each other, they all come level */
     backBtn.hidden = true; setLabel();
   }
-  function focusOn(p) { if (mode === 'closed') return expand(); [insert, record].forEach(q => { q.g.visible = true; }); if (focus && focus !== p) focus.t.ry = nearestFace(focus.p.ry); mode = 'focus'; focus = p; layout(); backBtn.hidden = false; setLabel(); }
-  function overview() { if (mode === 'closed') return; mode = 'open'; focus = null; layout(); backBtn.hidden = true; setLabel(); }
+  function focusOn(p) { if (mode === 'closed') return expand(); if (focus !== p) zoomed = false; [insert, record].forEach(q => { q.g.visible = true; }); if (focus && focus !== p) focus.t.ry = nearestFace(focus.p.ry); mode = 'focus'; focus = p; layout(); backBtn.hidden = false; setLabel(); }
+  function overview() { if (mode === 'closed') return; zoomed = false; mode = 'open'; focus = null; layout(); backBtn.hidden = true; setLabel(); }
   backBtn.addEventListener('click', e => { e.stopPropagation(); overview(); });
+  tools.addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b || mode !== 'focus') return; e.stopPropagation(); lastAct = performance.now();
+    if (b.dataset.st === 'zoom') { zoomed = !zoomed; layout(); setLabel(); }
+    else { focus.p.ry += focus.sw; focus.sw = 0; focus.t.ry = nearestFace(focus.p.ry) + Math.PI; }   /* Flip: over to the other side, smoothly from wherever it is */
+  });
   const fit = () => {
     const w = canvas.clientWidth || 360, h = canvas.clientHeight || 250;
     renderer.setSize(w, h, false); camera.aspect = w / h;
@@ -4303,11 +4341,14 @@ function sleeveViewer() {
     hoverK += ((hover ? 1 : 0) - hoverK) * Math.min(1, 0.15 * dt);
     PIECES.forEach(pc => {
       spring(pc, dt);
-      const sway = mode === 'closed' ? (pc === jacket ? spinA : 0) : (pc.g.visible && !(drag && drag.p === pc) ? Math.sin(t / 1300 + pc.ph) * 0.3 : 0);   /* v46: open, every piece sways clearly back and forth, the big one too (not while you are turning it); closed, the sleeve spins */
+      const swT = mode === 'closed' ? 0 : (pc.g.visible && !(drag && drag.p === pc) && t - openAt > 1300 ? Math.sin(t / 1300 + pc.ph) * 0.3 : 0);   /* v46: open, every piece sways clearly back and forth, the big one too (not while you are turning it); closed, the sleeve spins */
+      pc.sw += (swT - pc.sw) * Math.min(1, 0.05 * dt);   /* v52: the sway eases in and out, so nothing ever jumps from where it is */
+      const sway = mode === 'closed' ? (pc === jacket ? spinA : 0) : pc.sw;
       const hv = pc === hover && !(drag && drag.p === pc) ? hoverK : 0;
-      pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s) * (1 + 0.06 * hv)); pc.g.rotation.y = pc.p.ry + sway; pc.g.rotation.z = REDUCE ? 0 : Math.sin(t / 70) * 0.035 * hv * Math.max(0, Math.sin(t / 520));   /* v51: hover = a little bigger and a small wiggle */
+      pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s) * (1 + 0.03 * hv)); pc.g.rotation.y = pc.p.ry + sway; pc.g.rotation.z = REDUCE ? 0 : Math.sin(t / 260) * 0.018 * hv;   /* v51: hover = a little bigger and a small wiggle (v52: gentler and smooth) */
     });
     if (mode === 'focus') setLabel();
+    cta.classList.toggle('on', mode === 'closed' && t - Math.max(lastAct, t0) > 3000);   /* v52: "tap to open" after 3 seconds of nothing */
     PIECES.forEach((pc, i) => {   /* the names sit just under each piece while all three are showing */
       const on = mode === 'open' && pc.g.visible && t - openAt > 900;
       tags[i].classList.toggle('on', on);
@@ -4316,8 +4357,10 @@ function sleeveViewer() {
     if (canvas.width !== Math.round((canvas.clientWidth || 360) * renderer.getPixelRatio())) fit();
     renderer.render(scene, camera);
   };
-  canvas.addEventListener('pointerdown', e => { const p = pickAt(e); drag = { x: e.clientX, x0: e.clientX, p: mode === 'focus' && p === focus ? focus : null, hit: p }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
+  canvas.addEventListener('pointerdown', e => { lastAct = performance.now(); const p0 = pickAt(e); if (mode === 'focus' && p0 === focus) { focus.p.ry += focus.sw; focus.t.ry = focus.p.ry; focus.sw = 0; }   /* v52: take hold of it exactly where it is */
+    const p = p0; drag = { x: e.clientX, x0: e.clientX, p: mode === 'focus' && p === focus ? focus : null, hit: p }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
   canvas.addEventListener('pointermove', e => {
+    lastAct = performance.now();
     if (drag) { if (drag.p) { const dx = e.clientX - drag.x; drag.p.p.ry += dx * 0.012; drag.p.t.ry = drag.p.p.ry; drag.p.v.ry = 0; canvas.classList.add('grabbing'); } drag.x = e.clientX; return; }
     const p = pickAt(e); hover = mode === 'closed' ? (closedHit(e) ? jacket : null) : (p && p.g.visible ? p : null);
     canvas.style.cursor = mode === 'closed' ? (hover ? 'pointer' : 'default') : p ? (mode === 'focus' && p === focus ? 'grab' : 'pointer') : 'default';
@@ -4343,7 +4386,7 @@ function sleeveViewer() {
         const sm = sleeveMats(c, 2 / 0.05, true); jacket.obj.material = [sm.edge, sm.spine, sm.edge, sm.edge, frontM, backM];   /* v45: the edges in the sleeve's color, titles on the spine */
       }
       if (fresh) {
-        mode = 'closed'; focus = null; t0 = performance.now(); backBtn.hidden = true; spinA = 0; camZ = 0;
+        mode = 'closed'; focus = null; zoomed = false; lastAct = 0; t0 = performance.now(); backBtn.hidden = true; spinA = 0; camZ = 0;
         PIECES.forEach(p => { Object.assign(p.p, { x: 0, y: 0, z: 0, s: 1.55, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
         insert.g.visible = record.g.visible = false; layout(); setLabel();
       }
@@ -4373,6 +4416,7 @@ function drawVinylPrev(g, W, H, c) {   /* the sleeve is the chosen color; the re
   g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 3; g.strokeRect(sx + 1.5, sy + 1.5, sz - 3, sz - 3);
 }
 function drawShirtPrev(g, W, H, c) {
+  if (CREW_IMG) { const k = Math.min(W / CREW_IMG.width, H / CREW_IMG.height) * 0.96; g.drawImage(CREW_IMG, (W - CREW_IMG.width * k) / 2, (H - CREW_IMG.height * k) / 2, CREW_IMG.width * k, CREW_IMG.height * k); return; }   /* v52: a picture of the 3D crewneck once it has loaded */
   const sc = 128, ox = W / 2, oy = 22, X = x => ox + x * sc, Y = y => oy - y * sc;
   g.save(); g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 16; g.shadowOffsetY = 6;
   g.fillStyle = c.hex; g.beginPath();
@@ -4383,6 +4427,55 @@ function drawShirtPrev(g, W, H, c) {
   g.fillStyle = sh; g.fill();
   drawShirtArt(g, c, X(0), Y(-0.68), sc);
 }
+/* v52: the crewneck in the order sheet: it turns slowly back and forth, and you can drag it round. Also makes one still picture of it for the cart and the list. */
+let CREW_IMG = null, CREWV = null;
+function crewSnapshot() {
+  if (!HAVE_GL) return;
+  loadCrewneck(m => {
+    try {
+      const c = document.createElement('canvas'); c.width = 360; c.height = 250;
+      const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 360 / 250, 0.1, 50);
+      sc.add(new THREE.HemisphereLight(0xffffff, 0x6a5048, 0.95)); const k = new THREE.DirectionalLight(0xffffff, 0.8); k.position.set(2, 3, 5); sc.add(k);
+      m.rotation.y = Math.PI + 0.25; m.position.y = -0.42; sc.add(m);
+      cam.position.set(0, 0.06, 2.05); cam.lookAt(0, 0, 0); r.render(sc, cam);
+      const im = new Image(); im.onload = () => { CREW_IMG = im; try { listDraw(); } catch (x) {} if (cartDlg.open) cartRender(); if (cur && cur.kind === 'shirt') drawItemPreview(cur); };
+      im.src = c.toDataURL(); r.dispose(); try { r.forceContextLoss(); } catch (x) {}
+    } catch (e) {}
+  });
+}
+function crewViewer() {
+  if (CREWV !== null) return CREWV;
+  CREWV = false;
+  if (!HAVE_GL) return false;
+  const wrap = document.createElement('div'); wrap.className = 'crew-wrap';
+  const canvas = document.createElement('canvas'); canvas.className = 'crew3d'; wrap.appendChild(canvas);
+  let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 4 / 3, 0.1, 50);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6a5048, 0.9));
+  const key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(2, 3, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffe2c8, 0.45); rim.position.set(-3, 2, -4); scene.add(rim);
+  const holder = new THREE.Group(); scene.add(holder);
+  loadCrewneck(m => { m.position.y = -0.42; m.rotation.y = Math.PI; holder.add(m); });
+  let rotY = 0, vel = 0, drag = null, raf = 0;
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX }; vel = 0; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} canvas.classList.add('grabbing'); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; drag.x = e.clientX; rotY += dx * 0.012; vel = dx * 0.012; });
+  const end = () => { drag = null; canvas.classList.remove('grabbing'); };
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  const fit = () => { const w = canvas.clientWidth || 360, h = canvas.clientHeight || 270; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const tv = Math.tan(cam.fov * Math.PI / 360); cam.position.set(0, 0.05, Math.max(0.46 / tv, 0.46 / (tv * cam.aspect)) + 0.36); cam.lookAt(0, 0, 0); };
+  const loop = t => {
+    if (!wrap.isConnected) { raf = 0; return; }
+    raf = requestAnimationFrame(loop);
+    if (!dlg.open) return;
+    if (!drag) { rotY += vel; vel *= 0.94; }
+    holder.rotation.y = rotY + (REDUCE || drag ? 0 : Math.sin(t / 1800) * 0.45);
+    if (canvas.width !== Math.round((canvas.clientWidth || 360) * renderer.getPixelRatio())) fit();
+    renderer.render(scene, cam);
+  };
+  CREWV = { show(host) { if (wrap.parentNode !== host) host.appendChild(wrap); rotY = 0; vel = 0; fit(); if (!raf) raf = requestAnimationFrame(loop); } };
+  return CREWV;
+}
 function drawItemPreview(p) {
   const cv = $('#itemPrev'); if (!cv) return;
   const g = cv.getContext('2d'), st = S[p.id];
@@ -4392,7 +4485,11 @@ function drawItemPreview(p) {
     if (sv) { cv.style.display = 'none'; cv.parentNode.classList.add('has-sleeve'); sv.show(cv.parentNode, ALBUM_COLORS[st.color]); return; }
     drawVinylPrev(g, cv.width, cv.height, ALBUM_COLORS[st.color]);
   }
-  else if (p.kind === 'shirt') drawShirtPrev(g, cv.width, cv.height, SHIRT_COLORS[st.color]);
+  else if (p.kind === 'shirt') {   /* v52: the crewneck turns in 3D; the flat drawing stays as the fallback */
+    const cw = crewViewer();
+    if (cw) { cv.style.display = 'none'; cv.parentNode.classList.add('has-sleeve'); cw.show(cv.parentNode); return; }
+    drawShirtPrev(g, cv.width, cv.height, SHIRT_COLORS[st.color]);
+  }
 }
 if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("38px 'KCStrikerSans'"), document.fonts.load("15px 'KCPelletierTyped'")]).then(() => { if (cur && cur.item) drawItemPreview(cur); }).catch(() => {});
 function updateSheet() {
@@ -4550,7 +4647,7 @@ function lineFromProduct(p) {   /* the current choices on an order sheet, as a c
   const st = S[p.id];
   if (p.kind === 'vinyl') return { key: 'vinyl:' + st.color, label: 'The Game on vinyl', detail: 'Sleeve color: ' + ALBUM_COLORS[st.color].name, price: p.price, qty: st.qty };
   if (p.kind === 'poster') return { key: 'poster', label: 'Camcorder poster', detail: '', price: p.price, qty: st.qty };
-  if (p.kind === 'shirt') return { key: 'shirt:' + st.color + ':' + st.size, label: 'Fearjoy shirt', detail: SHIRT_COLORS[st.color].name, price: p.price, qty: st.qty, shirt: st.color, size: st.size };
+  if (p.kind === 'shirt') return { key: 'shirt:' + st.color + ':' + st.size, label: 'Fearjoy crewneck', detail: SHIRT_COLORS[st.color].name, price: p.price, qty: st.qty, shirt: st.color, size: st.size };
   if (p.type === 'kit') return { key: 'kit:' + p.id + ':' + st.die, label: p.name, detail: 'Die color: ' + ((DIE_COLORS.find(x => x.id === st.die) || {}).name || ''), price: p.price, qty: st.qty };
   if (p.type === 'single') {
     const picks = PEOPLE.filter(pp => st.pick.has(pp.id)), n = picks.reduce((a, pp) => a + st.pick.get(pp.id), 0);
@@ -4568,12 +4665,12 @@ function cartAdd(l, quiet) {
 }
 function defaultLine(id) {   /* the simple add-ons offered in the cart */
   if (id === 'poster') return lineFromProduct(getP('poster'));
-  if (id === 'shirt') return { key: 'shirt:1:M', label: 'Fearjoy shirt', detail: SHIRT_COLORS[1].name, price: CONFIG.prices.shirt, qty: 1, shirt: 1, size: 'M' };
+  if (id === 'shirt') return { key: 'shirt:0:M', label: 'Fearjoy crewneck', detail: SHIRT_COLORS[0].name, price: CONFIG.prices.shirt, qty: 1, shirt: 0, size: 'M' };
   if (id === 'vinyl') return { key: 'vinyl:0', label: 'The Game on vinyl', detail: 'Sleeve color: ' + ALBUM_COLORS[0].name, price: CONFIG.prices.vinyl, qty: 1 };
   const p = getP(id);
   return { key: 'kit:' + id + ':' + S[id].die, label: p.name, detail: 'Die color: ' + ((DIE_COLORS.find(x => x.id === S[id].die) || {}).name || ''), price: p.price, qty: 1 };
 }
-const ADDONS = [['poster', 'Camcorder poster'], ['shirt', 'Fearjoy shirt'], ['gp', 'Game pieces'], ['vinyl', 'The Game on vinyl']];
+const ADDONS = [['poster', 'Camcorder poster'], ['shirt', 'Fearjoy crewneck'], ['gp', 'Game pieces'], ['vinyl', 'The Game on vinyl']];
 const lineHas = id => CART.lines.some(l => l.key.indexOf(id === 'gp' ? 'kit:' : id) === 0);   /* 'gp' = either game pieces kit */
 
 /* the game pieces add-on: one die that keeps changing color (tap it to pick a color), then Trio or Full band with their prices */
@@ -4722,7 +4819,7 @@ $('#addCart').addEventListener('click', () => {
   if (GPB.afterVinyl) { closeSheet(); return; }   /* v51: "No thanks, done" */
   cartAdd(l);
   if (cur.kind === 'vinyl' && !CART.lines.some(x => x.key.indexOf('kit:') === 0) && $('#gpb')) {   /* v51: the vinyl is in; offer the pieces as a package deal before closing */
-    GPB.open = true; GPB.deal = true; GPB.afterVinyl = true; gpbSync();
+    GPB.deal = true; GPB.afterVinyl = true; gpbSync();
     $('#addCart').textContent = 'No thanks, done';
     $('#gpb').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
     return;
@@ -4738,27 +4835,30 @@ const DEAL_NOTE = ' (package deal with the vinyl)';
 const GPB = { open: false, kit: 'core-trio', deal: false, afterVinyl: false };
 const vinylCount = () => CART.lines.filter(l => l.key.indexOf('vinyl:') === 0).reduce((a, l) => a + l.qty, 0);
 const dealCount = () => CART.lines.filter(l => l.deal).reduce((a, l) => a + l.qty, 0);
-function gpbHTML() {
+function gpbHTML() {   /* v52: no 2D thumb and no open/close head: the 3D pieces in a row, Trio / Full band, die color, Add pieces, then "More details" */
   const reg = getP(GPB.kit).price;
-  return `<div class="gpb${GPB.open ? ' open' : ''}${GPB.deal ? ' deal' : ''}" id="gpb">
-    <button type="button" class="gpb-head" data-gpb="toggle" aria-expanded="${GPB.open}"><canvas id="gpbThumb" width="168" height="112"></canvas><span class="t">Add game pieces<small>Play the board on the back cover</small></span><span class="from">from <s>${money(getP('core-trio').price)}</s> <b>${money(DEAL['core-trio'])}</b></span><span class="chev">\u25BE</span></button>
-    <div class="gpb-body">
-      <div class="viewer gpb-3d" id="gpb3d"></div>
-      <div class="gpb-row"><div class="seg" role="group" aria-label="Which kit"><button type="button" data-gpb="kit:core-trio" class="${GPB.kit === 'core-trio' ? 'on' : ''}">Trio</button><button type="button" data-gpb="kit:full-band" class="${GPB.kit === 'full-band' ? 'on' : ''}">Full band</button></div>
-      <span class="gpb-price" id="gpbPrice"><s>${money(reg)}</s> <b>${money(DEAL[GPB.kit])}</b></span>
-      <button type="button" class="chip on" data-gpb="add" id="gpbAdd">Add game pieces</button></div>
+  return `<div class="gpb${GPB.deal ? ' deal' : ''}" id="gpb">
+    <div class="gpb-top"><span class="t">Add game pieces<small>Play the board on the back cover</small></span><span class="gpb-price" id="gpbPrice"><s>${money(reg)}</s> <b>${money(DEAL[GPB.kit])}</b></span></div>
+    <div class="viewer gpb-3d" id="gpb3d"></div>
+    <div class="gpb-row"><div class="seg" role="group" aria-label="Which kit"><button type="button" data-gpb="kit:core-trio" class="${GPB.kit === 'core-trio' ? 'on' : ''}">Trio</button><button type="button" data-gpb="kit:full-band" class="${GPB.kit === 'full-band' ? 'on' : ''}">Full band</button></div>
+    <div class="gpb-dice" id="gpbDice" role="group" aria-label="Die color"></div></div>
+    <button type="button" class="gpb-add" data-gpb="add" id="gpbAdd">Add pieces</button>
+    <p class="gpb-by">Pieces handmade by Jesse</p>
+    <details class="gpb-more"><summary>More details</summary><ul id="gpbInc"></ul>
       <details class="gpb-angel"><summary><span class="d">$$$</span>Angel Investor Edition<span class="d">$$$</span></summary><p>The one-of-one, hand-painted set with a signed record and more. $444.</p><button type="button" class="chip" data-gpb="angel">Take a look</button></details>
-    </div></div>`;
+    </details></div>`;
 }
 function gpbSync() {
   const el = $('#gpb'); if (!el) return;
-  el.classList.toggle('open', GPB.open); el.classList.toggle('deal', GPB.deal);
-  el.querySelector('.gpb-head').setAttribute('aria-expanded', GPB.open);
+  el.classList.toggle('deal', GPB.deal);
+  const p = getP(GPB.kit), st = S[GPB.kit];
   $$('#gpb [data-gpb^="kit:"]').forEach(b => b.classList.toggle('on', b.dataset.gpb === 'kit:' + GPB.kit));
-  $('#gpbPrice').innerHTML = `<s>${money(getP(GPB.kit).price)}</s> <b>${money(DEAL[GPB.kit])}</b>`;
-  $('#gpbAdd').textContent = vinylCount() > dealCount() ? 'Add game pieces' : 'Add vinyl + pieces';
-  const th = $('#gpbThumb'); if (th && !th.dataset.drawn) { th.dataset.drawn = 1; drawPiecesPrev(th.getContext('2d'), th.width, th.height, 'core-trio'); }
-  if (GPB.open) gpb3d();
+  $('#gpbPrice').innerHTML = `<s>${money(p.price)}</s> <b>${money(DEAL[GPB.kit])}</b>`;
+  $('#gpbDice').innerHTML = (p.colors || []).map(cid => DIE_COLORS.find(x => x.id === cid)).map(c =>
+    `<button type="button" class="sw dice${c.id === st.die ? ' sel' : ''}" data-gpb="die:${c.id}" style="background-image:url(${dieSwatchURL(c)})" aria-label="${c.name}" title="${c.name}"></button>`).join('');
+  $('#gpbInc').innerHTML = (p.includes || []).map(x => '<li>' + x + '</li>').join('');
+  $('#gpbAdd').textContent = vinylCount() > dealCount() ? 'Add pieces' : 'Add vinyl + pieces';
+  gpb3d();
 }
 function gpb3d() {
   if (!HAVE_GL) return;
@@ -4769,11 +4869,16 @@ function gpb3d() {
   if (!v) { v = makeViewer(el, bp); if (v) viewers.gpb = v; return; }
   if (v.p.id !== bp.id) { v.p = bp; buildScene(v, bp); }
 }
-function bundleBits(v, st) {   /* the plain die and the marble coin from the pieces popup, on the same tray as the pieces */
-  const die = makeDie('#ffffff', '#111111'); recolorDie(die, st.die); die.scale.setScalar(1.25); die.position.set(-0.5, 0.29, -0.1); die.rotation.y = 0.5; v.stage.add(die);
-  const cg = new THREE.Group(); cg.position.set(0.55, 0.3 * 1.3 + 0.01, -0.3); v.stage.add(cg);
-  const coin = makeCoin(false); coin.scale.setScalar(1.3); coin.rotation.x = Math.PI / 2; cg.add(coin);
-  v.onFrame = t => { cg.rotation.y = REDUCE ? 0.5 : t * 0.0011; };
+function bundleBits(v, st, x) {   /* v52: the plain die on the left and the marble coin on the right of the row of pieces; each piece turns a little on its own */
+  const heads = v.stage.children.slice();
+  const die = makeDie('#ffffff', '#111111'); recolorDie(die, st.die); die.scale.setScalar(1.15); die.position.set(-x, 0.29, 0); die.rotation.set(0.35, 0.6, 0); v.stage.add(die); v.die = die;
+  const cg = new THREE.Group(); cg.position.set(x, 0.42, 0); v.stage.add(cg);
+  const coin = makeCoin(false); coin.scale.setScalar(1.2); coin.rotation.x = Math.PI / 2; cg.add(coin);
+  v.onFrame = t => {
+    cg.rotation.y = REDUCE ? 0.5 : t * 0.0011;
+    die.rotation.y = REDUCE ? 0.6 : 0.6 + t * 0.0004;
+    heads.forEach(h => { h.rotation.y = REDUCE ? 0 : Math.sin(t / 1400 + h.userData.ph) * 0.35; });
+  };
 }
 function gpbAdd() {
   const kit = GPB.kit, p = getP(kit), st = S[kit];
@@ -4800,8 +4905,8 @@ function dealSync() {   /* the package price only counts once per vinyl in the c
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-gpb]'); if (!b) return;
   const a = b.dataset.gpb;
-  if (a === 'toggle') { GPB.open = !GPB.open; gpbSync(); }
-  else if (a.indexOf('kit:') === 0) { GPB.kit = a.slice(4); gpbSync(); }
+  if (a.indexOf('kit:') === 0) { GPB.kit = a.slice(4); gpbSync(); }
+  else if (a.indexOf('die:') === 0) { setDie(GPB.kit, a.slice(4)); const v = viewers.gpb; if (v && v.die) recolorDie(v.die, a.slice(4)); gpbSync(); }
   else if (a === 'add') gpbAdd();
   else if (a === 'angel') { closeSheet(); setTimeout(() => { openKits(); setTimeout(() => { const c = $('#p-deluxe'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' }); }, 60); }, 60); }
 });
@@ -4975,7 +5080,7 @@ function lvRows() {
   });
   const dx = pc('deluxe');
   rows.push(Object.assign({ sec: '', key: 'deluxe', name: dx.name, desc: 'One of one. ' + dx.blurb.split('. ')[0] + '.', price: money(dx.price), btn: ['Inquire', 'sheet:deluxe'], open: 'kitsat:deluxe', draw: (g, W, H) => drawPiecesPrev(g, W, H, 'deluxe') }, pv('deluxe')));
-  SHIRT_COLORS.forEach((c, i) => rows.push(Object.assign({ sec: i === 0 ? 'Shirts' : '', key: 'shirt' + i, name: c.name + ' shirt', desc: c.print.charAt(0).toUpperCase() + c.print.slice(1) + '.', price: money(CONFIG.prices.shirt), btn: ['Choose size', 'shirt:' + i], open: 'shirt:' + i, draw: (g, W, H) => drawShirtPrev(g, W, H, c) }, snap('shirt' + i))));
+  SHIRT_COLORS.forEach((c, i) => rows.push(Object.assign({ sec: i === 0 ? 'Crewneck' : '', key: 'shirt' + i, name: 'Fearjoy crewneck', desc: 'Black fleece crewneck with an embroidered FEARJOY patch.', price: money(CONFIG.prices.shirt), btn: ['Choose size', 'shirt:' + i], open: 'shirt:' + i, draw: (g, W, H) => drawShirtPrev(g, W, H, c) }, snap('shirt' + i))));
   rows.push(Object.assign({ sec: 'More', key: 'poster', name: 'Camcorder poster', desc: 'Printed poster of the camcorder.', price: money(CONFIG.prices.poster), btn: ['Add to cart', 'add:poster'], just: 'poster', open: 'sheet:poster', img: encodeURI(CONFIG.loreFolder + CONFIG.posterImage) }, snap('poster')));
   rows.push(Object.assign({ sec: '', key: 'floppy', name: 'Digital goods', desc: 'Song downloads, stems and more. Coming soon.', price: '', btn: ['Coming soon', 'floppy:'], open: 'floppy:', draw: drawFloppyPrev }, snap('floppy')));
   rows.push(Object.assign({ sec: '', key: 'mail', name: 'Email list', desc: 'News and new drops, straight to your inbox.', price: '', btn: ['Join', 'mail:'], open: 'mail:', draw: drawMailPrev }, snap('mail')));

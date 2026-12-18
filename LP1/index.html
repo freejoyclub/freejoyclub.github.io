@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- LP1 (v63) -->
+<!-- LP1 (v64) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -25,13 +25,13 @@ unicode-range: U+0020-0022, U+0024, U+0026-0029, U+002B-002E, U+0030-003B, U+003
 }
 /* Body text. unicode-range = only the characters this font really draws. Characters it shows as a filler logo (# & * + ; < > @ [ \ ] ^ ` { | } ~) fall through to Courier New. */
 @font-face {
-font-family: 'KCPelletierLight';
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 src: url('/KCPelletierTyped-Light.otf') format('opentype');
 unicode-range: U+0020-0022, U+0024-0025, U+0027-0029, U+002C-003A, U+003D, U+003F, U+0041-005A, U+005F, U+0061-007A, U+00C0-00FF, U+2018-2019, U+201C-201D;
 }
 /* Body headers (Verse 1, Chorus, Credits, Lyrics). Same filler-character rule as above. */
 @font-face {
-font-family: 'KCPelletierTyped';
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 src: url('/KCPelletierTyped(typewriter-cool).otf') format('opentype');
 unicode-range: U+0020-0022, U+0024-0025, U+0027-0029, U+002C-003A, U+003D, U+003F, U+0041-005A, U+005F, U+0061-007A, U+00C0-00FF, U+2018-2019, U+201C-201D;
 }
@@ -158,7 +158,7 @@ h1.title .title-die { width: 1.05em; height: 1.05em; margin: -0.14em 0; }
 }
 
 .floating-text {
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 1.6rem;
 margin: 20px 0 30px 0;
 text-shadow: 0 0 10px var(--glow-color);
@@ -264,7 +264,7 @@ animation: flicker 5s infinite;
 }
 
 .section .sub {
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 1.1rem;
 line-height: 1.5;
 margin: 0 0 26px;
@@ -289,7 +289,7 @@ bottom: 110px;
 transform: translateX(-50%) translateY(10px);
 background: rgba(0,0,0,0.8);
 color: #fff;
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 padding: 12px 22px;
 border-radius: 40px;
 border: 1px solid rgba(255,255,255,0.2);
@@ -309,7 +309,7 @@ max-width: 88vw;
 
 /* Print-your-own STL button, under the single piece display */
 .diy-row { display: flex; justify-content: center; margin: -4px 0 0; }
-.btn.diy-btn { width: auto; max-width: 100%; padding: 10px 20px; font-family: 'KCPelletierTyped', 'Courier New', monospace; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; animation: none; }
+.btn.diy-btn { width: auto; max-width: 100%; padding: 10px 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; animation: none; }
 .diy-btn[aria-disabled="true"] { pointer-events: none; }
 
 /* Symbols the heading font does not have: plain outlined sans-serif */
@@ -370,7 +370,7 @@ user-select: none;
 position: absolute;
 bottom: 8px;
 right: 14px;
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 0.75rem;
 letter-spacing: 1px;
 opacity: 0.7;
@@ -383,13 +383,13 @@ inset: 0;
 display: flex;
 align-items: center;
 justify-content: center;
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 opacity: 0.7;
 }
 
 .product .info { display: flex; flex-direction: column; gap: 10px; padding: 4px 6px 6px; }
 .product h3 {
-font-family: 'KCPelletierTyped', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-weight: 700;
 font-size: 1.9rem;
 letter-spacing: 1px;
@@ -398,7 +398,7 @@ margin: 0;
 }
 .badge {
 align-self: flex-start;
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 0.8rem;
 letter-spacing: 1.5px;
 text-transform: uppercase;
@@ -407,9 +407,9 @@ border-radius: 30px;
 background: linear-gradient(135deg, var(--btn-tan-start), var(--btn-tan-end));
 color: #000;
 }
-.product .blurb { font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 1.05rem; line-height: 1.45; margin: 0; }
-.product ul.inc { margin: 0; padding-left: 20px; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 0.95rem; line-height: 1.6; opacity: 0.9; }
-.optlabel { font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
+.product .blurb { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1.05rem; line-height: 1.45; margin: 0; }
+.product ul.inc { margin: 0; padding-left: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.95rem; line-height: 1.6; opacity: 0.9; }
+.optlabel { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
 
 .buyrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
 .price { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2.3rem; }
@@ -454,7 +454,7 @@ details.stl a { color: #ffecd2; }
 
 /* ============ Credits ============ */
 
-.album-credits { margin-top: 14px; padding: 16px 22px; text-align: center; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 1rem; line-height: 1.6; }
+.album-credits { margin-top: 14px; padding: 16px 22px; text-align: center; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; line-height: 1.6; }
 .album-credits p { margin: 0 0 0.6em; opacity: 0.92; }
 .album-credits p:last-child { margin-bottom: 0; }
 
@@ -483,7 +483,7 @@ border: none;
 color: #fff;
 cursor: var(--hand);
 text-align: left;
-font-family: 'KCPelletierTyped', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 1.25rem;
 }
 .trk-head .num { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; opacity: 0.6; min-width: 2ch; }
@@ -495,22 +495,22 @@ font-size: 1.25rem;
 .trk.open .trk-body { grid-template-rows: 1fr; }
 .trk-inner { overflow: hidden; min-height: 0; padding: 0 4px; }
 .trk-inner h4 {
-font-family: 'KCPelletierTyped', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 font-size: 0.85rem;
 letter-spacing: 2px;
 text-transform: uppercase;
 opacity: 0.7;
 margin: 6px 0 8px;
 }
-.cr { display: block; line-height: 1.5; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 1rem; margin: 0 0 14px; }
+.cr { display: block; line-height: 1.5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; margin: 0 0 14px; }
 .cr dt { display: inline; opacity: 0.7; }
 .cr dt::after { content: ': '; }
 .cr dd { display: inline; margin: 0; }
 .cr dd::after { content: '\A'; white-space: pre; }
-.lyrics .sect { font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; display: inline-block; margin-top: 0.7em; }
+.lyrics .sect { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; display: inline-block; margin-top: 0.7em; }
 .lyrics .sect:first-child { margin-top: 0; }
-.lyrics { white-space: pre-wrap; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 1.05rem; line-height: 1.6; margin: 0 0 20px; }
-.trk-inner .empty { font-family: 'KCPelletierLight', 'Courier New', monospace; opacity: 0.6; margin: 0 0 16px; }
+.lyrics { white-space: pre-wrap; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1.05rem; line-height: 1.6; margin: 0 0 20px; }
+.trk-inner .empty { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; opacity: 0.6; margin: 0 0 16px; }
 
 /* ============ Order sheet ============ */
 dialog {
@@ -526,14 +526,14 @@ box-shadow: 0 20px 60px rgba(0,0,0,0.7);
 dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
 /* the Patreon popup (tap the framed painting): PATREON, the framed picture, a header and a line about what you get */
 .pat { align-items: center; text-align: center; gap: 14px; padding-top: 22px; }
-.pat-kicker { margin: 0; font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 1rem; letter-spacing: 6px; text-transform: uppercase; color: #ffd9a0; }
+.pat-kicker { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; letter-spacing: 6px; text-transform: uppercase; color: #ffd9a0; }
 .pat-frame { max-width: 100%; padding: 9px; background: #5e3a20; border-radius: 3px; box-shadow: inset 0 0 0 2px #8a5a32, inset 0 0 0 5px #3f2512, 0 10px 28px rgba(0,0,0,0.6); }
 .pat-frame img { display: block; max-width: 100%; max-height: 38vh; width: auto; height: auto; box-shadow: 0 0 0 2px rgba(0,0,0,0.55); }
 .pat h3 { padding-right: 0; font-size: 1.55rem; line-height: 1.15; text-align: center; letter-spacing: 1.5px; text-wrap: balance; }
 .pat-sub { margin: 0; font-size: 1.02rem; line-height: 1.45; opacity: 0.93; }
 .pat .lore-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .pat .btn:disabled { opacity: 0.55; cursor: default; }
-.sheet { padding: 24px 22px 26px; text-align: left; font-family: 'KCPelletierLight', 'Courier New', monospace; display: flex; flex-direction: column; gap: 12px; }
+.sheet { padding: 24px 22px 26px; text-align: left; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 12px; }
 .sheet h3 { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; margin: 0; padding-right: 36px; }
 .sheet .x {
 position: absolute;
@@ -550,7 +550,7 @@ cursor: var(--hand);
 }
 .sheet label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.9; }
 .sheet input, .sheet textarea {
-font-family: 'KCPelletierLight', 'Courier New', monospace;
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 padding: 12px;
 border-radius: 15px;
 border: 1px solid #000;
@@ -596,14 +596,14 @@ box-sizing: border-box;
 .acc-arrow[aria-expanded="true"]::before, .acc-head[aria-expanded="true"] .acc-chev::before { transform: translateY(3px) rotate(-135deg); }
 .btn.acc-head { width: 100%; justify-content: space-between; gap: 12px; animation: none; padding: 14px 22px; }
 .diy-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.diy-list .note { font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 0.9rem; opacity: 0.8; margin: 0; }
+.diy-list .note { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.9rem; opacity: 0.8; margin: 0; }
 .btn.diy-btn[aria-disabled="true"] { opacity: 0.55; }
-.pnote { font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 0.95rem; margin-left: 6px; opacity: 0.85; }
+.pnote { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.95rem; margin-left: 6px; opacity: 0.85; }
 .sheet .pq { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 1rem; }
 .sheet .pq .stepper { font-size: 1.1rem; gap: 10px; }
 .sheet .pq .stepper button { width: 32px; height: 32px; font-size: 1.1rem; }
 .sheet .shipnote { font-size: 0.8rem; opacity: 0.75; margin: 6px 0 0; line-height: 1.4; }
-.sheet .promo summary { font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; cursor: var(--hand); }
+.sheet .promo summary { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; cursor: var(--hand); }
 .sheet .promorow { display: flex; gap: 8px; margin-top: 8px; }
 .sheet .promorow input { flex: 1; min-width: 0; text-transform: uppercase; }
 .sheet .promorow .btn { width: auto; font-size: 1.05rem; padding: 10px 18px; }
@@ -821,7 +821,7 @@ transition: transform 0.06s, box-shadow 0.06s, filter 0.15s; -webkit-tap-highlig
 @keyframes crtOn { 0% { transform: scaleY(0.02); filter: brightness(3); } 55% { transform: scaleY(1.02); filter: brightness(1.8); } 100% { transform: none; filter: none; } }
 .go-x { position: absolute; top: 12px; right: 12px; z-index: 5; width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: rgba(12, 6, 8, 0.88); color: #fff; font-size: 1rem; font-weight: 700; line-height: 1; opacity: 1; cursor: var(--hand); box-shadow: 0 0 0 2px rgba(0,0,0,0.65), 0 3px 12px rgba(0,0,0,0.7); transition: background 0.15s, transform 0.15s; }   /* clear to see on any picture: solid dark button, white ring and X (same size as before) */
 .go-x:hover, .go-x:focus-visible { background: #d4181f; transform: scale(1.06); outline: none; }
-.go-ask { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: min(86vw, 340px); padding: 18px; border-radius: 22px; background: linear-gradient(160deg, #6a3328, #3a1a16); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 16px 50px rgba(0,0,0,0.8); font-family: 'KCPelletierLight', 'Courier New', monospace; }
+.go-ask { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 6; width: min(86vw, 340px); padding: 18px; border-radius: 22px; background: linear-gradient(160deg, #6a3328, #3a1a16); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 16px 50px rgba(0,0,0,0.8); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
 .go-ask[hidden] { display: none; }
 .go-ask p { margin: 0 0 14px; font-size: 1.05rem; line-height: 1.4; }
 .go-ask-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
@@ -841,7 +841,7 @@ html { scroll-behavior: auto; }
 body, h1, .floating-text, .btn, .floating-logo, .section h2, .product.deluxe { animation: none !important; }
 }
 /* the side buttons are little neon signs bolted to the edges of the window. Wide screens: a bigger sign (words stacked, a curved arrow down and over toward that room) on two mounting bars. Thin, tall and phone screens: a small vertical neon tab (one short word, one tube outline) on two tiny bars. */
-.edge { --neon: #d98ac4; --neon-rgb: 217, 138, 196; position: fixed; top: 50%; transform: translateY(-50%); z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 30px; padding: 12px 0 10px; text-decoration: none; color: #f2dcee; background: rgba(12, 6, 14, 0.72); border: 1.5px solid rgba(var(--neon-rgb), 0.55); border-radius: 10px; box-shadow: 0 0 5px rgba(var(--neon-rgb), 0.35), 0 0 14px rgba(var(--neon-rgb), 0.18), inset 0 0 7px rgba(var(--neon-rgb), 0.16); text-shadow: 0 0 2px rgba(255, 255, 255, 0.6), 0 0 7px rgba(var(--neon-rgb), 0.8), 0 0 14px rgba(var(--neon-rgb), 0.45); font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; transition: opacity 0.2s, background 0.2s, box-shadow 0.2s, text-shadow 0.2s; cursor: var(--hand); -webkit-tap-highlight-color: transparent; }
+.edge { --neon: #d98ac4; --neon-rgb: 217, 138, 196; position: fixed; top: 50%; transform: translateY(-50%); z-index: 70; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 30px; padding: 12px 0 10px; text-decoration: none; color: #f2dcee; background: rgba(12, 6, 14, 0.72); border: 1.5px solid rgba(var(--neon-rgb), 0.55); border-radius: 10px; box-shadow: 0 0 5px rgba(var(--neon-rgb), 0.35), 0 0 14px rgba(var(--neon-rgb), 0.18), inset 0 0 7px rgba(var(--neon-rgb), 0.16); text-shadow: 0 0 2px rgba(255, 255, 255, 0.6), 0 0 7px rgba(var(--neon-rgb), 0.8), 0 0 14px rgba(var(--neon-rgb), 0.45); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; transition: opacity 0.2s, background 0.2s, box-shadow 0.2s, text-shadow 0.2s; cursor: var(--hand); -webkit-tap-highlight-color: transparent; }
 .edge-r { --neon: #7fc9d6; --neon-rgb: 127, 201, 214; color: #dcf4f8; }
 .edge-l { left: 5px; }
 .edge-r { right: 5px; }
@@ -1253,7 +1253,7 @@ const PRODUCTS = [
     id: 'deluxe', type: 'deluxe', name: 'Angel Investor Edition', price: 444, cta: 'Inquire', badge: 'One of one',
     pieces: ['jesse', 'marco', 'grant'],
     blurb: 'The only one ever made. Made by Jesse and hand-painted by Justin, it is the best way to support our fully-independent art.',
-    includes: ['Hand-painted resin pieces (Jesse, Marco, Grant)', 'Signed record: The Game on transparent ruby red vinyl', 'Dichroic glass die (color-shifting, iridescent)', 'Brass Fearjoy coin (made by Jesse)', 'Any piece of clothing from the merch store', 'Free entry to any future show'],
+    includes: ['Hand-painted resin pieces (Jesse, Marco, Grant)', 'Signed record: The Game on transparent ruby red vinyl', 'Dichroic glass die (color-shifting, iridescent)', 'Brass Fearjoy coin (made by Jesse)', 'Any piece of clothing from the merch store', 'Entry to any one future show'],
     more: ['Fully unique and collectible', 'Handwritten lyric sheet', "You'll be added to the album credits", 'Heads are high-quality resin, not plastic']
   }
 ];
@@ -2259,7 +2259,7 @@ function buildExtras(v, painted, st) {
       g.strokeStyle = '#8a5a08'; g.lineWidth = 4; g.setLineDash([10, 7]); g.strokeRect(16, 16, W - 32, H - 32); g.setLineDash([]);
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#5a3604';
       let tpx = 46; g.font = tpx + "px " + FONT_S; while (tpx > 20 && g.measureText('ADMIT ONE').width > W - 90) { tpx -= 2; g.font = tpx + "px " + FONT_S; } g.fillText('ADMIT ONE', W / 2, H * 0.4);   /* v50b: smaller (was 62px) */
-      g.font = "46px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText('any show', W / 2, H * 0.72);
+      g.font = "600 62px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"; g.fillText('any show', W / 2, H * 0.72);   /* v52: bigger, plain sans (was the typewriter) */
       tkTex.needsUpdate = true;
     };
     drawTicket();
@@ -2389,7 +2389,7 @@ function buildScene(v, p) {
 
   const n = ids.length;
   const R = n === 1 ? 0 : (n <= 3 ? (painted ? 1.0 : 1.2) : 1.6);   /* Angel edition: the painted pieces sit a little closer together */
-  v.zoom = painted ? 1.06 : 1;   /* v50: was 0.96; a little further back so the sleeve in the back fits */   /* and the camera moves in, so they look a little bigger than on the other cards */
+  v.zoom = painted ? 1.2 : 1;   /* v50: was 0.96; a little further back so the sleeve in the back fits */   /* and the camera moves in, so they look a little bigger than on the other cards */
   v.glowMain = [];
   ids.forEach((id, i) => {
     const idx = PEOPLE.findIndex(x => x.id === id);
@@ -2404,7 +2404,7 @@ function buildScene(v, p) {
 
   if (withExtras) buildExtras(v, painted, st);   /* die + coin now live on their own trays */
 
-  const pr = (n === 1 ? 1.1 : R + 0.85);
+  const pr = (n === 1 ? 1.1 : R + (painted ? 0.62 : 0.85));   /* v52: the Angel edition pieces tray is a little smaller, so the record tray behind it has room */
   v.tray = { pr, pts: ids.map((id, i) => { const a = (i / n) * Math.PI * 2; return [Math.sin(a) * R, Math.cos(a) * R]; }) };   /* where the tray and the pieces are, for the tap test */
   const mainPed = pedestal(pr, painted);
   v.stage.add(mainPed);
@@ -2413,7 +2413,7 @@ function buildScene(v, p) {
     angelLights(v.scene);
     v.stage.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial && !o.material.envMap) { o.material.envMap = goldEnv(); o.material.envMapIntensity = 0.25; o.material.needsUpdate = true; } });
     if (!v.angelVinyl) { v.angelVinyl = angelVinyl(); v.scene.add(v.angelVinyl); }
-    v.angelVinyl.position.set(0, -0.05, -(pr + 0.55));
+    v.angelVinyl.position.set(0, -0.05, -(pr + 0.98));   /* v52: back far enough that the two trays never touch */
     const of = v.onFrame; v.onFrame = t => { if (of) of(t); v.angelVinyl.userData.spin.rotation.y = REDUCE ? 0.4 : t * 0.0005; };
   }
   v.radius = pr;
@@ -3196,7 +3196,13 @@ function makeDesk(el) {
   radio.rotation.y = -0.15;
   radio.scale.setScalar(0.85);
   stage.add(radio);
-  const cream = std(0xd5b38e, 0.55), brown = std(0x5a3a26, 0.75), chrome = std(0xa8adb3, 0.3, 0.6);
+  const radioTex = mkTex(256, 256, (g, w, h) => {   /* v44: a medium brown with a fine leathery grain (was plain cream) */
+    g.fillStyle = '#8b5d3b'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { const x = Math.random() * w, y = Math.random() * h, r = 0.6 + Math.random() * 1.6; g.fillStyle = Math.random() < 0.55 ? 'rgba(40,20,8,' + (0.08 + Math.random() * 0.12) + ')' : 'rgba(255,220,180,' + (0.04 + Math.random() * 0.07) + ')'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+    for (let i = 0; i < 40; i++) { const y = Math.random() * h; g.strokeStyle = 'rgba(50,25,10,0.06)'; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + 6, w * 0.6, y - 6, w, y); g.stroke(); }
+  });
+  radioTex.wrapS = radioTex.wrapT = THREE.RepeatWrapping; radioTex.repeat.set(1.6, 1.6);
+  const cream = new THREE.MeshStandardMaterial({ map: radioTex, roughness: 0.62 }), brown = std(0x2e1d12, 0.75), chrome = std(0xa8adb3, 0.3, 0.6);   /* (the name stays "cream" so nothing else changes; the feet are darker now so they show against the brown) */
   const rBody = new THREE.Mesh(roundedSlab(1.3, 0.78, 0.5, 0.12, 0.05), cream);
   rBody.position.y = 0.45; radio.add(rBody);
   [-0.5, 0.5].forEach(x => { const f = new THREE.Mesh(roundedSlab(0.2, 0.06, 0.34, 0.02, 0.015), brown); f.position.set(x, 0.03, 0); radio.add(f); });
@@ -3704,7 +3710,7 @@ function makeDesk(el) {
     fitText(g, 'LIMITED EDITION', 420, 60, INFO_HEAD); g.fillStyle = '#fff'; g.fillText('LIMITED EDITION', 0, 4);
     g.restore();
     fitText(g, 'COLLECT THE BAND', 440, 62, INFO_FONT); outlined('COLLECT THE BAND', W / 2, 188, '#ffffff');
-    g.font = "30px " + INFO_FONT; outlined('3D PRINTED PLAYER PIECES', W / 2, 242, '#fff3b0');
+    fitText(g, '3D PRINTED PLAYER PIECES', 400, 30, INFO_FONT); outlined('3D PRINTED PLAYER PIECES', W / 2, 242, '#fff3b0');   /* v52: sized to fit */
     g.save(); g.translate(W / 2, 334); g.rotate(0.14);   /* price burst */
     g.fillStyle = '#fff'; g.strokeStyle = '#d4181f'; g.lineWidth = 6; g.beginPath();
     for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, r = i % 2 ? 62 : 80; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
@@ -3714,8 +3720,8 @@ function makeDesk(el) {
     const bx = 76, by = 394, bw = 360, bh = 66;   /* blinking order button */
     g.fillStyle = infoBlink ? '#2bd45c' : '#ffe14a'; g.strokeStyle = '#1a0a05'; g.lineWidth = 5;
     g.beginPath(); g.moveTo(bx + 34, by); g.lineTo(bx + bw - 34, by); g.arc(bx + bw - 34, by + 34, 34, -Math.PI / 2, Math.PI / 2); g.lineTo(bx + 34, by + bh); g.arc(bx + 34, by + 34, 34, Math.PI / 2, Math.PI * 1.5); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = '#1a0a05'; g.textAlign = 'center'; g.font = '44px ' + INFO_FONT; g.fillText('ORDER NOW!', W / 2, by + bh / 2 + 3);   /* the button reads: ORDER NOW! */
-    g.save(); g.translate(bx + 8, by - 14); g.rotate(-0.1); g.textAlign = 'left'; g.font = 'italic 30px ' + INFO_FONT; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = '#1a0a05'; g.strokeText('click to', 0, 0); g.fillStyle = '#ffffff'; g.fillText('click to', 0, 0); g.restore(); g.textAlign = 'center';   /* "click to" is a little note above the upper left of the button */
+    g.fillStyle = '#1a0a05'; g.textAlign = 'center'; fitText(g, 'ORDER NOW!', 290, 44, INFO_FONT); g.fillText('ORDER NOW!', W / 2, by + bh / 2 + 3);   /* the button reads: ORDER NOW! (v52: sized to fit; Archivo is wide) */
+    g.save(); g.translate(bx + 8, by - 14); g.rotate(-0.1); g.textAlign = 'left'; fitText(g, 'click to', 150, 26, INFO_FONT); g.font = 'italic ' + g.font; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = '#1a0a05'; g.strokeText('click to', 0, 0); g.fillStyle = '#ffffff'; g.fillText('click to', 0, 0); g.restore(); g.textAlign = 'center';   /* "click to" is a little note above the upper left of the button */
     infoTex.needsUpdate = true;
   }
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("46px 'ArchivoExpBlack', 'KCStrikerSans'"), document.fonts.load("60px 'ArchivoExpBlack', 'KCOraleSans'"), document.fonts.load("18px 'KCPelletierTyped'")]).then(() => { if (info) drawInfo(); }).catch(() => {});
