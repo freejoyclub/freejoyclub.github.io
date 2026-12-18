@@ -793,6 +793,10 @@ html.edge-on #motionBtn.has { display: inline-flex; align-items: center; gap: 6p
 .lkChev.r { right: 3px; transform: scaleX(-1); }
 .lkChev.show { opacity: 1; }
 .lkChev svg { display: block; width: 100%; height: 100%; opacity: 0.2; transition: opacity 0.6s, filter 0.6s; }
+.lkChev.hot svg { opacity: calc(0.25 + 0.75 * var(--hot)); filter: drop-shadow(0 0 calc(4px + 10px * var(--hot)) rgba(255, 233, 176, 0.95)); transition: none; }   /* mouse at the edge: brighter the closer it is */
+.lkEdge { position: absolute; top: 0; bottom: 0; width: 110px; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.25s; }
+.lkEdge.l { left: 0; background: linear-gradient(to right, rgba(255, 233, 176, 0.32), rgba(255, 233, 176, 0.08) 45%, transparent); }
+.lkEdge.r { right: 0; background: linear-gradient(to left, rgba(255, 233, 176, 0.32), rgba(255, 233, 176, 0.08) 45%, transparent); }
 .lkChev.glow svg { opacity: 0.7; filter: drop-shadow(0 0 7px rgba(255, 233, 176, 0.95)); }
 
 /* v44: headers use Archivo (the main title font) instead of Orale Sans, a touch smaller and tighter because Archivo is much wider; the typewriter body text (descriptions, notes, popups) is about 50% bigger. Nothing here touches the 3D pictures. */
@@ -843,6 +847,9 @@ dialog.whiteback[open] > * { animation: fjIn 0.32s ease both; } @keyframes fjIn 
   -webkit-mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); }
 /* the page on the white back of the record: fills the screen, dark text on white */
 dialog.whiteback { width: min(calc(100vw - 48px), calc(100vh - 48px)) !important; width: min(calc(100vw - 48px), calc(100dvh - 48px)) !important; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-width: none !important; max-height: none !important; margin: auto !important; border-radius: 0 !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
+#vinylOv { position: fixed; inset: 0; z-index: 9000; display: none; background: rgba(0,0,0,0.6); } #vinylOv.ready { background: transparent; }
+#vinylOv iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+#vinylOv .vo-card { position: absolute; inset: 0; margin: auto; width: min(calc(100vw - 48px), calc(100dvh - 48px)); height: calc(100dvh - 48px); background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; } #vinylOv.ready .vo-card { display: none; }   /* (the white back holds the spot until the vinyl page is up) */
 dialog.whiteback::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: none; } dialog.whiteback[open]::backdrop { animation: none; }
 dialog.whiteback .sheet { max-width: 720px; margin: 0 auto; padding-top: 40px; }
 dialog.whiteback .sheet .note, dialog.whiteback .sheet label, dialog.whiteback .optlabel { color: #3a2e27; opacity: 1; }
@@ -1013,7 +1020,7 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <button type="button" class="rk rk-grp rk-keep c-bg" data-sub="audio" aria-haspopup="true" aria-expanded="false">Audio<span class="rk-arrow">&#9656;</span></button>
 <div class="rack-sub" id="sub-album" role="menu">
 <button type="button" class="rk rk-back rk-keep">&#9666; Menu</button>
-<a class="rk c-store" href="/store/?open=vinyl">Buy the Album</a>
+<a class="rk c-store" id="buyAlbum" href="/store/?open=vinyl">Buy the Album</a>
 <button type="button" class="rk c-stream" data-open="soon">Stream the Album (soon)</button>
 <a class="rk c-album" href="/LP1/">Album Companion</a>
 </div>
@@ -2665,6 +2672,16 @@ function makeDesk(el) {
   }
   const lkHint = document.createElement('div'); lkHint.id = 'lookHint'; lkHint.innerHTML = ICON_GRAB + '<span>drag to look around</span>'; el.appendChild(lkHint);
   const lkChev = ['l', 'r'].map(sd => { const d = document.createElement('div'); d.className = 'lkChev ' + sd; d.innerHTML = '<svg viewBox="0 0 20 80" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4L4 40l12 36"/></svg>'; el.appendChild(d); return d; });
+  const lkEdge = ['l', 'r'].map(sd => { const d = document.createElement('div'); d.className = 'lkEdge ' + sd; el.appendChild(d); return d; });   /* mouse-edge look: a soft glow on the screen edge */
+  let lkHotK = -1;
+  function edgeFx(hx) {   /* hx: -1..1 from the far left to the far right; past 0.72 the view turns, and the glow and chevron brighten toward the edge */
+    const a = Math.abs(hx), sd = hx < 0 ? 0 : 1;
+    let k = a > 0.72 ? Math.min(1, (a - 0.72) / 0.28) : 0;
+    if (k && !lkChev[sd].classList.contains('show')) k = 0;   /* (no glow on a side that has run out of room) */
+    k = Math.round(k * 50) / 50; const key = k ? sd * 2 + k : 0;
+    if (key === lkHotK) return; lkHotK = key;
+    [0, 1].forEach(i => { const v = i === sd ? k : 0; lkEdge[i].style.opacity = (v * (0.35 + 0.65 * v)).toFixed(3); lkChev[i].style.setProperty('--hot', v.toFixed(2)); lkChev[i].classList.toggle('hot', v > 0); });
+  }
   function lookHints(now, classic) {   /* v38: classic only. Hints only while the visitor is idle (not poking the desk), spaced further apart each time, and never again once they have looked around at all */
     const busyNow = (LK.dn && LK.dn.on) || LK.keys || LK.hot_edge || Math.abs(LK.vel) > 0.02;
     if (busyNow || Math.abs(LK.drag) > 0.01) PK.looked = true;
@@ -2706,6 +2723,7 @@ function makeDesk(el) {
         let sp = LK.keys * 0.65;
         LK.hot_edge = false;
         if (LK.hot && !REDUCE) { const a = Math.abs(LK.hx); if (a > 0.72) LK.hot_edge = true; if (a > 0.72) sp -= Math.sign(LK.hx) * 0.55 * Math.pow((a - 0.72) / 0.28, 2); }   /* slow at first, quicker toward the very edge */
+        edgeFx(LK.hot && !REDUCE ? LK.hx : 0);
         if (sp) LK.drag = dClamp(LK.drag + sp * dt);
         else if (SNAP_ON && Math.abs(LK.vel) < 0.02 && !LK.hot_edge && now - LK.act > 2500 && Math.abs(LK.drag) < 0.22 && Math.abs(LK.drag) > 0.0008) LK.drag -= LK.drag * (1 - Math.exp(-dt * 1.6));   /* a few seconds of nothing, and nearly centered on the desk: glide the rest of the way (not when you are over by the Dojo or the Store) */
       }
@@ -4657,7 +4675,7 @@ function makeDesk(el) {
       else setTimeout(() => flyOpen({   /* v45: no record link yet: the record and its cover fly up, the record slides in, the cover flips to its white back and that becomes the "Send me the album" form */
         face: '/images/album/back-white.jpg', label: CONFIG.vinylLabel, discImg: (() => { try { return vinylTex.image.toDataURL(); } catch (x) { return ''; } })(),
         cover: screenRectOf(board, v.camera, v.renderer.domElement), disc: screenRectOf(vinylG, v.camera, v.renderer.domElement), hide: [vinylG],
-        done: () => { location.href = '/store/?open=vinyl'; }   /* deferred batch: the record now opens the vinyl page on the store (was the email form) */
+        done: () => openVinylHere()   /* the record opens the store's vinyl page right here, over the table */
       }), REDUCE ? 0 : 250);
     }
     else if (tag === 'radio') openSoon('Streaming', 'Streaming links coming soon.');
@@ -5297,6 +5315,24 @@ kitsDlg.addEventListener('click', e => { if (e.target === kitsDlg || e.target.cl
 
 /* ---------- the game on the TV ---------- */
 const gameOv = $('#gameOverlay'), gameFrame = $('#gameFrame'), gameAsk = $('#gameAsk');
+/* ---------- the vinyl page, inside home: the store's own vinyl popup in a see-through frame over the table ---------- */
+function openVinylHere() {
+  let ov = document.getElementById('vinylOv');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'vinylOv'; ov.innerHTML = '<div class="vo-card"></div><iframe title="The Game on vinyl" allow="autoplay; clipboard-write"></iframe>'; document.body.appendChild(ov); }
+  ov.classList.remove('ready'); ov.style.display = 'block';
+  ov.querySelector('iframe').src = '/store/?open=vinyl&embed=1';
+}
+function closeVinylHere() {
+  const ov = document.getElementById('vinylOv'); if (!ov) return;
+  ov.style.display = 'none'; ov.querySelector('iframe').src = 'about:blank';
+  if (window.__vinylBack) window.__vinylBack();   /* the record goes back on the table */
+}
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data) return;
+  if (e.data.fearjoy === 'vinyl-open') { const ov = document.getElementById('vinylOv'); if (ov) ov.classList.add('ready'); }
+  else if (e.data.fearjoy === 'close-vinyl') closeVinylHere();
+});
+$('#buyAlbum').addEventListener('click', e => { e.preventDefault(); openVinylHere(); });
 const GAME_URL = '/game/?embed=1';   /* ?embed=1 lets the game know it is inside the TV */
 function openGame() {
   if (!gameOv.hidden) return;

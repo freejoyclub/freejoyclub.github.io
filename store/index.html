@@ -1129,9 +1129,13 @@ dialog.whiteback .stepper button { color: #1d1612; border-color: rgba(0,0,0,0.3)
 dialog.whiteback .sw { box-shadow: 0 0 0 1px rgba(0,0,0,0.22); }
 #kitsDlg .sub { font-family: 'ArchivoExpBlack', sans-serif; font-size: 1.05rem; letter-spacing: 0.02em; line-height: 1.5; }   /* v45: the pieces subtitle is a header too: Archivo, not the typewriter */
 #kitsDlg .sub .sub-small { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 0.95rem; letter-spacing: 0; }
+html.embed, html.embed body { background: transparent !important; } html.embed body { visibility: hidden; } html.embed dialog, html.embed .toast { visibility: visible; }   /* embed: just the popups, over the home table */
 </style>
 <script>
 /* v10: every load, refresh or return starts at the very top (no remembered scroll spot, no #section jump) */
+/* home embeds this page to show the vinyl page over its own table (?embed=1): only the popups show */
+const FJ_EMBED = (() => { try { return new URLSearchParams(location.search).has('embed'); } catch (e) { return false; } })();
+if (FJ_EMBED) document.documentElement.classList.add('embed');
 try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
 try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 </script>
@@ -1473,7 +1477,7 @@ window.addEventListener('load', toTop);
 window.addEventListener('pageshow', e => { if (e.persisted) toTop(); });
 (function () {
 'use strict';
-let FJ_PAUSED = false;   /* true while the game is open on the TV: all the 3D views stop drawing so the game stays smooth */
+let FJ_PAUSED = FJ_EMBED;   /* true while the game is open on the TV: all the 3D views stop drawing so the game stays smooth */
 
 /* =====================================================================
    EASY EDIT AREA
@@ -5405,7 +5409,8 @@ $('#gameStay').addEventListener('click', () => { gameAsk.hidden = true; });
 $('#gameLeave').addEventListener('click', closeGame);
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && !gameOv.hidden) { e.preventDefault(); gameAsk.hidden = !gameAsk.hidden; } });
 window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.fearjoy === 'close-game') closeGame(); });
-try { if (new URLSearchParams(location.search).get('open') === 'vinyl') { history.replaceState(null, '', location.pathname); setTimeout(() => { dlg.classList.add('whiteback'); openSheet('vinyl'); }, 200); } } catch (e) {}   /* deferred batch: the home record sends people here (/store/?open=vinyl) and the vinyl page opens straight away */   /* the game can ask to close itself */
+try { if (new URLSearchParams(location.search).get('open') === 'vinyl') { history.replaceState(null, '', location.pathname); setTimeout(() => { dlg.classList.add('whiteback'); openSheet('vinyl'); if (FJ_EMBED) parent.postMessage({ fearjoy: 'vinyl-open' }, location.origin); }, 200); } } catch (e) {}
+if (FJ_EMBED) document.addEventListener('close', () => setTimeout(() => { if (!document.querySelector('dialog[open]')) parent.postMessage({ fearjoy: 'close-vinyl' }, location.origin); }, 80), true);   /* every popup closed: home takes its table back */   /* deferred batch: the home record sends people here (/store/?open=vinyl) and the vinyl page opens straight away */   /* the game can ask to close itself */
 $$('[data-open]').forEach(b => b.addEventListener('click', () => {
   const w = b.dataset.open;
   if (w === 'vinyl' || w === 'poster' || w === 'shirt') { openSheet(w); setRackMenu(false); }
