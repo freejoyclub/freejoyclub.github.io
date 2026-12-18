@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v32) -->
+<!-- STORE (v33) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -367,21 +367,28 @@ user-select: none;
 .viewer.grabbing { cursor: grabbing; }
 .viewer canvas { width: 100%; height: 100%; display: block; }
 /* v51: the game pieces add-on on the vinyl page: a quiet row under the album that opens into a small 3D tray, Trio / Full band and the package price */
-.gpb { margin-top: 18px; border-top: 1px dashed rgba(29,22,18,0.22); padding-top: 12px; }
-.gpb-head { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 4px 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
-.gpb-head canvas { width: 84px; height: 56px; flex: none; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #fff, #e4ddd0); }
-.gpb-head .t { flex: 1; font-weight: 700; line-height: 1.2; } .gpb-head .t small { display: block; font-weight: 400; opacity: 0.65; font-size: 0.78rem; margin-top: 2px; }
-.gpb-head .from { white-space: nowrap; font-size: 0.9rem; } .gpb s { opacity: 0.5; font-weight: 400; }
-.gpb-head .chev { transition: transform 0.25s; opacity: 0.6; } .gpb.open .gpb-head .chev { transform: rotate(180deg); }
-.gpb-body { display: none; margin-top: 10px; } .gpb.open .gpb-body { display: block; }
-.gpb .viewer.gpb-3d { aspect-ratio: 16 / 9; border-radius: 14px; background: radial-gradient(circle at 50% 38%, #ffffff, #ddd5c6); }
-.gpb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.gpb { margin-top: 18px; border-top: 1px dashed rgba(29,22,18,0.22); padding-top: 12px; }   /* v52: always open: the pieces in a row, simple selectors, then the details */
+.gpb-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gpb-top .t { font-weight: 700; line-height: 1.2; } .gpb-top .t small { display: block; font-weight: 400; opacity: 0.65; font-size: 0.78rem; margin-top: 2px; }
+.gpb s { opacity: 0.5; font-weight: 400; }
+.gpb .viewer.gpb-3d { aspect-ratio: 3 / 1; margin-top: 6px; border-radius: 14px; background: none; }
+.gpb-row { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin-top: 8px; }
 .gpb .seg { display: inline-flex; border-radius: 999px; border: 1px solid rgba(29,22,18,0.3); overflow: hidden; }
 .gpb .seg button { border: 0; background: none; padding: 6px 14px; font: inherit; font-size: 0.88rem; cursor: pointer; color: inherit; }
 .gpb .seg button.on { background: #1d1612; color: #f6f3ec; }
+.gpb-dice { display: flex; flex-wrap: wrap; gap: 6px; }
+.gpb-dice .sw.dice { width: 32px; height: 32px; border-radius: 9px; background-color: rgba(0,0,0,0.04); }
+.gpb-dice .sw.dice.sel { border-color: currentColor; box-shadow: 0 0 0 2px rgba(128,128,128,0.25); background-color: rgba(0,0,0,0.06); }
 .gpb-price { font-size: 1rem; white-space: nowrap; } .gpb-price b { font-size: 1.2rem; }
-.gpb.deal .gpb-head .t::before { content: 'Package deal'; display: block; font-size: 0.68rem; letter-spacing: 1.2px; text-transform: uppercase; color: #d23a4a; margin-bottom: 2px; }
-.gpb-angel { margin-top: 14px; font-size: 0.85rem; }
+.gpb-add { display: block; width: 100%; margin-top: 12px; padding: 11px 18px; border: 0; border-radius: 999px; background: #a3142a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s; }
+.gpb-add:hover { background: #7e0f20; } .gpb-add:active { transform: scale(0.98); }
+.gpb.deal .gpb-top .t::before { content: 'Package deal'; display: block; font-size: 0.68rem; letter-spacing: 1.2px; text-transform: uppercase; color: #d23a4a; margin-bottom: 2px; }
+.gpb-by { margin: 12px 0 0; font-size: 0.85rem; opacity: 0.75; }
+.gpb-more { margin-top: 4px; font-size: 0.85rem; }
+.gpb-more > summary { cursor: pointer; list-style: none; display: inline-flex; gap: 6px; align-items: center; opacity: 0.8; } .gpb-more > summary::-webkit-details-marker { display: none; }
+.gpb-more > summary::after { content: '\25BE'; transition: transform 0.25s; } .gpb-more[open] > summary::after { transform: rotate(180deg); }
+.gpb-more ul { margin: 8px 0 0; padding-left: 18px; opacity: 0.85; } .gpb-more ul li { margin: 2px 0; }
+.gpb-angel { margin-top: 12px; font-size: 0.85rem; }
 .gpb-angel summary { cursor: pointer; color: #8a5c0c; list-style: none; display: inline-flex; gap: 8px; align-items: center; } .gpb-angel summary::-webkit-details-marker { display: none; }
 .gpb-angel summary .d { font-weight: 800; letter-spacing: 2px; color: #b8860b; }
 .gpb-angel p { margin: 6px 0 8px; opacity: 0.8; }
@@ -2761,8 +2768,16 @@ function buildScene(v, p) {
     v.stage.add(head);
   });
 
-  if (withExtras && p.bundleTray) bundleBits(v, st);   /* v51: the vinyl page add-on: die and coin on the same tray */
-  else if (withExtras) buildExtras(v, painted, st);   /* die + coin now live on their own trays */
+  if (p.bundleTray) {   /* v52: the vinyl page add-on: the pieces small and in a line, the die on the left and the coin on the right, no tray */
+    const gap = 1.08, half = (n - 1) * gap / 2;
+    v.stage.children.slice().forEach((h, i) => { h.position.set(-half + i * gap, 0, 0); h.rotation.y = 0; h.userData.ph = i * 1.3; });
+    bundleBits(v, st, half + 1.15);
+    v.tray = null; v.fixed = true; v.stage.rotation.y = 0;
+    v.radius = half + 1.6; v.fit();
+    if (v.visible) kickLoads(v);
+    return;
+  }
+  if (withExtras) buildExtras(v, painted, st);   /* die + coin now live on their own trays */
 
   const pr = (n === 1 ? 1.1 : R + (painted ? 0.62 : 0.85));   /* v52: the Angel edition pieces tray is a little smaller, so the record tray behind it has room */
   v.tray = { pr, pts: ids.map((id, i) => { const a = (i / n) * Math.PI * 2; return [Math.sin(a) * R, Math.cos(a) * R]; }) };   /* where the tray and the pieces are, for the tap test */
@@ -4804,7 +4819,7 @@ $('#addCart').addEventListener('click', () => {
   if (GPB.afterVinyl) { closeSheet(); return; }   /* v51: "No thanks, done" */
   cartAdd(l);
   if (cur.kind === 'vinyl' && !CART.lines.some(x => x.key.indexOf('kit:') === 0) && $('#gpb')) {   /* v51: the vinyl is in; offer the pieces as a package deal before closing */
-    GPB.open = true; GPB.deal = true; GPB.afterVinyl = true; gpbSync();
+    GPB.deal = true; GPB.afterVinyl = true; gpbSync();
     $('#addCart').textContent = 'No thanks, done';
     $('#gpb').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
     return;
@@ -4820,27 +4835,30 @@ const DEAL_NOTE = ' (package deal with the vinyl)';
 const GPB = { open: false, kit: 'core-trio', deal: false, afterVinyl: false };
 const vinylCount = () => CART.lines.filter(l => l.key.indexOf('vinyl:') === 0).reduce((a, l) => a + l.qty, 0);
 const dealCount = () => CART.lines.filter(l => l.deal).reduce((a, l) => a + l.qty, 0);
-function gpbHTML() {
+function gpbHTML() {   /* v52: no 2D thumb and no open/close head: the 3D pieces in a row, Trio / Full band, die color, Add pieces, then "More details" */
   const reg = getP(GPB.kit).price;
-  return `<div class="gpb${GPB.open ? ' open' : ''}${GPB.deal ? ' deal' : ''}" id="gpb">
-    <button type="button" class="gpb-head" data-gpb="toggle" aria-expanded="${GPB.open}"><canvas id="gpbThumb" width="168" height="112"></canvas><span class="t">Add game pieces<small>Play the board on the back cover</small></span><span class="from">from <s>${money(getP('core-trio').price)}</s> <b>${money(DEAL['core-trio'])}</b></span><span class="chev">\u25BE</span></button>
-    <div class="gpb-body">
-      <div class="viewer gpb-3d" id="gpb3d"></div>
-      <div class="gpb-row"><div class="seg" role="group" aria-label="Which kit"><button type="button" data-gpb="kit:core-trio" class="${GPB.kit === 'core-trio' ? 'on' : ''}">Trio</button><button type="button" data-gpb="kit:full-band" class="${GPB.kit === 'full-band' ? 'on' : ''}">Full band</button></div>
-      <span class="gpb-price" id="gpbPrice"><s>${money(reg)}</s> <b>${money(DEAL[GPB.kit])}</b></span>
-      <button type="button" class="chip on" data-gpb="add" id="gpbAdd">Add game pieces</button></div>
+  return `<div class="gpb${GPB.deal ? ' deal' : ''}" id="gpb">
+    <div class="gpb-top"><span class="t">Add game pieces<small>Play the board on the back cover</small></span><span class="gpb-price" id="gpbPrice"><s>${money(reg)}</s> <b>${money(DEAL[GPB.kit])}</b></span></div>
+    <div class="viewer gpb-3d" id="gpb3d"></div>
+    <div class="gpb-row"><div class="seg" role="group" aria-label="Which kit"><button type="button" data-gpb="kit:core-trio" class="${GPB.kit === 'core-trio' ? 'on' : ''}">Trio</button><button type="button" data-gpb="kit:full-band" class="${GPB.kit === 'full-band' ? 'on' : ''}">Full band</button></div>
+    <div class="gpb-dice" id="gpbDice" role="group" aria-label="Die color"></div></div>
+    <button type="button" class="gpb-add" data-gpb="add" id="gpbAdd">Add pieces</button>
+    <p class="gpb-by">Pieces handmade by Jesse</p>
+    <details class="gpb-more"><summary>More details</summary><ul id="gpbInc"></ul>
       <details class="gpb-angel"><summary><span class="d">$$$</span>Angel Investor Edition<span class="d">$$$</span></summary><p>The one-of-one, hand-painted set with a signed record and more. $444.</p><button type="button" class="chip" data-gpb="angel">Take a look</button></details>
-    </div></div>`;
+    </details></div>`;
 }
 function gpbSync() {
   const el = $('#gpb'); if (!el) return;
-  el.classList.toggle('open', GPB.open); el.classList.toggle('deal', GPB.deal);
-  el.querySelector('.gpb-head').setAttribute('aria-expanded', GPB.open);
+  el.classList.toggle('deal', GPB.deal);
+  const p = getP(GPB.kit), st = S[GPB.kit];
   $$('#gpb [data-gpb^="kit:"]').forEach(b => b.classList.toggle('on', b.dataset.gpb === 'kit:' + GPB.kit));
-  $('#gpbPrice').innerHTML = `<s>${money(getP(GPB.kit).price)}</s> <b>${money(DEAL[GPB.kit])}</b>`;
-  $('#gpbAdd').textContent = vinylCount() > dealCount() ? 'Add game pieces' : 'Add vinyl + pieces';
-  const th = $('#gpbThumb'); if (th && !th.dataset.drawn) { th.dataset.drawn = 1; drawPiecesPrev(th.getContext('2d'), th.width, th.height, 'core-trio'); }
-  if (GPB.open) gpb3d();
+  $('#gpbPrice').innerHTML = `<s>${money(p.price)}</s> <b>${money(DEAL[GPB.kit])}</b>`;
+  $('#gpbDice').innerHTML = (p.colors || []).map(cid => DIE_COLORS.find(x => x.id === cid)).map(c =>
+    `<button type="button" class="sw dice${c.id === st.die ? ' sel' : ''}" data-gpb="die:${c.id}" style="background-image:url(${dieSwatchURL(c)})" aria-label="${c.name}" title="${c.name}"></button>`).join('');
+  $('#gpbInc').innerHTML = (p.includes || []).map(x => '<li>' + x + '</li>').join('');
+  $('#gpbAdd').textContent = vinylCount() > dealCount() ? 'Add pieces' : 'Add vinyl + pieces';
+  gpb3d();
 }
 function gpb3d() {
   if (!HAVE_GL) return;
@@ -4851,11 +4869,16 @@ function gpb3d() {
   if (!v) { v = makeViewer(el, bp); if (v) viewers.gpb = v; return; }
   if (v.p.id !== bp.id) { v.p = bp; buildScene(v, bp); }
 }
-function bundleBits(v, st) {   /* the plain die and the marble coin from the pieces popup, on the same tray as the pieces */
-  const die = makeDie('#ffffff', '#111111'); recolorDie(die, st.die); die.scale.setScalar(1.25); die.position.set(-0.5, 0.29, -0.1); die.rotation.y = 0.5; v.stage.add(die);
-  const cg = new THREE.Group(); cg.position.set(0.55, 0.3 * 1.3 + 0.01, -0.3); v.stage.add(cg);
-  const coin = makeCoin(false); coin.scale.setScalar(1.3); coin.rotation.x = Math.PI / 2; cg.add(coin);
-  v.onFrame = t => { cg.rotation.y = REDUCE ? 0.5 : t * 0.0011; };
+function bundleBits(v, st, x) {   /* v52: the plain die on the left and the marble coin on the right of the row of pieces; each piece turns a little on its own */
+  const heads = v.stage.children.slice();
+  const die = makeDie('#ffffff', '#111111'); recolorDie(die, st.die); die.scale.setScalar(1.15); die.position.set(-x, 0.29, 0); die.rotation.set(0.35, 0.6, 0); v.stage.add(die); v.die = die;
+  const cg = new THREE.Group(); cg.position.set(x, 0.42, 0); v.stage.add(cg);
+  const coin = makeCoin(false); coin.scale.setScalar(1.2); coin.rotation.x = Math.PI / 2; cg.add(coin);
+  v.onFrame = t => {
+    cg.rotation.y = REDUCE ? 0.5 : t * 0.0011;
+    die.rotation.y = REDUCE ? 0.6 : 0.6 + t * 0.0004;
+    heads.forEach(h => { h.rotation.y = REDUCE ? 0 : Math.sin(t / 1400 + h.userData.ph) * 0.35; });
+  };
 }
 function gpbAdd() {
   const kit = GPB.kit, p = getP(kit), st = S[kit];
@@ -4882,8 +4905,8 @@ function dealSync() {   /* the package price only counts once per vinyl in the c
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-gpb]'); if (!b) return;
   const a = b.dataset.gpb;
-  if (a === 'toggle') { GPB.open = !GPB.open; gpbSync(); }
-  else if (a.indexOf('kit:') === 0) { GPB.kit = a.slice(4); gpbSync(); }
+  if (a.indexOf('kit:') === 0) { GPB.kit = a.slice(4); gpbSync(); }
+  else if (a.indexOf('die:') === 0) { setDie(GPB.kit, a.slice(4)); const v = viewers.gpb; if (v && v.die) recolorDie(v.die, a.slice(4)); gpbSync(); }
   else if (a === 'add') gpbAdd();
   else if (a === 'angel') { closeSheet(); setTimeout(() => { openKits(); setTimeout(() => { const c = $('#p-deluxe'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' }); }, 60); }, 60); }
 });
