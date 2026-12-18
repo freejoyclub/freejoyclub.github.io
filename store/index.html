@@ -544,6 +544,7 @@ color: #fff;
 box-shadow: 0 20px 60px rgba(0,0,0,0.7);
 }
 dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
+dialog[open]::backdrop { animation: fjDim 0.4s ease both; } @keyframes fjDim { from { opacity: 0; } to { opacity: 1; } }   /* v52: the dim fades in (it used to snap on) */
 /* the Patreon popup (tap the framed painting): PATREON, the framed picture, a header and a line about what you get */
 .pat { align-items: center; text-align: center; gap: 14px; padding-top: 22px; }
 .pat-kicker { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 1rem; letter-spacing: 6px; text-transform: uppercase; color: #ffd9a0; }
@@ -1054,7 +1055,7 @@ body { background-image: var(--grain), linear-gradient(45deg, #884a40, #64332b, 
 .pnote, .diy-list .note { font-size: 1rem; }
 .sheet input, .sheet textarea { font-size: 1.05rem; }
 /* v45: the record flying up off the table and flipping into the page (see flyOpen) */
-.fly-wrap { position: fixed; inset: 0; z-index: 200; pointer-events: none; perspective: 1400px; }
+.fly-wrap { position: fixed; inset: 0; z-index: 200; pointer-events: none; perspective: 1400px; background: rgba(0,0,0,0); transition: background 0.9s ease; } .fly-wrap.go { background: rgba(0,0,0,0.6); }   /* v52: the room dims while the record flies up, so the page opens onto the same dim with no snap */
 .fly-card, .fly-disc { position: fixed; transform-origin: 50% 50%; transform-style: preserve-3d; }
 .fly-wrap.go .fly-card, .fly-wrap.go .fly-disc { transition: left 0.72s cubic-bezier(.2,1.25,.35,1), top 0.72s cubic-bezier(.2,1.25,.35,1), width 0.72s cubic-bezier(.2,1.25,.35,1), height 0.72s cubic-bezier(.2,1.25,.35,1), transform 0.72s cubic-bezier(.2,1.1,.35,1), opacity 0.2s; }
 .fly-wrap.slide .fly-disc { transition: left 0.45s cubic-bezier(.55,0,.75,.4), transform 0.45s ease-in, opacity 0.2s; }
@@ -1073,8 +1074,8 @@ body { background-image: var(--grain), linear-gradient(45deg, #884a40, #64332b, 
   background: conic-gradient(from -28deg, rgba(255,230,225,0) 0deg, rgba(255,230,225,0.42) 4deg, rgba(255,230,225,0) 8deg, rgba(255,230,225,0) 180deg, rgba(255,230,225,0.3) 184deg, rgba(255,230,225,0) 188deg);
   -webkit-mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); }
 /* the page on the white back of the record: fills the screen, dark text on white */
-dialog.whiteback { width: min(calc(100vw - 48px), calc(100vh - 48px)) !important; width: min(calc(100vw - 48px), calc(100dvh - 48px)) !important; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-width: none !important; max-height: none !important; margin: auto !important; border-radius: 18px !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
-dialog.whiteback::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: none; }
+dialog.whiteback { width: min(calc(100vw - 48px), calc(100vh - 48px)) !important; width: min(calc(100vw - 48px), calc(100dvh - 48px)) !important; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-width: none !important; max-height: none !important; margin: auto !important; border-radius: 0 !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
+dialog.whiteback::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: none; } dialog.whiteback[open]::backdrop { animation: none; }
 dialog.whiteback .sheet { max-width: 720px; margin: 0 auto; padding-top: 40px; }
 dialog.whiteback .sheet .note, dialog.whiteback .sheet label, dialog.whiteback .optlabel { color: #3a2e27; opacity: 1; }
 dialog.whiteback .sheet .note a, dialog.whiteback a { color: #8a1020; }
