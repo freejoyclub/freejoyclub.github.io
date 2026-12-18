@@ -1005,6 +1005,10 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 .sleeve-label { text-align: center; font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; margin-top: 2px; min-height: 1.3em; }
 .sleeve-back { position: absolute; left: 4px; top: 4px; font: inherit; font-size: 1rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
 .sleeve-back[hidden] { display: none; }
+.sleeve-cta { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 8px 18px; border-radius: 999px; background: rgba(20,14,12,0.5); color: #fff; font: 600 0.95rem -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.4px; opacity: 0; transition: opacity 0.6s; pointer-events: none; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); white-space: nowrap; } .sleeve-cta.on { opacity: 1; }   /* v52: "tap to open" over the spinning sleeve after 3 seconds */
+.sleeve-tools { position: absolute; right: 4px; top: 4px; display: flex; gap: 6px; } .sleeve-tools[hidden] { display: none; }
+.sleeve-tools button { font: inherit; font-size: 0.9rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
+dialog.whiteback .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0,0.35); background: rgba(255,255,255,0.7); }   /* v52: Zoom and Flip on the chosen piece */
 .sleeve-hint { text-align: center; font-size: 0.72rem; opacity: 0; transition: opacity 0.4s; margin-top: 2px; letter-spacing: 0.5px; } .sleeve-hint.on { opacity: 0.55; }   /* v45 */
 .sleeve-hint.big { font-size: 1rem; font-weight: 600; letter-spacing: 0.6px; } .sleeve-hint.big.on { opacity: 0.85; }   /* v51: the closed sleeve's "tap to look inside" is bigger */
 .sleeve-tag { position: absolute; transform: translate(-50%, 4px); font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0; transition: opacity 0.4s; pointer-events: none; white-space: nowrap; } .sleeve-tag.on { opacity: 0.8; }
@@ -4227,19 +4231,21 @@ function sleeveViewer() {
   const label = document.createElement('div'); label.className = 'sleeve-label'; wrap.appendChild(label);
   const hint = document.createElement('div'); hint.className = 'sleeve-hint'; const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches; const HINTS = { closed: 'tap to look inside', focus: 'tap or drag to flip' };   /* v51: Grant's wording */   /* v46: a hint on the closed sleeve too */ wrap.appendChild(hint);
   const tags = ['cover', 'insert', 'vinyl'].map(n => { const d = document.createElement('div'); d.className = 'sleeve-tag'; d.textContent = n; wrap.appendChild(d); return d; });   /* the little names under each piece */
+  const cta = document.createElement('div'); cta.className = 'sleeve-cta'; cta.textContent = 'tap to open'; wrap.appendChild(cta);   /* v52 */
+  const tools = document.createElement('div'); tools.className = 'sleeve-tools'; tools.hidden = true; tools.innerHTML = '<button type="button" data-st="zoom">Zoom</button><button type="button" data-st="flip">Flip</button>'; wrap.appendChild(tools);
   const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'sleeve-back'; backBtn.textContent = '\u2190 back'; backBtn.hidden = true; wrap.appendChild(backBtn);
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   canvas.addEventListener('webglcontextlost', ev => ev.preventDefault(), false);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 16 / 11, 0.1, 80);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x7a5a50, 0.62));   /* v45: softer light, so the art is not washed out */
-  const key = new THREE.DirectionalLight(0xffffff, 0.42); key.position.set(2, 3, 6); scene.add(key);
-  const back = new THREE.DirectionalLight(0xffffff, 0.42); back.position.set(-2, 2, -6); scene.add(back);
-  [[-6, 0.5, 3], [6, 0.5, 3]].forEach(p => { const f = new THREE.DirectionalLight(0xfff0e0, 0.18); f.position.set(p[0], p[1], p[2]); scene.add(f); });
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x7a5a50, 0.72));   /* v45: softer light, so the art is not washed out (v52: a little brighter again, was 0.62) */
+  const key = new THREE.DirectionalLight(0xffffff, 0.5); key.position.set(2, 3, 6); scene.add(key);
+  const back = new THREE.DirectionalLight(0xffffff, 0.48); back.position.set(-2, 2, -6); scene.add(back);
+  [[-6, 0.5, 3], [6, 0.5, 3]].forEach(p => { const f = new THREE.DirectionalLight(0xfff0e0, 0.22); f.position.set(p[0], p[1], p[2]); scene.add(f); });
   const tex = n => { const t = new THREE.Texture(); t.anisotropy = 4; artImg(n, im => { t.image = im; t.needsUpdate = true; }); return t; };
   const edge = new THREE.MeshStandardMaterial({ color: 0xf0ece2, roughness: 0.8 });
   const frontM = new THREE.MeshStandardMaterial({ color: 0xe8e8e8, roughness: 0.7 }), backM = new THREE.MeshStandardMaterial({ color: 0xe8e8e8, roughness: 0.7 });
-  const piece = (name, obj) => { const g = new THREE.Group(); g.add(obj); obj.userData.piece = name; scene.add(g); return { name, g, obj, p: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, v: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, t: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, spin: 0 }; };
+  const piece = (name, obj) => { const g = new THREE.Group(); g.add(obj); obj.userData.piece = name; scene.add(g); return { name, g, obj, p: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, v: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, t: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, spin: 0, sw: 0 }; };   /* v52: sw = the sway it has right now (eased, so it never jumps) */
   const jacket = piece('jacket', new THREE.Mesh(new THREE.BoxGeometry(2, 2, 0.05), [edge, edge, edge, edge, frontM, backM]));   /* (the edges and the spine take the sleeve color in show()) */
   const insert = piece('insert', new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.92, 0.006), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: tex('insert-front'), color: 0xe8e8e8, roughness: 0.75 }), new THREE.MeshStandardMaterial({ map: tex('insert-back'), color: 0xe8e8e8, roughness: 0.75 })]));
   const discTex = side => { const c = document.createElement('canvas'); c.width = c.height = 512; drawRubyDisc(c.getContext('2d'), 512, 512, null, 0.9); const t = new THREE.CanvasTexture(c); t.center.set(0.5, 0.5); t.rotation = LABEL_TURN; artImg(side, im => { drawRubyDisc(c.getContext('2d'), 512, 512, im, 0.9); t.needsUpdate = true; }); return t; };
@@ -4249,7 +4255,7 @@ function sleeveViewer() {
   const record = piece('record', recMesh);
   const PIECES = [jacket, insert, record], NAMES = { jacket: 'Album art', insert: 'Insert', record: 'Vinyl' };
   PIECES.forEach((p, i) => { p.ph = i * 2.1; });   /* each piece sways on its own beat */
-  let hover = null, hoverK = 0;   /* v51: the piece under the mouse grows a little and wiggles */
+  let hover = null, hoverK = 0, zoomed = false, lastAct = 0;   /* v52: zoomed = the chosen piece is shown extra big; lastAct = last time anyone touched the viewer */   /* v51: the piece under the mouse grows a little and wiggles */
   let mode = 'closed', focus = null, openAt = 0, t0 = 0, last = 0, raf = 0, color = '', drag = null, spinA = 0, camZ = 0;   /* spinA: the closed sleeve's slow full turn; camZ: the camera eases in close for the lone sleeve and back out for all three */
   const setT = (pc, x, y, z, s, ry) => { const t = pc.t; t.x = x; t.y = y; t.z = z; t.s = s; if (ry != null) t.ry = ry; };
   const nearestFace = ry => Math.round(ry / Math.PI) * Math.PI;   /* (0 = front, PI = back, ...) */
@@ -4257,11 +4263,12 @@ function sleeveViewer() {
     if (mode === 'closed') { setT(jacket, 0, 0, 0, 1.55); return; }
     if (mode === 'open') { setT(jacket, -2.25, 0, 0, 1, nearestFace(jacket.t.ry)); setT(insert, 0, 0, 0, 1, nearestFace(insert.t.ry)); setT(record, 2.2, 0, 0, 1.02, nearestFace(record.t.ry)); return; }
     const others = PIECES.filter(p => p !== focus);   /* focus: the chosen piece comes forward and big, the other two step back to the lower corners */
+    if (zoomed) { setT(focus, 0, 0.05, 1.15, 2.05); others.forEach((p, i) => setT(p, i ? 3.9 : -3.9, -1.6, -4, 0.35, nearestFace(p.t.ry))); return; }   /* v52: Zoom: the chosen piece fills the view */
     setT(focus, 0, 0.12, 0.6, 1.62);
     others.forEach((p, i) => setT(p, i ? 2.75 : -2.75, -0.95, -2.2, 0.5, nearestFace(p.t.ry)));
   }
   function setLabel() {
-    hint.textContent = mode === 'closed' ? HINTS.closed : HINTS.focus; hint.classList.toggle('on', mode === 'focus' || mode === 'closed'); hint.classList.toggle('big', mode === 'closed');
+    hint.textContent = HINTS.focus; hint.classList.toggle('on', mode === 'focus'); tools.hidden = mode !== 'focus'; tools.querySelector('[data-st="zoom"]').textContent = zoomed ? 'Zoom out' : 'Zoom';   /* v52: the closed sleeve's hint sits over it now (cta) */
     if (mode !== 'focus') { label.textContent = ''; return; }
     const side = Math.cos(focus.p.ry) >= 0 ? 'front' : 'back';
     label.textContent = NAMES[focus.name] + ' \u2013 ' + (focus.name === 'record' ? (side === 'front' ? 'A side' : 'B side') : side);   /* v51: the record says A side / B side */
@@ -4269,17 +4276,22 @@ function sleeveViewer() {
   function expand() {
     if (mode !== 'closed') return;
     mode = 'open'; openAt = performance.now();
-    const a = ((spinA % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); jacket.p.ry = a > Math.PI ? a - Math.PI * 2 : a; spinA = 0;   /* (it comes out of its spin facing front) */
+    const a = ((spinA % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); jacket.p.ry = a > Math.PI ? a - Math.PI * 2 : a; spinA = 0; PIECES.forEach(q => { q.sw = 0; });   /* (it comes out of its spin facing front) */
     [insert, record].forEach(p => { p.g.visible = false; Object.assign(p.p, { x: jacket.p.x, y: jacket.p.y, z: -0.03, s: 1, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
     setT(jacket, -2.25, 0, 0, 1, 0); jacket.t.ry = 0;
     setT(insert, jacket.p.x, 0, -0.03, 1, 0); setT(record, jacket.p.x, 0, -0.03, 1.02, 0);
-    setTimeout(() => { insert.g.visible = true; if (mode === 'open') setT(insert, 0, 0, 0, 1, 0); }, 260);   /* the insert slides out first... */
-    setTimeout(() => { record.g.visible = true; if (mode === 'open') setT(record, 2.2, 0, 0, 1.02, 0); }, 620);   /* ...then the record */
+    setTimeout(() => { insert.g.visible = true; if (mode === 'open') setT(insert, 0, 0, -0.35, 1, 0); }, 260);   /* the insert slides out first... (v52: a little behind the sleeve, so they never pass through each other) */
+    setTimeout(() => { record.g.visible = true; if (mode === 'open') setT(record, 2.2, 0, -0.7, 1.02, 0); }, 620);   /* ...then the record, further behind */
+    setTimeout(() => { if (mode === 'open') { insert.t.z = 0; record.t.z = 0; } }, 1250);   /* once they are clear of each other, they all come level */
     backBtn.hidden = true; setLabel();
   }
-  function focusOn(p) { if (mode === 'closed') return expand(); [insert, record].forEach(q => { q.g.visible = true; }); if (focus && focus !== p) focus.t.ry = nearestFace(focus.p.ry); mode = 'focus'; focus = p; layout(); backBtn.hidden = false; setLabel(); }
-  function overview() { if (mode === 'closed') return; mode = 'open'; focus = null; layout(); backBtn.hidden = true; setLabel(); }
+  function focusOn(p) { if (mode === 'closed') return expand(); if (focus !== p) zoomed = false; [insert, record].forEach(q => { q.g.visible = true; }); if (focus && focus !== p) focus.t.ry = nearestFace(focus.p.ry); mode = 'focus'; focus = p; layout(); backBtn.hidden = false; setLabel(); }
+  function overview() { if (mode === 'closed') return; zoomed = false; mode = 'open'; focus = null; layout(); backBtn.hidden = true; setLabel(); }
   backBtn.addEventListener('click', e => { e.stopPropagation(); overview(); });
+  tools.addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b || mode !== 'focus') return; e.stopPropagation(); lastAct = performance.now();
+    if (b.dataset.st === 'zoom') { zoomed = !zoomed; layout(); setLabel(); }
+    else { focus.p.ry += focus.sw; focus.sw = 0; focus.t.ry = nearestFace(focus.p.ry) + Math.PI; }   /* Flip: over to the other side, smoothly from wherever it is */
+  });
   const fit = () => {
     const w = canvas.clientWidth || 360, h = canvas.clientHeight || 250;
     renderer.setSize(w, h, false); camera.aspect = w / h;
@@ -4314,11 +4326,14 @@ function sleeveViewer() {
     hoverK += ((hover ? 1 : 0) - hoverK) * Math.min(1, 0.15 * dt);
     PIECES.forEach(pc => {
       spring(pc, dt);
-      const sway = mode === 'closed' ? (pc === jacket ? spinA : 0) : (pc.g.visible && !(drag && drag.p === pc) ? Math.sin(t / 1300 + pc.ph) * 0.3 : 0);   /* v46: open, every piece sways clearly back and forth, the big one too (not while you are turning it); closed, the sleeve spins */
+      const swT = mode === 'closed' ? 0 : (pc.g.visible && !(drag && drag.p === pc) && t - openAt > 1300 ? Math.sin(t / 1300 + pc.ph) * 0.3 : 0);   /* v46: open, every piece sways clearly back and forth, the big one too (not while you are turning it); closed, the sleeve spins */
+      pc.sw += (swT - pc.sw) * Math.min(1, 0.05 * dt);   /* v52: the sway eases in and out, so nothing ever jumps from where it is */
+      const sway = mode === 'closed' ? (pc === jacket ? spinA : 0) : pc.sw;
       const hv = pc === hover && !(drag && drag.p === pc) ? hoverK : 0;
-      pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s) * (1 + 0.06 * hv)); pc.g.rotation.y = pc.p.ry + sway; pc.g.rotation.z = REDUCE ? 0 : Math.sin(t / 70) * 0.035 * hv * Math.max(0, Math.sin(t / 520));   /* v51: hover = a little bigger and a small wiggle */
+      pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s) * (1 + 0.03 * hv)); pc.g.rotation.y = pc.p.ry + sway; pc.g.rotation.z = REDUCE ? 0 : Math.sin(t / 260) * 0.018 * hv;   /* v51: hover = a little bigger and a small wiggle (v52: gentler and smooth) */
     });
     if (mode === 'focus') setLabel();
+    cta.classList.toggle('on', mode === 'closed' && t - Math.max(lastAct, t0) > 3000);   /* v52: "tap to open" after 3 seconds of nothing */
     PIECES.forEach((pc, i) => {   /* the names sit just under each piece while all three are showing */
       const on = mode === 'open' && pc.g.visible && t - openAt > 900;
       tags[i].classList.toggle('on', on);
@@ -4327,8 +4342,10 @@ function sleeveViewer() {
     if (canvas.width !== Math.round((canvas.clientWidth || 360) * renderer.getPixelRatio())) fit();
     renderer.render(scene, camera);
   };
-  canvas.addEventListener('pointerdown', e => { const p = pickAt(e); drag = { x: e.clientX, x0: e.clientX, p: mode === 'focus' && p === focus ? focus : null, hit: p }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
+  canvas.addEventListener('pointerdown', e => { lastAct = performance.now(); const p0 = pickAt(e); if (mode === 'focus' && p0 === focus) { focus.p.ry += focus.sw; focus.t.ry = focus.p.ry; focus.sw = 0; }   /* v52: take hold of it exactly where it is */
+    const p = p0; drag = { x: e.clientX, x0: e.clientX, p: mode === 'focus' && p === focus ? focus : null, hit: p }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
   canvas.addEventListener('pointermove', e => {
+    lastAct = performance.now();
     if (drag) { if (drag.p) { const dx = e.clientX - drag.x; drag.p.p.ry += dx * 0.012; drag.p.t.ry = drag.p.p.ry; drag.p.v.ry = 0; canvas.classList.add('grabbing'); } drag.x = e.clientX; return; }
     const p = pickAt(e); hover = mode === 'closed' ? (closedHit(e) ? jacket : null) : (p && p.g.visible ? p : null);
     canvas.style.cursor = mode === 'closed' ? (hover ? 'pointer' : 'default') : p ? (mode === 'focus' && p === focus ? 'grab' : 'pointer') : 'default';
@@ -4354,7 +4371,7 @@ function sleeveViewer() {
         const sm = sleeveMats(c, 2 / 0.05, true); jacket.obj.material = [sm.edge, sm.spine, sm.edge, sm.edge, frontM, backM];   /* v45: the edges in the sleeve's color, titles on the spine */
       }
       if (fresh) {
-        mode = 'closed'; focus = null; t0 = performance.now(); backBtn.hidden = true; spinA = 0; camZ = 0;
+        mode = 'closed'; focus = null; zoomed = false; lastAct = 0; t0 = performance.now(); backBtn.hidden = true; spinA = 0; camZ = 0;
         PIECES.forEach(p => { Object.assign(p.p, { x: 0, y: 0, z: 0, s: 1.55, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
         insert.g.visible = record.g.visible = false; layout(); setLabel();
       }
