@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- HOME (v43) -->
+<!-- HOME (v44) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -128,7 +128,7 @@ box-sizing: border-box;
 }
 
 h1 {
-font-family: 'KCOraleSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif;
 font-size: 4.2rem;
 margin: 0;
 animation: flicker 6s infinite, subtleFloat 10s ease-in-out infinite;
@@ -219,7 +219,7 @@ scroll-margin-top: 30px;
 }
 
 .section h2 {
-font-family: 'KCOraleSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif;
 font-size: 2.9rem;
 letter-spacing: 3px;
 text-transform: uppercase;
@@ -376,7 +376,7 @@ color: #000;
 .optlabel { font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
 
 .buyrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
-.price { font-family: 'KCOraleSans', sans-serif; font-size: 2.3rem; }
+.price { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2.3rem; }
 .price s { font-size: 1.1rem; opacity: 0.55; margin-right: 8px; }
 
 .swatches, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -438,7 +438,7 @@ dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
 .pat .lore-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .pat .btn:disabled { opacity: 0.55; cursor: default; }
 .sheet { padding: 24px 22px 26px; text-align: left; font-family: 'KCPelletierLight', 'Courier New', monospace; display: flex; flex-direction: column; gap: 12px; }
-.sheet h3 { font-family: 'KCOraleSans', sans-serif; font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; margin: 0; padding-right: 36px; }
+.sheet h3 { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; margin: 0; padding-right: 36px; }
 .sheet .x {
 position: absolute;
 top: 14px;
@@ -473,7 +473,7 @@ box-sizing: border-box;
 .sheet .shipopts input { width: 18px; height: 18px; padding: 0; margin: 0; flex: none; accent-color: #ffd36b; cursor: var(--hand); }
 .sheet .totals { background: rgba(0,0,0,0.25); border-radius: 18px; padding: 12px 16px; font-size: 1.05rem; line-height: 1.7; }
 .sheet .totals .row { display: flex; justify-content: space-between; }
-.sheet .totals .tot { font-family: 'KCOraleSans', sans-serif; font-size: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 4px; padding-top: 6px; }
+.sheet .totals .tot { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 4px; padding-top: 6px; }
 .sheet .note { font-size: 0.9rem; line-height: 1.5; opacity: 0.85; margin: 0; }
 .sheet .note a { color: #ffecd2; }
 .sheet .stepper { display: flex; align-items: center; gap: 14px; font-size: 1.3rem; }
@@ -790,6 +790,25 @@ html.edge-on #motionBtn.has { display: inline-flex; align-items: center; gap: 6p
 .lkChev.show { opacity: 1; }
 .lkChev svg { display: block; width: 100%; height: 100%; opacity: 0.2; transition: opacity 0.6s, filter 0.6s; }
 .lkChev.glow svg { opacity: 0.7; filter: drop-shadow(0 0 7px rgba(255, 233, 176, 0.95)); }
+
+/* v44: headers use Archivo (the main title font) instead of Orale Sans, a touch smaller and tighter because Archivo is much wider; the typewriter body text (descriptions, notes, popups) is about 50% bigger. Nothing here touches the 3D pictures. */
+h1 { font-size: 3.2rem; letter-spacing: 2px; }
+.section h2 { font-size: 2.1rem; letter-spacing: 1.5px; }
+.price { font-size: 1.8rem; }
+.sheet h3 { font-size: 1.45rem; letter-spacing: 1px; line-height: 1.15; }
+.sheet .totals .tot { font-size: 1.2rem; }
+.sheet .note { font-size: 1.35rem; line-height: 1.45; }
+.section .sub { font-size: 1.65rem; }
+.product .blurb { font-size: 1.55rem; }
+.product ul.inc { font-size: 1.4rem; }
+.diy-list .note { font-size: 1.35rem; }
+.pnote { font-size: 1.4rem; }
+.go-ask p { font-size: 1.55rem; }
+.sheet input, .sheet textarea { font-size: 1.3rem; }
+#practiceDlg .note { font-size: 1.6rem; } #practiceDlg label { font-size: 1.1rem; } #practiceDlg h3 { font-size: 1.6rem; }   /* the music stand popup: bigger text */
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }   /* v44: a subtle film-grain texture (a tiny tiling noise picture, no file to load) */
+dialog { background-image: var(--grain), linear-gradient(160deg, #6a3328, #3a1a16); background-size: 220px 220px, auto; }
+dialog.big { background-image: var(--grain), linear-gradient(160deg, #5a2c24, #2a1411); background-size: 220px 220px, auto; }
 </style>
 <script>
 /* v10: every load, refresh or return starts at the very top (no remembered scroll spot, no #section jump) */
@@ -2070,7 +2089,7 @@ function buildScene(v, p) {
 /* Rounded shapes for the tube TV */
 function roundedRectShape(w, h, r) {
   const s = new THREE.Shape(), x0 = -w / 2, y0 = -h / 2, x1 = w / 2, y1 = h / 2;
-  s.moveTo(x0 + r, y0);
+  s.moveTo(0, y0);   /* v44: starts in the middle of the bottom edge, so the outline closes on a straight line (starting on the bottom left corner left a tiny notch there) */
   s.lineTo(x1 - r, y0); s.absarc(x1 - r, y0 + r, r, -Math.PI / 2, 0, false);
   s.lineTo(x1, y1 - r); s.absarc(x1 - r, y1 - r, r, 0, Math.PI / 2, false);
   s.lineTo(x0 + r, y1); s.absarc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, false);
@@ -2124,7 +2143,8 @@ function makeDesk(el) {
   }
   v.scene = new THREE.Scene();
   v.camera = new THREE.PerspectiveCamera(30, 16 / 10, 1, 60);   /* a tighter depth range keeps the flat shadows from flickering */
-  v.scene.add(new THREE.HemisphereLight(0xffffff, 0x6b4a42, 0.66));
+  v.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a6a5e, 0.54));   /* v44: a little less from straight above (was 0.66, darker ground color) */
+  [[-7, 1.4, 5, 0xfff1e0, 0.2], [7, 1.4, 5, 0xffe8d6, 0.17]].forEach(q => { const f = new THREE.DirectionalLight(q[3], q[4]); f.position.set(q[0], q[1], q[2]); v.scene.add(f); });   /* v44: soft fill from both sides, low, so things are lit evenly instead of all from the top */
   const key = new THREE.DirectionalLight(0xffffff, 0.46); key.position.set(6, 6, 5); v.scene.add(key);   /* moved right so the vinyl's shine is not under the board */
   const rim = new THREE.DirectionalLight(0xffd9b0, 0.26); rim.position.set(-4, 3, -3); v.scene.add(rim);
   v.stage = new THREE.Group();
@@ -2187,6 +2207,7 @@ function makeDesk(el) {
     { g: satR, side: -1, step: 1, y: 0.8, rk: 0.9, da: 0.07 }, { g: stG.store, side: -1, step: 3, y: 0 }, { g: satE, side: -1, step: 4, y: 0, rk: 1.08 }
   ];
   const ring = { a1: 0.3, hh: 0.4 };
+  const EGG_FWD = 1.1;   /* v44: the Clemmy G egg sits this far forward (toward you) from its old spot, so it is clear of the music stand */
   const ARC_C = { k: '', l: 0.6, r: 0.8 }, EDGE_MARGIN = 0.12;   /* v41: EDGE_MARGIN is in screen units where the whole width is 2 (0.12 = 6% of the width) */
   const _ac = new THREE.PerspectiveCamera(), _ao = new THREE.Object3D(), _av = new THREE.Vector3();
   function edgeArcs(aD, aE) {
@@ -2194,7 +2215,7 @@ function makeDesk(el) {
     const r0 = v.base.z - LOOK.z;
     const pts = (a, rk, list) => { _ao.position.set(-Math.sin(a) * r0 * rk, 0, v.base.z - Math.cos(a) * r0 * rk); _ao.rotation.y = a; _ao.updateMatrixWorld(true); return list.map(p => _ao.localToWorld(new THREE.Vector3(p[0], p[1], p[2]))); };
     const F = FLOOR, left = pts(aD, 1, [[-2.8, F + 0.1, 0.75], [-2.8, F + 4.1, -1.4], [-2.8, F, -1.4]]);   /* the candle, the top and the foot of the bamboo post */
-    const right = pts(-aD, 1, [[2.5, F, 1.4], [2.5, F + 4.1, -1.2], [2.5, F, -1.2], [4.2, F + 3.3, -1.0]]).concat(pts(-aE, 1.08, [[0.45, F, 0]]));   /* the Store table and sign posts, then the egg */
+    const right = pts(-aD, 1, [[2.5, F, 1.4], [2.5, F + 4.1, -1.2], [2.5, F, -1.2], [4.2, F + 3.3, -1.0]]).concat(pts(-aE, 1.08, [[0.45, F, EGG_FWD]]));   /* the Store table and sign posts, then the egg */
     const edge = (yaw, P, wantMin) => {
       cam.position.copy(v.base); cam.lookAt(LOOK); cam.rotateOnWorldAxis(Y_AXIS, yaw); cam.updateMatrixWorld(true);
       let m = wantMin ? 9 : -9; P.forEach(p => { _av.copy(p).project(cam); m = wantMin ? Math.min(m, _av.x) : Math.max(m, _av.x); }); return m;
@@ -2501,8 +2522,9 @@ function makeDesk(el) {
   }
   function buildStoreStation() {   /* a plain table with one white tee, one record and one CD, under a sign */
     const g = stG.store;
-    const topM = std(0x1d1d20, 0.5, 0.08), sideM = std(0x151517, 0.6, 0.05), legM = std(0x19191b, 0.6, 0.05);   /* v39: dark dark gray, not wood */
-    const top = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.16, 2.8), [sideM, sideM, topM, sideM, sideM, sideM]); top.position.y = -0.08; g.add(top);
+    const topM = std(0x1d1d20, 0.5, 0.08), sideM = std(0x151517, 0.6, 0.05), legM = new THREE.MeshStandardMaterial({ color: 0x2a2a2c, map: legGrain, roughness: 0.6, metalness: 0.05 });   /* v39: dark dark gray, not wood (v44: with a faint vertical grain, like ebonized wood) */
+    const topGeo = roundedSlab(4.8, 2.8, 0.16, 0.22, 0.035); topGeo.rotateX(-Math.PI / 2);   /* v44: rounded corners and soft edges, like the desk */
+    const top = new THREE.Mesh(topGeo, [topM, sideM]); top.position.y = -0.08; g.add(top);
     [[-2.15, -1.1], [2.15, -1.1], [-2.15, 1.1], [2.15, 1.1]].forEach(p => box(0.22, -0.16 - FLOOR, 0.22, legM, p[0], (FLOOR - 0.16) / 2, p[1], g));
     const sh = blob(6.0, 3.6, 0, 0, 0.7, g); sh.position.y = FLOOR + 0.004;
     /* the white tee, laid flat, with the feathered camcorder print like the real store's */
@@ -2729,6 +2751,16 @@ function makeDesk(el) {
     return m;
   }
 
+  const RUBY_RINGS = [[62, 1.6], [75, 2.0], [84, 1.4], [100, 1.8], [113, 1.5]];   /* v44: the gaps between songs (radius, width) on a 256 wide picture; the inner one sits further out, and inside it the ruby is plain */
+  function drawRubyGrooves(g, cx, cy, k) {   /* v44: bright see-through ruby: fine grooves between the song gaps, soft half see-through gap rings, plain ruby inside the first gap. k = scale (1 = 256 wide) */
+    g.lineWidth = 0.6 * k;
+    for (let r = 63; r < 124.5; r += 1.7) {   /* the grooves (a few, not the real hundreds) */
+      if (RUBY_RINGS.some(q => Math.abs(q[0] - r) < q[1] * 0.9 + 0.6)) continue;
+      g.strokeStyle = Math.round(r / 1.7) % 2 ? 'rgba(255,190,195,0.07)' : 'rgba(90,0,12,0.08)';
+      g.beginPath(); g.arc(cx, cy, r * k, 0, Math.PI * 2); g.stroke();
+    }
+    RUBY_RINGS.forEach(q => { g.strokeStyle = 'rgba(120,0,18,0.22)'; g.lineWidth = q[1] * k; g.beginPath(); g.arc(cx, cy, q[0] * k, 0, Math.PI * 2); g.stroke(); g.strokeStyle = 'rgba(255,200,205,0.10)'; g.lineWidth = 0.6 * k; g.beginPath(); g.arc(cx, cy, (q[0] + q[1] * 0.6) * k, 0, Math.PI * 2); g.stroke(); });   /* a soft dark band with a faint shine on its outer edge */
+  }
   /* ---------- small wooden table in front of the TV, with the game board on it ---------- */
   const woodPhoto = (tex, url) => {   /* v42: swap a drawn wood texture for a real wood picture from /images (keeps the drawn one if the picture is missing) */
     if (url) new THREE.ImageLoader().load(url, img => { tex.image = img; tex.anisotropy = 4; tex.needsUpdate = true; }, undefined, () => {});
@@ -2748,7 +2780,11 @@ function makeDesk(el) {
     }
     return woodPhoto(new THREE.CanvasTexture(c), CONFIG.tableWood);   /* v42: the drawn grain shows only until the wood picture loads */
   })();
-  const woodSide = std(0x47291a, 0.8), legWood = std(0x573822, 0.75);
+  const legGrain = ((draw) => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; draw(c.getContext('2d'), 64, 256); return new THREE.CanvasTexture(c); })((g, w, h) => {   /* v44: a vertical wood grain for the legs and posts (light, so the leg's own color shows through) */
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) { const x = Math.random() * w; g.strokeStyle = Math.random() < 0.65 ? 'rgba(40,18,6,' + (0.12 + Math.random() * 0.2) + ')' : 'rgba(255,235,200,0.25)'; g.lineWidth = 0.6 + Math.random() * 2; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= h; y += 32) g.lineTo(x + Math.sin(y * 0.03 + i) * 2, y); g.stroke(); }
+  });
+  const woodSide = std(0x47291a, 0.8), legWood = new THREE.MeshStandardMaterial({ color: 0x6a4428, map: legGrain, roughness: 0.75 });
   const TW = 6.0, TD = 3.6, TZ = 0.8, FLOOR = -1.35;   /* table top is at y = 0 (taller legs, so the gift bag fits in front of the table) */
   const tableGeo = roundedSlab(TW, TD, 0.16, 0.22, 0.035);   /* rounded corners and softly rounded edges */
   { const P = tableGeo.attributes.position, uv = new Float32Array(P.count * 2);
@@ -3248,7 +3284,13 @@ function makeDesk(el) {
   radio.rotation.y = -0.15;
   radio.scale.setScalar(0.85);
   stage.add(radio);
-  const cream = std(0xd5b38e, 0.55), brown = std(0x5a3a26, 0.75), chrome = std(0xa8adb3, 0.3, 0.6);
+  const radioTex = mkTex(256, 256, (g, w, h) => {   /* v44: a medium brown with a fine leathery grain (was plain cream) */
+    g.fillStyle = '#8b5d3b'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { const x = Math.random() * w, y = Math.random() * h, r = 0.6 + Math.random() * 1.6; g.fillStyle = Math.random() < 0.55 ? 'rgba(40,20,8,' + (0.08 + Math.random() * 0.12) + ')' : 'rgba(255,220,180,' + (0.04 + Math.random() * 0.07) + ')'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+    for (let i = 0; i < 40; i++) { const y = Math.random() * h; g.strokeStyle = 'rgba(50,25,10,0.06)'; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + 6, w * 0.6, y - 6, w, y); g.stroke(); }
+  });
+  radioTex.wrapS = radioTex.wrapT = THREE.RepeatWrapping; radioTex.repeat.set(1.6, 1.6);
+  const cream = new THREE.MeshStandardMaterial({ map: radioTex, roughness: 0.62 }), brown = std(0x2e1d12, 0.75), chrome = std(0xa8adb3, 0.3, 0.6);   /* (the name stays "cream" so nothing else changes; the feet are darker now so they show against the brown) */
   const rBody = new THREE.Mesh(roundedSlab(1.3, 0.78, 0.5, 0.12, 0.05), cream);
   rBody.position.y = 0.45; radio.add(rBody);
   [-0.5, 0.5].forEach(x => { const f = new THREE.Mesh(roundedSlab(0.2, 0.06, 0.34, 0.02, 0.015), brown); f.position.set(x, 0.03, 0); radio.add(f); });
@@ -3327,22 +3369,27 @@ function makeDesk(el) {
   mailG.rotation.y = 0.3;
   mailG.scale.setScalar(1.7);
   stage.add(mailG);
-  const mailBlue = std(0x13737a, 0.45, 0.15), mailDark = std(0x0d5459, 0.5, 0.15), mailRed = std(0xc9382c, 0.45), mailMetal = std(0xb9bec6, 0.35, 0.6);
+  const metalTex = mkTex(128, 128, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); } for (let i = 0; i < 30; i++) { g.fillStyle = 'rgba(0,0,0,0.025)'; g.fillRect(0, Math.random() * h, w, 1); } });   /* v44: a faint painted-metal speckle */
+  metalTex.wrapS = metalTex.wrapT = THREE.RepeatWrapping; metalTex.repeat.set(2, 2);
+  const mailBlue = new THREE.MeshStandardMaterial({ color: 0x13737a, map: metalTex, roughness: 0.45, metalness: 0.15 }), mailDark = std(0x0d5459, 0.5, 0.15), mailRed = std(0xc9382c, 0.45), mailMetal = std(0xb9bec6, 0.35, 0.6);
   const MB_W = 0.62, MB_H = 0.26, MB_D = 0.78;   /* width, height of the square lower part, depth (front to back) */
   const mbBase = new THREE.Mesh(new THREE.BoxGeometry(MB_W + 0.1, 0.04, MB_D + 0.1), std(0x5a4a3a, 0.8)); mbBase.position.y = 0.02; mailG.add(mbBase);
   const mbLow = new THREE.Mesh(new THREE.BoxGeometry(MB_W, MB_H, MB_D), mailBlue); mbLow.position.y = 0.04 + MB_H / 2; mailG.add(mbLow);
   const mbArch = new THREE.Mesh(new THREE.CylinderGeometry(MB_W / 2, MB_W / 2, MB_D, 28, 1, false, -Math.PI / 2, Math.PI), mailBlue);   /* half a cylinder lying along the box = the arched top */
   mbArch.rotation.x = -Math.PI / 2; mbArch.position.y = 0.04 + MB_H; mailG.add(mbArch);
+  const dW = (MB_W - 0.06) / 2, dS = MB_H - 0.02;   /* the door: a square lower part with a round top, like the box */
   const drawDoor = (g, w, h) => {
     g.fillStyle = '#0d5459'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 4; g.strokeRect(10, 10, w - 20, h - 20);
+    for (let i = 0; i < 900; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.06)'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }   /* v44: a little painted-metal texture */
+    const kv = h * (1 - dS / (dS + dW)), m = 12;   /* v44: the thin light outline follows the door's own shape (a square bottom with a round top), not a square */
+    g.strokeStyle = 'rgba(255,255,255,0.3)'; g.lineWidth = 4; g.beginPath();
+    g.moveTo(m, kv); g.lineTo(m, h - m); g.lineTo(w - m, h - m); g.lineTo(w - m, kv); g.ellipse(w / 2, kv, w / 2 - m, kv - m, 0, 0, Math.PI, true); g.closePath(); g.stroke();
     g.fillStyle = '#f4ecd4'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = "bold 62px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText('EMAIL', 128, 98);
     g.fillText('LIST', 128, 164);
   };
   const mbDoorTex = mkTex(256, 256, drawDoor);
-  const dW = (MB_W - 0.06) / 2, dS = MB_H - 0.02;   /* the door: a square lower part with a round top, like the box */
-  const doorShape = new THREE.Shape(); doorShape.moveTo(-dW, 0); doorShape.lineTo(dW, 0); doorShape.lineTo(dW, dS); doorShape.absarc(0, dS, dW, 0, Math.PI, false); doorShape.lineTo(-dW, 0);
+    const doorShape = new THREE.Shape(); doorShape.moveTo(-dW, 0); doorShape.lineTo(dW, 0); doorShape.lineTo(dW, dS); doorShape.absarc(0, dS, dW, 0, Math.PI, false); doorShape.lineTo(-dW, 0);
   const doorGeo = new THREE.ShapeGeometry(doorShape, 24);
   const dPos = doorGeo.attributes.position, dUv = doorGeo.attributes.uv;
   for (let i = 0; i < dPos.count; i++) dUv.setXY(i, (dPos.getX(i) + dW) / (2 * dW), dPos.getY(i) / (dS + dW));   /* the picture is stretched over the door */
@@ -3397,10 +3444,8 @@ function makeDesk(el) {
   const vinLabel = new Image(); let vinLabelOk = false;
   const drawVinyl = (g, w, h) => {   /* v42: see-through ruby red (was black), with the grooves, the darker gaps between songs, and a round label */
     g.save(); g.clearRect(0, 0, w, h); g.scale(w / 256, h / 256);   /* cleared first: the ruby is see-through, so drawing over the old picture would stack up */
-    g.fillStyle = 'rgba(150,0,24,0.42)'; g.fillRect(0, 0, 256, 256);   /* the ruby: the alpha (0.42) is how see-through it is */
-    g.strokeStyle = 'rgba(255,140,150,0.06)'; g.lineWidth = 1;
-    for (let r = 50; r < 126; r += 2.4) { g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); }
-    [[57, 1.8], [72, 2.4], [81, 1.7], [99, 2.2], [113, 1.9]].forEach(q => { g.strokeStyle = 'rgba(60,0,8,0.55)'; g.lineWidth = q[1]; g.beginPath(); g.arc(128, 128, q[0], 0, Math.PI * 2); g.stroke(); });   /* the gaps between songs: darker ruby rings */
+    g.fillStyle = 'rgba(214,8,26,0.5)'; g.fillRect(0, 0, 256, 256);   /* v44: a brighter, straight-up ruby red; the alpha (0.5) is how see-through it is */
+    drawRubyGrooves(g, 128, 128, 1);
     if (vinLabelOk) {
       g.save(); g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.clip();   /* the picture's corners are cut off by the round clip */
       const iw = vinLabel.naturalWidth, ih = vinLabel.naturalHeight, sq = Math.min(iw, ih);
@@ -3418,8 +3463,8 @@ function makeDesk(el) {
   const vinylG = new THREE.Group();
   vinylG.position.set(VX, VT / 2 + 0.002, VZ);
   stage.add(vinylG);
-  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xe0e0e0, roughness: 0.15, metalness: 0.05, transparent: true });   /* v42: ruby, see-through (the label stays solid) */
-  const vinSide = new THREE.MeshStandardMaterial({ color: 0x8a0a1c, roughness: 0.25, transparent: true, opacity: 0.85 });
+  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xffffff, roughness: 0.15, metalness: 0.05, transparent: true });   /* v42: ruby, see-through (the label stays solid) */
+  const vinSide = new THREE.MeshStandardMaterial({ color: 0xc40a1e, roughness: 0.25, transparent: true, opacity: 0.85 });
   const vHid = new THREE.MeshBasicMaterial({ visible: false });   /* v42: the underside is not drawn, so you see through one layer of ruby, not two */
   vinylG.add(new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VT, 72), [vinSide, vCap, vHid]));
   hitBox(VR * 2, VT * 2, VR * 2, 0, 0, 0, 'vinyl', vinylG);
@@ -3645,7 +3690,7 @@ function makeDesk(el) {
   satR.add(radio); radio.position.set(RADX, FLOOR, RADZ); radio.rotation.y = 0.15; radio.scale.setScalar(1.05);
   const radBlob = blob(1.9, 0.95, 0, 0, 0.5); satR.add(radBlob); radBlob.position.set(RADX, FLOOR + 0.004, RADZ);
   satR.add(satP); satP.position.set(RADX / 2 - 0.15, 0, -1.9);   /* v37: the Patreon painting stand stands behind the bag and the radio */
-  satE.add(eggG, eggBlob); eggG.position.set(0, FLOOR, 0); eggG.scale.setScalar(1.25); eggBlob.position.set(0, FLOOR + 0.004, 0); eggBlob.scale.setScalar(1.25);   /* v32: the Clemmy G egg sits on the ground past the Store */
+  satE.add(eggG, eggBlob); eggG.position.set(0, FLOOR, EGG_FWD); eggG.scale.setScalar(1.25); eggBlob.position.set(0, FLOOR + 0.004, EGG_FWD); eggBlob.scale.setScalar(1.25);   /* v32: the Clemmy G egg sits on the ground past the Store */
   stG.dojo.add(bowlG, bowlBlob); bowlG.position.set(-1.0, FLOOR, 0.45); bowlG.scale.setScalar(1.5); bowlBlob.position.set(-1.0, FLOOR + 0.006, 0.45); bowlBlob.scale.setScalar(1.5);
 
   /* ---------- layout: wide screens spread the table and the things around it outward (v.layout is called from v.fit); phones keep it tight ---------- */

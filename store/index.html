@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v22) -->
+<!-- STORE (v23) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -9,6 +9,11 @@
 <meta name="robots" content="noindex">
 <style>
 /* ============ Font Definitions (same as home) ============ */
+@font-face {
+font-family: 'ArchivoExpBlack';
+src: url('/Archivo-ExpandedBlackPlus.ttf') format('truetype');
+font-display: swap;
+}
 @font-face {
 font-family: 'KCOraleSans';
 src: url('/KCOraleSans.otf') format('opentype');
@@ -124,7 +129,7 @@ box-sizing: border-box;
 }
 
 h1 {
-font-family: 'KCOraleSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif;
 font-size: 5.2rem;
 margin: 0;
 animation: flicker 4s infinite, subtleFloat 6s ease-in-out infinite;
@@ -250,7 +255,7 @@ scroll-margin-top: 30px;
 }
 
 .section h2 {
-font-family: 'KCOraleSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif;
 font-size: 2.9rem;
 letter-spacing: 3px;
 text-transform: uppercase;
@@ -407,7 +412,7 @@ color: #000;
 .optlabel { font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
 
 .buyrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
-.price { font-family: 'KCOraleSans', sans-serif; font-size: 2.3rem; }
+.price { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2.3rem; }
 .price s { font-size: 1.1rem; opacity: 0.55; margin-right: 8px; }
 
 .swatches, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -481,7 +486,7 @@ text-align: left;
 font-family: 'KCPelletierTyped', 'Courier New', monospace;
 font-size: 1.25rem;
 }
-.trk-head .num { font-family: 'KCOraleSans', sans-serif; opacity: 0.6; min-width: 2ch; }
+.trk-head .num { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; opacity: 0.6; min-width: 2ch; }
 .trk-head .ttl { flex: 1; }
 .trk-head .chev { transition: transform 0.3s; font-size: 1.6rem; font-family: Arial, Helvetica, sans-serif; font-weight: 700; }
 .trk.open .trk-head .chev { transform: rotate(45deg); }
@@ -529,7 +534,7 @@ dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
 .pat .lore-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .pat .btn:disabled { opacity: 0.55; cursor: default; }
 .sheet { padding: 24px 22px 26px; text-align: left; font-family: 'KCPelletierLight', 'Courier New', monospace; display: flex; flex-direction: column; gap: 12px; }
-.sheet h3 { font-family: 'KCOraleSans', sans-serif; font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; margin: 0; padding-right: 36px; }
+.sheet h3 { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; margin: 0; padding-right: 36px; }
 .sheet .x {
 position: absolute;
 top: 14px;
@@ -560,7 +565,7 @@ box-sizing: border-box;
 .sheet .shipopts input { width: 18px; height: 18px; padding: 0; margin: 0; flex: none; accent-color: #ffd36b; cursor: var(--hand); }
 .sheet .totals { background: rgba(0,0,0,0.25); border-radius: 18px; padding: 12px 16px; font-size: 1.05rem; line-height: 1.7; }
 .sheet .totals .row { display: flex; justify-content: space-between; }
-.sheet .totals .tot { font-family: 'KCOraleSans', sans-serif; font-size: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 4px; padding-top: 6px; }
+.sheet .totals .tot { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 4px; padding-top: 6px; }
 .sheet .note { font-size: 0.9rem; line-height: 1.5; opacity: 0.85; margin: 0; }
 .sheet .note a { color: #ffecd2; }
 .sheet .stepper { display: flex; align-items: center; gap: 14px; font-size: 1.3rem; }
@@ -769,7 +774,7 @@ dialog.big { width: 100vw; max-height: 86vh; max-height: 86dvh; margin: auto 0 0
 @keyframes cartbump { 0% { transform: scale(1); } 30% { transform: scale(1.22); } 60% { transform: scale(0.95); } 100% { transform: scale(1); } }
 .billpop { position: fixed; left: 50%; top: 42%; z-index: 120; width: min(78vw, 360px); text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(0); }
 .billpop img { width: 100%; display: block; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
-.billpop p { margin: 12px 0 0; font-family: 'KCOraleSans', sans-serif; font-size: 1.6rem; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8); transition: opacity 0.25s; }
+.billpop p { margin: 12px 0 0; font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.6rem; letter-spacing: 1.5px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.8); transition: opacity 0.25s; }
 .billpop.go p { opacity: 0; }
 .sheet .cl { display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
 .sheet .cl-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -815,7 +820,7 @@ html.game-open .topbar { display: none; }
 html.list-view .listview { display: block; }
 html.list-view .scene-tip { display: none; }
 .lv-in { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-.lv-sec { font-family: 'KCOraleSans', sans-serif; font-size: 1.1rem; letter-spacing: 3px; text-transform: uppercase; margin: 14px 0 0; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.2); color: #ffd36b; }
+.lv-sec { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.1rem; letter-spacing: 3px; text-transform: uppercase; margin: 14px 0 0; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.2); color: #ffd36b; }
 .lv-sec:first-child { margin-top: 0; }
 .lrow { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; padding: 10px 14px 10px 10px; border-radius: 16px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); }
 .lvis { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 360 / 250; border-radius: 10px; background: rgba(0,0,0,0.28); overflow: hidden; cursor: var(--hand); }
@@ -828,17 +833,17 @@ html.list-view .scene-tip { display: none; }
 .lvis canvas { width: 100%; height: 100%; display: block; }
 .lvis img { max-width: 92%; max-height: 92%; object-fit: contain; border-radius: 4px; box-shadow: 0 4px 14px rgba(0,0,0,0.55); }
 .linfo { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.linfo h3 { font-family: 'KCOraleSans', sans-serif; font-size: 1.55rem; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; line-height: 1.1; }
+.linfo h3 { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.55rem; letter-spacing: 1.5px; text-transform: uppercase; margin: 0; line-height: 1.1; }
 .linfo p { white-space: pre-line; margin: 0; font-family: 'KCPelletierLight', 'Courier New', monospace; font-size: 0.9rem; line-height: 1.4; opacity: 0.85; }
 .lact { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 2px; }
-.lprice { font-family: 'KCOraleSans', sans-serif; font-size: 1.5rem; }
+.lprice { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.5rem; }
 .lact .btn.small { font-size: 1rem; padding: 8px 18px; }
 @media (max-width: 520px) { .listview { padding: 62px 10px 22px 34px; } .lrow { grid-template-columns: 104px 1fr; gap: 10px; padding: 8px; } .linfo h3 { font-size: 1.2rem; } .linfo p { font-size: 0.8rem; } .lprice { font-size: 1.2rem; } .lact .btn.small { font-size: 0.9rem; padding: 7px 14px; } }
 .jtlink { background: none; border: 0; padding: 4px 2px; color: #ffecd2; font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.78rem; letter-spacing: 0.8px; text-decoration: underline; opacity: 0.8; cursor: var(--hand); }
 .jtlink:hover { opacity: 1; }
 .buyact { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 .sheet .sheetprice { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 1rem; }
-.sheet .sheetprice b { font-family: 'KCOraleSans', sans-serif; font-size: 1.9rem; font-weight: normal; }
+.sheet .sheetprice b { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.9rem; font-weight: normal; }
 .sheet .justthis > summary { cursor: var(--hand); font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.9rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 0; text-align: center; opacity: 0.9; list-style: none; text-decoration: underline; }
 .sheet .justthis > summary::-webkit-details-marker { display: none; }
 .sheet .justthis[open] > summary { opacity: 0.7; }
@@ -971,10 +976,44 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 }
 .sheet .prev { display: flex; justify-content: center; margin: 4px 0 10px; }
 .sheet .prev canvas { width: 100%; max-width: 360px; height: auto; }
-.sheet .prev canvas.sleeve3d { aspect-ratio: 36 / 25; cursor: grab; touch-action: pan-y; } .sheet .prev canvas.sleeve3d.grabbing { cursor: grabbing; }   /* v22 */
+/* v44: the album viewer in the vinyl order sheet: as wide as the sheet, with a label under it and a back button */
+.sheet .prev.has-sleeve { display: block; }
+.sleeve-wrap { position: relative; width: 100%; }
+.sheet .prev canvas.sleeve3d { display: block; width: 100%; max-width: none; aspect-ratio: 16 / 11; touch-action: pan-y; } .sheet .prev canvas.sleeve3d.grabbing { cursor: grabbing !important; }
+.sleeve-label { text-align: center; font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; margin-top: 2px; min-height: 1.3em; }
+.sleeve-back { position: absolute; left: 4px; top: 4px; font: inherit; font-size: 1rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
+.sleeve-back[hidden] { display: none; }
+@media (min-width: 701px) { #orderDlg { width: min(92vw, 640px); } }   /* v44: a roomier product popup on computers (phones keep the full-width sheet) */
 .sheet .prev img { max-width: 100%; max-height: 240px; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
 .sw.color { width: 40px; height: 40px; }
 .sheet .note.cname { margin: 4px 0 0; }
+
+/* v44: headers use Archivo (the main title font) instead of Orale Sans, a touch smaller and tighter because Archivo is much wider; the typewriter body text (descriptions, notes, popups) is about 50% bigger. Nothing here touches the 3D pictures. */
+h1 { font-size: 3.2rem; letter-spacing: 2px; }
+.section h2 { font-size: 2.1rem; letter-spacing: 1.5px; }
+.price { font-size: 1.8rem; }
+.sheet h3 { font-size: 1.45rem; letter-spacing: 1px; line-height: 1.15; }
+.sheet .totals .tot { font-size: 1.2rem; }
+.sheet .note { font-size: 1.35rem; line-height: 1.45; }
+.section .sub { font-size: 1.65rem; }
+.product .blurb { font-size: 1.55rem; }
+.product ul.inc { font-size: 1.4rem; }
+.diy-list .note { font-size: 1.35rem; }
+.pnote { font-size: 1.4rem; }
+.go-ask p { font-size: 1.55rem; }
+.sheet input, .sheet textarea { font-size: 1.3rem; }
+.album-credits, .cr { font-size: 1.5rem; }
+.lyrics { font-size: 1.55rem; }
+.linfo p { font-size: 1.35rem; }
+.linfo h3 { font-size: 1.2rem; letter-spacing: 0.8px; }
+.lv-sec { font-size: 0.95rem; letter-spacing: 2px; }
+.lprice { font-size: 1.2rem; }
+.sheet .sheetprice b { font-size: 1.5rem; }
+.billpop p { font-size: 1.25rem; letter-spacing: 1px; }
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }   /* v44: a subtle film-grain texture (a tiny tiling noise picture, no file to load) */
+dialog { background-image: var(--grain), linear-gradient(160deg, #6a3328, #3a1a16); background-size: 220px 220px, auto; }
+dialog.big { background-image: var(--grain), linear-gradient(160deg, #5a2c24, #2a1411); background-size: 220px 220px, auto; }
+body { background-image: var(--grain), linear-gradient(45deg, #884a40, #64332b, #794c36, #4b2323); background-size: 220px 220px, 400% 400%; }   /* v44: the same grain over the warm background */
 </style>
 <script>
 /* v10: every load, refresh or return starts at the very top (no remembered scroll spot, no #section jump) */
@@ -1393,6 +1432,16 @@ function artImg(n, cb) {   /* one shared Image per file; cb runs once it has loa
   if (!a) { a = ART_IMG[n] = { im: new Image(), ok: false, cbs: [] }; a.im.onload = () => { a.ok = true; a.cbs.splice(0).forEach(f => f(a.im)); }; a.im.src = artUrl(n); }
   if (a.ok) { if (cb) cb(a.im); } else if (cb) a.cbs.push(cb);
   return a.ok ? a.im : null;
+}
+const RUBY_RINGS = [[62, 1.6], [75, 2.0], [84, 1.4], [100, 1.8], [113, 1.5]];   /* v44: the gaps between songs (radius, width) on a 256 wide picture; the inner one sits further out, and inside it the ruby is plain */
+function drawRubyGrooves(g, cx, cy, k) {   /* v44: bright see-through ruby: fine grooves between the song gaps, soft half see-through gap rings, plain ruby inside the first gap. k = scale (1 = 256 wide) */
+  g.lineWidth = 0.6 * k;
+  for (let r = 63; r < 124.5; r += 1.7) {   /* the grooves (a few, not the real hundreds) */
+    if (RUBY_RINGS.some(q => Math.abs(q[0] - r) < q[1] * 0.9 + 0.6)) continue;
+    g.strokeStyle = Math.round(r / 1.7) % 2 ? 'rgba(255,190,195,0.07)' : 'rgba(90,0,12,0.08)';
+    g.beginPath(); g.arc(cx, cy, r * k, 0, Math.PI * 2); g.stroke();
+  }
+  RUBY_RINGS.forEach(q => { g.strokeStyle = 'rgba(120,0,18,0.22)'; g.lineWidth = q[1] * k; g.beginPath(); g.arc(cx, cy, q[0] * k, 0, Math.PI * 2); g.stroke(); g.strokeStyle = 'rgba(255,200,205,0.10)'; g.lineWidth = 0.6 * k; g.beginPath(); g.arc(cx, cy, (q[0] + q[1] * 0.6) * k, 0, Math.PI * 2); g.stroke(); });   /* a soft dark band with a faint shine on its outer edge */
 }
 const SHIRT_COLORS = [
   { id: 'white', name: 'White', hex: '#EFEDE6', ink: '#111111', design: 'camcorder', print: 'camcorder print' },
@@ -2458,7 +2507,7 @@ function buildScene(v, p) {
 /* Rounded shapes for the tube TV */
 function roundedRectShape(w, h, r) {
   const s = new THREE.Shape(), x0 = -w / 2, y0 = -h / 2, x1 = w / 2, y1 = h / 2;
-  s.moveTo(x0 + r, y0);
+  s.moveTo(0, y0);   /* v44: starts in the middle of the bottom edge, so the outline closes on a straight line (starting on the bottom left corner left a tiny notch there) */
   s.lineTo(x1 - r, y0); s.absarc(x1 - r, y0 + r, r, -Math.PI / 2, 0, false);
   s.lineTo(x1, y1 - r); s.absarc(x1 - r, y1 - r, r, 0, Math.PI / 2, false);
   s.lineTo(x0 + r, y1); s.absarc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, false);
@@ -2514,10 +2563,11 @@ function makeStore(el) {
   }
   v.scene = new THREE.Scene();
   v.camera = new THREE.PerspectiveCamera(30, 16 / 10, 1, 80);
-  v.scene.add(new THREE.HemisphereLight(0xffffff, 0x6b4a42, 0.80));
+  v.scene.add(new THREE.HemisphereLight(0xffffff, 0x8a6a5e, 0.64));   /* v44: a little less from straight above (was 0.80, darker ground color) */
+  [[-8, 1.4, 6, 0xfff1e0, 0.22], [8, 1.4, 6, 0xffe8d6, 0.18]].forEach(q => { const f = new THREE.DirectionalLight(q[3], q[4]); f.position.set(q[0], q[1], q[2]); v.scene.add(f); });   /* v44: soft fill from both sides, low, so things are lit evenly instead of all from the top */
   const key = new THREE.DirectionalLight(0xffffff, 0.48); key.position.set(5, 8, 7); v.scene.add(key);
   const rim = new THREE.DirectionalLight(0xffd9b0, 0.26); rim.position.set(-4, 3, -3); v.scene.add(rim);
-  const wash = new THREE.PointLight(0xffe2b8, 0.52, 16); wash.position.set(0, 4.2, 1.2); v.scene.add(wash);   /* the show light on the backdrop */
+  const wash = new THREE.PointLight(0xffe2b8, 0.44, 16);   /* (v44: was 0.52) */ wash.position.set(0, 4.2, 1.2); v.scene.add(wash);   /* the show light on the backdrop */
   v.stage = new THREE.Group();
   v.scene.add(v.stage);
   const stage = v.stage;
@@ -2608,7 +2658,11 @@ function makeStore(el) {
     if (CONFIG.tableWood) new THREE.ImageLoader().load(CONFIG.tableWood, img => { t.image = img; t.anisotropy = 4; t.needsUpdate = true; tableWoodM.color.setHex(0x4a3a30); }, undefined, () => {});   /* the picture is lighter wood, so it is tinted dark here */
     return t;
   })();
-  const woodSide = std(0x120a06, 0.8), legWood = std(0x1a100a, 0.75);
+  const legGrain = mkTex(64, 256, (g, w, h) => {   /* v44: a vertical wood grain for the legs (light, so the leg's own color shows through) */
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) { const x = Math.random() * w; g.strokeStyle = Math.random() < 0.65 ? 'rgba(40,18,6,' + (0.12 + Math.random() * 0.2) + ')' : 'rgba(255,235,200,0.25)'; g.lineWidth = 0.6 + Math.random() * 2; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= h; y += 32) g.lineTo(x + Math.sin(y * 0.03 + i) * 2, y); g.stroke(); }
+  });
+  const woodSide = std(0x120a06, 0.8), legWood = new THREE.MeshStandardMaterial({ color: 0x3a2416, map: legGrain, roughness: 0.75 });   /* (v44: a bit lighter, so the grain shows) */
   const TW = 7.8, TD = 4.4, TZ = 0.9, FLOOR = -2.2, VT = 0.04;   /* table top is at y = 0 (tall legs, so the guitar case fits under it) */
   const tableGeo = roundedSlab(TW, TD, 0.16, 0.22, 0.035);
   { const P = tableGeo.attributes.position, uv = new Float32Array(P.count * 2);
@@ -2646,7 +2700,10 @@ function makeStore(el) {
   noHit(drape); stage.add(drape);
   const pipeMat = std(0xb4b8bf, 0.3, 0.7);
   const crossbar = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 11.2, 16), pipeMat); crossbar.rotation.z = Math.PI / 2; crossbar.position.set(0, DR_TOP + 0.05, BDZ + 0.05); noHit(crossbar); stage.add(crossbar);
-  [-5.5, 5.5].forEach(x => { const up = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, DR_TOP - FLOOR + 0.6, 16), pipeMat); up.position.set(x, (DR_TOP + FLOOR - 0.6) / 2 + 0.05, BDZ + 0.05); noHit(up); stage.add(up); });
+  [-5.5, 5.5].forEach(x => {   /* v44: the uprights stop at the floor and stand on a flat round base (they used to run on down through the floor shadow) */
+    const up = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, DR_TOP + 0.05 - FLOOR, 16), pipeMat); up.position.set(x, (DR_TOP + 0.05 + FLOOR) / 2, BDZ + 0.05); noHit(up); stage.add(up);
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.05, 28), std(0x2a2a2e, 0.5, 0.5)); foot.position.set(x, FLOOR + 0.025, BDZ + 0.05); noHit(foot); stage.add(foot);
+  });
   blob(11.5, 1.6, 0, BDZ + 0.7, 0.55).position.y = FLOOR + 0.004;
 
   /* cloth: a flat grid whose height (and lighting) is moved every frame, so the banner and the shirts ripple a little in 3D. fn(x, y, t, o) writes [height, slope in x, slope in y] into o */
@@ -2801,8 +2858,8 @@ function makeStore(el) {
   }, undefined, () => res()));
   const vinylTex = mkTex(512, 512, (g, w, h) => drawRubyDisc(g, w, h, null));   /* v22: see-through ruby red, with the real label A once it loads */
   artImg('label-a', im => { drawRubyDisc(vinylTex.image.getContext('2d'), 512, 512, im); vinylTex.needsUpdate = true; });
-  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xe0e0e0, roughness: 0.15, metalness: 0.05, transparent: true });
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VTH, 72), [new THREE.MeshStandardMaterial({ color: 0x8a0a1c, roughness: 0.25, transparent: true, opacity: 0.85 }), vCap, new THREE.MeshBasicMaterial({ visible: false })]);   /* the underside is not drawn, so you see through one layer of ruby */
+  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xffffff, roughness: 0.15, metalness: 0.05, transparent: true });
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VTH, 72), [new THREE.MeshStandardMaterial({ color: 0xc40a1e, roughness: 0.25, transparent: true, opacity: 0.85 }), vCap, new THREE.MeshBasicMaterial({ visible: false })]);   /* the underside is not drawn, so you see through one layer of ruby */
   const DISC_X = 1.0;   /* the record slides out to the right of the stack */
   disc.position.set(DISC_X, VTH / 2, 0.06); disc.rotation.y = -0.4;
   noHit(disc); vinylG.add(disc);
@@ -2815,7 +2872,13 @@ function makeStore(el) {
   radio.rotation.y = -0.25;
   radio.scale.setScalar(1.0);
   stage.add(radio);
-  const cream = std(0xd5b38e, 0.55), brown = std(0x5a3a26, 0.75), chrome = std(0xa8adb3, 0.3, 0.6);
+  const radioTex = mkTex(256, 256, (g, w, h) => {   /* v44: a medium brown with a fine leathery grain (was plain cream) */
+    g.fillStyle = '#8b5d3b'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { const x = Math.random() * w, y = Math.random() * h, r = 0.6 + Math.random() * 1.6; g.fillStyle = Math.random() < 0.55 ? 'rgba(40,20,8,' + (0.08 + Math.random() * 0.12) + ')' : 'rgba(255,220,180,' + (0.04 + Math.random() * 0.07) + ')'; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+    for (let i = 0; i < 40; i++) { const y = Math.random() * h; g.strokeStyle = 'rgba(50,25,10,0.06)'; g.lineWidth = 1 + Math.random() * 2; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * 0.3, y + 6, w * 0.6, y - 6, w, y); g.stroke(); }
+  });
+  radioTex.wrapS = radioTex.wrapT = THREE.RepeatWrapping; radioTex.repeat.set(1.6, 1.6);
+  const cream = new THREE.MeshStandardMaterial({ map: radioTex, roughness: 0.62 }), brown = std(0x2e1d12, 0.75), chrome = std(0xa8adb3, 0.3, 0.6);   /* (the name stays "cream" so nothing else changes; the feet are darker now so they show against the brown) */
   const rBody = new THREE.Mesh(roundedSlab(1.3, 0.78, 0.5, 0.12, 0.05), cream);
   rBody.position.y = 0.45; radio.add(rBody);
   [-0.5, 0.5].forEach(x => { const f = new THREE.Mesh(roundedSlab(0.2, 0.06, 0.34, 0.02, 0.015), brown); f.position.set(x, 0.03, 0); radio.add(f); });
@@ -3822,11 +3885,8 @@ function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.lineTo(x
 /* ---------- v22: the album art (the final covers): each sleeve color has its own front and back (the back is the game board), plus the insert and the two record labels. Small jpgs in CONFIG.albumArt. ---------- */
 function drawRubyDisc(g, w, h, label) {   /* the see-through ruby record with the darker song gap rings and a round label picture (used on the table and in the sleeve viewer) */
   g.save(); g.clearRect(0, 0, w, h); g.scale(w / 256, h / 256);
-  g.fillStyle = 'rgba(150,0,24,0.42)'; g.fillRect(0, 0, 256, 256);   /* the alpha (0.42) is how see-through it is */
-  g.strokeStyle = 'rgba(255,140,150,0.06)'; g.lineWidth = 1;
-  for (let r = 50; r < 126; r += 3) { g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); }
-  g.strokeStyle = 'rgba(60,0,8,0.55)';
-  [[57, 1.6], [72, 2.2], [81, 1.5], [99, 2.0], [113, 1.7]].forEach(q => { g.lineWidth = q[1]; g.beginPath(); g.arc(128, 128, q[0], 0, Math.PI * 2); g.stroke(); });
+  g.fillStyle = 'rgba(214,8,26,0.5)'; g.fillRect(0, 0, 256, 256);   /* v44: a brighter, straight-up ruby red; the alpha (0.5) is how see-through it is */
+  drawRubyGrooves(g, 128, 128, 1);
   g.save(); g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.clip();
   if (label) g.drawImage(label, 84, 84, 88, 88);
   else { g.fillStyle = '#c8442a'; g.fillRect(84, 84, 88, 88); g.fillStyle = '#f6ecd0'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.fillText('FEARJOY', 128, 112); g.fillText('THE GAME', 128, 156); }
@@ -3834,56 +3894,122 @@ function drawRubyDisc(g, w, h, label) {   /* the see-through ruby record with th
   g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(128, 128, 4, 0, Math.PI * 2); g.fill();   /* the spindle hole */
   g.restore();
 }
-/* the order sheet's turnable sleeve: the chosen color's front and back, the ruby record sliding out of the right side (label A on the front, B on the back) and the insert poking up out of the top. Drag to turn it, tap to flip it over. */
+/* v44: the order sheet's album viewer. It opens as just the jacket, swaying a few degrees. Tap it (or wait 5 seconds) and it opens up: the insert springs out of the right side and lands in the middle,
+   then the ruby record does the same and lands on the right. Hover or tap a piece: it comes forward and gets big (the others step back), and you can drag it round to see both sides; tap it to flip it.
+   Tap another piece, the empty space or "back" to see all three again. The label at the bottom says what you are looking at (front or back). */
 let SLEEVE = null;
 function sleeveViewer() {
   if (SLEEVE !== null) return SLEEVE;
   SLEEVE = false;
   if (!HAVE_GL) return false;
-  const canvas = document.createElement('canvas'); canvas.className = 'sleeve3d';
+  const wrap = document.createElement('div'); wrap.className = 'sleeve-wrap';
+  const canvas = document.createElement('canvas'); canvas.className = 'sleeve3d'; wrap.appendChild(canvas);
+  const label = document.createElement('div'); label.className = 'sleeve-label'; wrap.appendChild(label);
+  const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'sleeve-back'; backBtn.textContent = '\u2190 back'; backBtn.hidden = true; wrap.appendChild(backBtn);
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   canvas.addEventListener('webglcontextlost', ev => ev.preventDefault(), false);
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 360 / 250, 0.1, 50);
-  camera.position.set(0, 0.2, 5.5); camera.lookAt(0, 0.05, 0);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x6b4a42, 0.95));
-  const key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(2, 3, 5); scene.add(key);
-  const back = new THREE.DirectionalLight(0xffffff, 0.6); back.position.set(-2, 2, -5); scene.add(back);
-  const spin = new THREE.Group(); spin.position.x = -0.3; scene.add(spin);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(26, 16 / 11, 0.1, 80);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x7a5a50, 0.85));
+  const key = new THREE.DirectionalLight(0xffffff, 0.6); key.position.set(2, 3, 6); scene.add(key);
+  const back = new THREE.DirectionalLight(0xffffff, 0.55); back.position.set(-2, 2, -6); scene.add(back);
+  [[-6, 0.5, 3], [6, 0.5, 3]].forEach(p => { const f = new THREE.DirectionalLight(0xfff0e0, 0.18); f.position.set(p[0], p[1], p[2]); scene.add(f); });
   const tex = n => { const t = new THREE.Texture(); t.anisotropy = 4; artImg(n, im => { t.image = im; t.needsUpdate = true; }); return t; };
   const edge = new THREE.MeshStandardMaterial({ color: 0xf0ece2, roughness: 0.8 });
   const frontM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), backM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 });
-  const S2 = 2.0, D = 0.05;
-  spin.add(new THREE.Mesh(new THREE.BoxGeometry(S2, S2, D), [edge, edge, edge, edge, frontM, backM]));
+  const piece = (name, obj) => { const g = new THREE.Group(); g.add(obj); obj.userData.piece = name; scene.add(g); return { name, g, obj, p: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, v: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, t: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, spin: 0 }; };
+  const jacket = piece('jacket', new THREE.Mesh(new THREE.BoxGeometry(2, 2, 0.05), [edge, edge, edge, edge, frontM, backM]));
+  const insert = piece('insert', new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.92, 0.006), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: tex('insert-front'), roughness: 0.7 }), new THREE.MeshStandardMaterial({ map: tex('insert-back'), roughness: 0.7 })]));
   const discTex = side => { const c = document.createElement('canvas'); c.width = c.height = 512; drawRubyDisc(c.getContext('2d'), 512, 512, null); const t = new THREE.CanvasTexture(c); artImg(side, im => { drawRubyDisc(c.getContext('2d'), 512, 512, im); t.needsUpdate = true; }); return t; };
-  const capA = new THREE.MeshStandardMaterial({ map: discTex('label-a'), roughness: 0.15, metalness: 0.05, transparent: true }), capB = new THREE.MeshStandardMaterial({ map: discTex('label-b'), roughness: 0.15, metalness: 0.05, transparent: true });
-  const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.016, 64), [new THREE.MeshStandardMaterial({ color: 0x8a0a1c, roughness: 0.25, transparent: true, opacity: 0.85 }), capA, capB]);
-  rec.rotation.x = Math.PI / 2; rec.position.set(0.85, 0, 0.004); spin.add(rec);   /* (turned so label A faces the front) */
-  const ins = new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.92, 0.004), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: tex('insert-front'), roughness: 0.7 }), new THREE.MeshStandardMaterial({ map: tex('insert-back'), roughness: 0.7 })]);
-  ins.position.set(-0.04, 0.42, -0.014); spin.add(ins);
-  let color = '', rotY = -0.35, vel = 0, drag = null, target = null, last = 0, raf = 0, moved = 0;
-  const fit = () => { const w = canvas.clientWidth || 360, h = canvas.clientHeight || 250; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const recMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.016, 72), [new THREE.MeshStandardMaterial({ color: 0xc40a1e, roughness: 0.25, transparent: true, opacity: 0.85 }), new THREE.MeshStandardMaterial({ map: discTex('label-a'), roughness: 0.15, metalness: 0.05, transparent: true }), new THREE.MeshStandardMaterial({ map: discTex('label-b'), roughness: 0.15, metalness: 0.05, transparent: true })]);
+  recMesh.rotation.x = Math.PI / 2;   /* label A faces the front */
+  const record = piece('record', recMesh);
+  const PIECES = [jacket, insert, record], NAMES = { jacket: 'Album art', insert: 'Insert', record: 'Record' };
+  let mode = 'closed', focus = null, openAt = 0, t0 = 0, last = 0, raf = 0, color = '', drag = null, hoverT = 0, hoverP = null;
+  const setT = (pc, x, y, z, s, ry) => { const t = pc.t; t.x = x; t.y = y; t.z = z; t.s = s; if (ry != null) t.ry = ry; };
+  const nearestFace = ry => Math.round(ry / Math.PI) * Math.PI;   /* (0 = front, PI = back, ...) */
+  function layout() {
+    if (mode === 'closed') { setT(jacket, 0, 0, 0, 1.55); return; }
+    if (mode === 'open') { setT(jacket, -2.25, 0, 0, 1, nearestFace(jacket.t.ry)); setT(insert, 0, 0, 0, 1, nearestFace(insert.t.ry)); setT(record, 2.2, 0, 0, 1.02, nearestFace(record.t.ry)); return; }
+    const others = PIECES.filter(p => p !== focus);   /* focus: the chosen piece comes forward and big, the other two step back to the lower corners */
+    setT(focus, 0, 0.12, 0.6, 1.62);
+    others.forEach((p, i) => setT(p, i ? 2.75 : -2.75, -0.95, -2.2, 0.5, nearestFace(p.t.ry)));
+  }
+  function setLabel() {
+    if (mode === 'closed') { label.textContent = 'tap to open'; return; }
+    if (mode === 'open') { label.textContent = 'tap a piece to look closer'; return; }
+    const side = Math.cos(focus.p.ry) >= 0 ? 'front' : 'back';
+    label.textContent = NAMES[focus.name] + ' \u2013 ' + side;
+  }
+  function expand() {
+    if (mode !== 'closed') return;
+    mode = 'open'; openAt = performance.now();
+    [insert, record].forEach(p => { p.g.visible = false; Object.assign(p.p, { x: jacket.p.x, y: jacket.p.y, z: -0.03, s: 1, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
+    setT(jacket, -2.25, 0, 0, 1, 0); jacket.t.ry = 0;
+    setT(insert, jacket.p.x, 0, -0.03, 1, 0); setT(record, jacket.p.x, 0, -0.03, 1.02, 0);
+    setTimeout(() => { insert.g.visible = true; if (mode === 'open') setT(insert, 0, 0, 0, 1, 0); }, 260);   /* the insert slides out first... */
+    setTimeout(() => { record.g.visible = true; if (mode === 'open') setT(record, 2.2, 0, 0, 1.02, 0); }, 620);   /* ...then the record */
+    backBtn.hidden = true; setLabel();
+  }
+  function focusOn(p) { if (mode === 'closed') return expand(); [insert, record].forEach(q => { q.g.visible = true; }); mode = 'focus'; focus = p; layout(); backBtn.hidden = false; setLabel(); }
+  function overview() { if (mode === 'closed') return; mode = 'open'; focus = null; layout(); backBtn.hidden = true; setLabel(); }
+  backBtn.addEventListener('click', e => { e.stopPropagation(); overview(); });
+  const fit = () => {
+    const w = canvas.clientWidth || 360, h = canvas.clientHeight || 250;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const halfW = 3.45, halfH = 1.95, tv = Math.tan(camera.fov * Math.PI / 360);   /* keep the widest layout (all three side by side) and the biggest piece inside the picture */
+    camera.position.set(0, 0.1, Math.max(halfH / tv, halfW / (tv * camera.aspect)) + 0.7); camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+  };
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const pickAt = e => { const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(PIECES.filter(p => p.g.visible).map(p => p.obj), false)[0]; return hit ? PIECES.find(p => p.obj === hit.object) : null; };
+  const spring = (pc, dt) => {   /* a springy move toward the target: a little overshoot, then it settles (the "elastic" landing) */
+    const k = 0.09, d = 0.78;
+    ['x', 'y', 'z', 's', 'ry'].forEach(q => { if (q === 'ry' && drag && drag.p === pc) return; const v = pc.v[q] + (pc.t[q] - pc.p[q]) * k * dt; pc.v[q] = v * Math.pow(d, dt); pc.p[q] += pc.v[q] * dt; });
+  };
   const loop = t => {
-    if (!canvas.isConnected || !dlg.open) { raf = 0; return; }
+    if (!wrap.isConnected) { raf = 0; return; }
     raf = requestAnimationFrame(loop);
+    if (!dlg.open) { t0 = t; last = t; return; }   /* (waits, without drawing, until the sheet is showing; the 5 seconds start then) */
     const dt = Math.min(3, (t - (last || t)) / 16.67) || 1; last = t;
-    if (!drag) {
-      if (target != null) { rotY += (target - rotY) * Math.min(1, 0.12 * dt); if (Math.abs(target - rotY) < 0.002) target = null; }
-      else { rotY += vel * dt; vel *= Math.pow(0.93, dt); if (Math.abs(vel) < 0.003) rotY += (REDUCE ? 0.001 : 0.004) * dt; }
-    }
-    spin.rotation.y = rotY; spin.rotation.x = 0.08;
+    if (mode === 'closed' && !REDUCE && t - t0 > 5000) expand();   /* opens up on its own after 5 seconds */
+    if (hoverP && mode === 'open' && performance.now() - hoverT > 260) { const hp = hoverP; hoverP = null; focusOn(hp); }
+    PIECES.forEach(pc => {
+      spring(pc, dt);
+      const sway = mode === 'closed' && pc === jacket ? Math.sin(t / 900) * 0.14 : 0;   /* the closed jacket sways a few degrees back and forth */
+      pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s)); pc.g.rotation.y = pc.p.ry + sway;
+    });
+    if (mode === 'focus') setLabel();
     if (canvas.width !== Math.round((canvas.clientWidth || 360) * renderer.getPixelRatio())) fit();
     renderer.render(scene, camera);
   };
-  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, t: performance.now() }; moved = 0; vel = 0; target = null; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} canvas.classList.add('grabbing'); });
-  canvas.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; moved += Math.abs(dx); rotY += dx * 0.012; vel = dx * 0.012 * 0.6; drag.x = e.clientX; });
-  const up = () => { if (!drag) return; drag = null; canvas.classList.remove('grabbing'); if (moved < 6) { const k = Math.round((rotY - Math.PI / 2) / Math.PI); target = (k + 1) * Math.PI - 0.35; vel = 0; } };   /* a tap flips it to the other side */
-  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerdown', e => { const p = pickAt(e); drag = { x: e.clientX, x0: e.clientX, p: mode === 'focus' && p === focus ? focus : null, hit: p }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
+  canvas.addEventListener('pointermove', e => {
+    if (drag) { if (drag.p) { const dx = e.clientX - drag.x; drag.p.p.ry += dx * 0.012; drag.p.t.ry = drag.p.p.ry; drag.p.v.ry = 0; canvas.classList.add('grabbing'); } drag.x = e.clientX; return; }
+    const p = pickAt(e); canvas.style.cursor = p ? (mode === 'focus' && p === focus ? 'grab' : 'pointer') : 'default';
+    if (e.pointerType === 'mouse' && mode === 'open') { if (p !== hoverP) { hoverP = p; hoverT = performance.now(); } }   /* hover (a short pause) brings a piece forward */
+  });
+  const up = e => {
+    const d = drag; drag = null; canvas.classList.remove('grabbing'); if (!d) return;
+    const moved = Math.abs(e.clientX - d.x0) > 6;
+    if (d.p) { const f = d.p; if (!moved) f.t.ry = nearestFace(f.p.ry) + Math.PI; else f.t.ry = nearestFace(f.p.ry); return; }   /* tap = flip it over; a drag settles on the nearest side */
+    if (moved) return;
+    if (mode === 'closed') expand();
+    else if (mode === 'open') { if (d.hit) focusOn(d.hit); }
+    else overview();   /* focus: tapping another piece or the empty space goes back to all three */
+  };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('grabbing'); });
+  canvas.addEventListener('pointerleave', () => { hoverP = null; });
   SLEEVE = {
-    canvas,
-    show(host, c) {   /* put the viewer in the sheet and dress the sleeve in color c */
-      if (canvas.parentNode !== host) host.appendChild(canvas);
+    canvas: wrap,
+    show(host, c, fresh) {   /* put the viewer in the sheet and dress the jacket in color c; fresh = the sheet was just opened, so start closed again */
+      if (wrap.parentNode !== host) { host.appendChild(wrap); fresh = true; }
       if (color !== c.id) { color = c.id; const art = ALBUM_ART[c.id] || ALBUM_ART.white; frontM.map = tex(art[0]); backM.map = tex(art[1]); frontM.needsUpdate = backM.needsUpdate = true; }
+      if (fresh) {
+        mode = 'closed'; focus = null; hoverP = null; t0 = performance.now(); backBtn.hidden = true;
+        PIECES.forEach(p => { Object.assign(p.p, { x: 0, y: 0, z: 0, s: 1.55, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
+        insert.g.visible = record.g.visible = false; layout(); setLabel();
+      }
       fit(); if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
     }
   };
@@ -3892,11 +4018,10 @@ function sleeveViewer() {
 function drawVinylPrev(g, W, H, c) {   /* the sleeve is the chosen color; the record sliding out of it is always see-through ruby red (v21, was cream) */
   const sz = 214, sx = 22, sy = (H - sz) / 2, cx = sx + sz * 0.96, cy = H / 2, R = 104;
   const gr = g.createRadialGradient(cx - 20, cy - 24, 6, cx, cy, R);
-  gr.addColorStop(0, 'rgba(214,40,64,0.82)'); gr.addColorStop(1, 'rgba(120,0,22,0.82)');
+  gr.addColorStop(0, 'rgba(240,40,56,0.84)'); gr.addColorStop(1, 'rgba(176,0,22,0.84)');   /* v44: brighter ruby */
   g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();   /* the disc */
   g.strokeStyle = 'rgba(255,140,150,0.12)'; g.lineWidth = 1;
-  for (let r = 44; r < R - 4; r += 4) { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke(); }
-  g.strokeStyle = 'rgba(60,0,8,0.5)'; [[49, 1.6], [62, 2.1], [70, 1.5], [85, 2], [97, 1.7]].forEach(q => { g.lineWidth = q[1]; g.beginPath(); g.arc(cx, cy, q[0], 0, Math.PI * 2); g.stroke(); });   /* the gaps between songs: darker ruby rings */
+  drawRubyGrooves(g, cx, cy, R / 128);   /* v44: the same grooves and soft song gaps as the 3D record */
   g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R - 2, -1.2, -0.7); g.closePath(); g.fill();   /* a shine */
   g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
   const lab = artImg('label-a', () => { if (cur && cur.item) drawItemPreview(cur); listDraw(); });   /* v22: the real label A once it loads */
@@ -3927,7 +4052,7 @@ function drawItemPreview(p) {
   g.clearRect(0, 0, cv.width, cv.height);
   if (p.kind === 'vinyl') {
     const sv = sleeveViewer();   /* v22: a sleeve you can turn over (front, back, record and insert); the flat drawing stays as the fallback */
-    if (sv) { cv.style.display = 'none'; sv.show(cv.parentNode, ALBUM_COLORS[st.color]); return; }
+    if (sv) { cv.style.display = 'none'; cv.parentNode.classList.add('has-sleeve'); sv.show(cv.parentNode, ALBUM_COLORS[st.color]); return; }
     drawVinylPrev(g, cv.width, cv.height, ALBUM_COLORS[st.color]);
   }
   else if (p.kind === 'shirt') drawShirtPrev(g, cv.width, cv.height, SHIRT_COLORS[st.color]);
@@ -3941,7 +4066,7 @@ function updateSheet() {
     drawItemPreview(p);
     $$('[data-opt]').forEach(b => { const [pid, k, val] = b.dataset.opt.split(':'); b.classList.toggle('sel', String(S[pid][k]) === val); });
     const sn = $('#shirtNote'); if (sn) { const sc = SHIRT_COLORS[st.color]; sn.innerHTML = '<span class="cline">' + esc(sc.name) + '</span><span class="cfound">' + esc(sc.print.charAt(0).toUpperCase() + sc.print.slice(1)) + '</span>'; }
-    const nt = $('#itemNote'); if (nt) nt.innerHTML = '<span class="cline">Sleeve color: ' + esc(ALBUM_COLORS[st.color].name) + '</span><span class="cfound">12" vinyl record.<br>Limited Fearjoy Founders Edition.<br>Only 20 of each color will be printed.<br>Ruby red record, game board on the back.</span>' + (SLEEVE ? '<span class="cfound" style="opacity:0.7">(drag the sleeve to turn it, tap to flip it over)</span>' : '');
+    const nt = $('#itemNote'); if (nt) nt.innerHTML = '<span class="cline">Sleeve color: ' + esc(ALBUM_COLORS[st.color].name) + '</span><span class="cfound">12" vinyl record.<br>Limited Fearjoy Founders Edition.<br>Only 20 of each color will be printed.<br>Ruby red record, game board on the back.</span>' + (SLEEVE ? '<span class="cfound" style="opacity:0.7">(tap the album to open it up, then tap a piece for a closer look: drag it to turn it, tap it to flip it)</span>' : '');
   }
   const qn = $('#qtyNum'); if (qn) qn.textContent = st.qty;
   renderShip();
