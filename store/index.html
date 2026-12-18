@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v28) -->
+<!-- STORE (v29) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -1047,9 +1047,9 @@ body { background-image: var(--grain), linear-gradient(45deg, #884a40, #64332b, 
 .fly-disc.real { background: none; box-shadow: 0 0 0 1.5px rgba(150,0,18,0.85), 0 20px 50px rgba(0,0,0,0.5); }
 .fly-disc .fly-rec { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: transform 0.72s cubic-bezier(.2,1.1,.35,1); }
 .fly-wrap.slide .fly-disc .fly-rec { transition: transform 0.45s ease-in; }
-.fly-sheen { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;   /* v46: the classic record shine: two thin wedges of light, wider at the edge, gone toward the middle */
-  background: conic-gradient(from -28deg, rgba(255,230,230,0) 0deg, rgba(255,230,230,0.75) 9deg, rgba(255,230,230,0) 18deg, rgba(255,230,230,0) 180deg, rgba(255,230,230,0.55) 189deg, rgba(255,230,230,0) 198deg);
-  -webkit-mask: radial-gradient(circle, transparent 0 36%, rgba(0,0,0,0.35) 55%, #000 98%, transparent 100%); mask: radial-gradient(circle, transparent 0 36%, rgba(0,0,0,0.35) 55%, #000 98%, transparent 100%); }
+.fly-sheen { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;   /* v50: matches the 3D shine: two thin stripes of light that widen toward the edge, plain from the label out to about half way */
+  background: conic-gradient(from -28deg, rgba(255,230,225,0) 0deg, rgba(255,230,225,0.42) 4deg, rgba(255,230,225,0) 8deg, rgba(255,230,225,0) 180deg, rgba(255,230,225,0.3) 184deg, rgba(255,230,225,0) 188deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); }
 /* the page on the white back of the record: fills the screen, dark text on white */
 dialog.whiteback { width: min(calc(100vw - 48px), calc(100vh - 48px)) !important; width: min(calc(100vw - 48px), calc(100dvh - 48px)) !important; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-width: none !important; max-height: none !important; margin: auto !important; border-radius: 18px !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
 dialog.whiteback::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: none; }
@@ -1346,14 +1346,16 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
 <script>
-/* v46: the record's shine, like a real record: thin bright wedges of light along the grooves that get wider toward the edge and fade out toward the middle.
-   It is worked out in 3D from the light, the record and where you are looking from, so it slides around as the record or the view moves.
-   R = record radius, r0 = label radius (no shine on the label), dir = where the light comes from (world), I = brightness. */
+/* v50: the record's shine, tuned by Grant in the "Record shine test": a thin stripe of light along the grooves that starts partway out (the middle by the label stays plain)
+   and gets wider toward the edge. Worked out in 3D from the light, the record and where you are looking from, so it slides around as the record or the view moves.
+   R = record radius, r0 = label radius, dir = where the light comes from (world), I = brightness. SHEEN = Grant's chosen settings. */
+const SHEEN = { bright: 0.5, sharp: 281, widen: 4.7, start: 0.48, soft: 0.03, edgeFade: 0.02, grooves: 0.74, lightAz: -52, lightEl: 55 };
+function sheenDir() { const az = SHEEN.lightAz * Math.PI / 180, el = SHEEN.lightEl * Math.PI / 180; return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); }
 function rubySheen(R, r0, dir, I) {
-  const m = new THREE.Mesh(new THREE.RingGeometry(r0 * 1.04, R * 0.995, 96, 1), new THREE.ShaderMaterial({
-    uniforms: { uL: { value: new THREE.Vector3().copy(dir || new THREE.Vector3(-0.35, 1, 0.55)).normalize() }, uR: { value: R }, uIn: { value: r0 }, uI: { value: I == null ? 0.75 : I }, uC: { value: new THREE.Color(1, 0.86, 0.84) } },
+  const m = new THREE.Mesh(new THREE.RingGeometry(r0 * 1.04, R * 0.998, 160, 8), new THREE.ShaderMaterial({
+    uniforms: { uL: { value: new THREE.Vector3().copy(dir || sheenDir()).normalize() }, uR: { value: R }, uI: { value: I == null ? SHEEN.bright : I }, uE: { value: SHEEN.sharp }, uW: { value: SHEEN.widen }, uS: { value: SHEEN.start }, uSoft: { value: SHEEN.soft }, uEF: { value: SHEEN.edgeFade }, uG: { value: SHEEN.grooves } },
     vertexShader: 'varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vP = position.xy; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vT = normalize(mat3(modelMatrix) * vec3(-position.y, position.x, 0.0)); vN = normalize(mat3(modelMatrix) * vec3(0.0, 0.0, 1.0)); gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: 'uniform vec3 uL; uniform float uR; uniform float uIn; uniform float uI; uniform vec3 uC; varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vec3 V = normalize(cameraPosition - vW); vec3 H = normalize(uL + V); float th = dot(normalize(vT), H); float hn = abs(dot(normalize(vN), H)); float tilt = smoothstep(0.12, 0.45, sqrt(max(0.0, 1.0 - hn * hn))); float s = pow(max(0.0, 1.0 - th * th), 22.0) * tilt; float r = length(vP); float f = smoothstep(uIn, uR, r); f = f * f * (0.55 + 0.45 * f); float g = 0.82 + 0.18 * sin(r / uR * 420.0); gl_FragColor = vec4(uC * s * f * g * uI, 1.0); }',
+    fragmentShader: 'uniform vec3 uL; uniform float uR; uniform float uI; uniform float uE; uniform float uW; uniform float uS; uniform float uSoft; uniform float uEF; uniform float uG; varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vec3 V = normalize(cameraPosition - vW); vec3 H = normalize(uL + V); float th = dot(normalize(vT), H); float hn = abs(dot(normalize(vN), H)); float tilt = smoothstep(0.1, 0.4, sqrt(max(0.0, 1.0 - hn * hn))); float r = length(vP) / uR; float t = clamp((r - uS) / max(0.001, 1.0 - uS), 0.0, 1.0); float e = uE / (1.0 + uW * t); float s = pow(max(0.0, 1.0 - th * th), e * 0.5) * tilt; float on = smoothstep(uS, uS + uSoft, r) * (1.0 - smoothstep(1.0 - uEF, 1.0, r)); float gr = 1.0 - uG * 0.5 + uG * 0.5 * sin(r * uR * 560.0); gl_FragColor = vec4(vec3(1.0, 0.9, 0.88) * s * on * gr * uI, 1.0); }',
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
   }));
   m.renderOrder = 3;
@@ -2337,7 +2339,121 @@ function makeCoin(bronze, tone) {
   return new THREE.Mesh(geo, mats);
 }
 
+/* v50: Angel Investor Edition: fine Victorian gold trays (engraved top, fluted rim, beaded lip, on a foot), a darker bronze coin, a white sleeve with the ruby record peeking out
+   in the back middle, and moodier, more dramatic light with real reflections. */
+let GOLD_ENV = null;
+function goldEnv() {   /* a dark room with a few bright soft lights for the gold to reflect, so it gleams in streaks instead of looking flat */
+  if (GOLD_ENV) return GOLD_ENV;
+  const face = k => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    g.fillStyle = k === 'down' ? '#060403' : '#140c07'; g.fillRect(0, 0, 128, 128);
+    if (k === 'up') { const rg = g.createRadialGradient(64, 64, 4, 64, 64, 64); rg.addColorStop(0, '#fff7e4'); rg.addColorStop(0.45, 'rgba(255,214,150,0.75)'); rg.addColorStop(1, 'rgba(40,24,10,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+    if (k === 'key') { g.fillStyle = 'rgba(255,238,205,0.95)'; g.fillRect(16, 8, 24, 112); g.fillStyle = 'rgba(255,196,130,0.5)'; g.fillRect(84, 28, 10, 72); }
+    if (k === 'back') { const lg = g.createLinearGradient(0, 0, 0, 128); lg.addColorStop(0, 'rgba(255,226,170,0)'); lg.addColorStop(0.35, 'rgba(255,226,170,0.95)'); lg.addColorStop(0.5, 'rgba(255,190,120,0.35)'); lg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = lg; g.fillRect(0, 0, 128, 128); g.fillStyle = 'rgba(255,248,230,0.9)'; g.fillRect(70, 12, 18, 40); }
+    if (k === 'front') { g.fillStyle = 'rgba(120,70,30,0.35)'; g.fillRect(0, 40, 128, 50); }
+    return c; };
+  GOLD_ENV = new THREE.CubeTexture([face('key'), face('side'), face('up'), face('down'), face('front'), face('back')]);
+  GOLD_ENV.needsUpdate = true;
+  return GOLD_ENV;
+}
+let GOLD_TOP = null, GOLD_FLUTE = null;
+function goldTopTex() {   /* the engraved tray top: a rosette in the middle, acanthus leaves, a band of scrolls and a beaded border, cut into warm gold */
+  if (GOLD_TOP) return GOLD_TOP;
+  const S = 1024, C = S / 2, k = S / 512, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(C, C, 0, C, C, C); gr.addColorStop(0, '#f6dc94'); gr.addColorStop(0.55, '#e2b75c'); gr.addColorStop(0.9, '#c4943a'); gr.addColorStop(1, '#a87a26'); g.fillStyle = gr; g.fillRect(0, 0, S, S);
+  g.translate(C, C); g.scale(k, k);
+  const ink = 'rgba(92,58,10,0.8)', hi = 'rgba(255,244,205,0.55)';
+  const ring = (r, w) => { g.lineWidth = w || 1.4; g.strokeStyle = ink; g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.stroke(); g.lineWidth = 0.7; g.strokeStyle = hi; g.beginPath(); g.arc(0, 0, r + 1.2, 0, Math.PI * 2); g.stroke(); };
+  /* beaded border */
+  ring(252, 1.6); ring(240, 1.6);
+  for (let i = 0; i < 96; i++) { const a = i / 96 * Math.PI * 2, x = Math.cos(a) * 246, y = Math.sin(a) * 246; g.fillStyle = ink; g.beginPath(); g.arc(x + 0.6, y + 0.6, 3.6, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fbe7a8'; g.beginPath(); g.arc(x - 0.4, y - 0.4, 2.6, 0, Math.PI * 2); g.fill(); }
+  /* band of C-scrolls */
+  ring(232); ring(196);
+  for (let i = 0; i < 18; i++) {
+    g.save(); g.rotate(i / 18 * Math.PI * 2);
+    g.strokeStyle = ink; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(-26, 214); g.bezierCurveTo(-18, 226, 0, 228, 6, 216); g.bezierCurveTo(10, 206, 0, 202, -4, 208); g.stroke();
+    g.beginPath(); g.moveTo(26, 214); g.bezierCurveTo(18, 202, 0, 200, -6, 212); g.bezierCurveTo(-10, 222, 0, 226, 4, 220); g.stroke();
+    g.fillStyle = ink; g.beginPath(); g.arc(0, 214, 1.8, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  /* acanthus leaves in the field, with small curls between them */
+  ring(188, 1); ring(92); ring(86, 1);
+  for (let i = 0; i < 12; i++) {
+    g.save(); g.rotate(i / 12 * Math.PI * 2);
+    g.strokeStyle = ink; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(0, 96); g.bezierCurveTo(30, 118, 26, 156, 0, 182); g.bezierCurveTo(-26, 156, -30, 118, 0, 96); g.stroke();
+    g.lineWidth = 1; g.beginPath(); g.moveTo(0, 100); g.lineTo(0, 176); g.stroke();
+    for (let j = 0; j < 5; j++) { const y = 112 + j * 13; g.beginPath(); g.moveTo(0, y); g.quadraticCurveTo(9, y + 3, 14 - j * 1.6, y + 10); g.moveTo(0, y); g.quadraticCurveTo(-9, y + 3, -14 + j * 1.6, y + 10); g.stroke(); }
+    g.rotate(Math.PI / 12); g.lineWidth = 1.2;
+    g.beginPath(); g.arc(0, 150, 9, 0.3, Math.PI * 1.9); g.stroke(); g.beginPath(); g.arc(0, 150, 3.5, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = ink; g.beginPath(); g.arc(0, 112, 2, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(0, 176, 2, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  /* fine hatching around the rosette */
+  g.strokeStyle = 'rgba(92,58,10,0.45)'; g.lineWidth = 0.8;
+  for (let i = 0; i < 120; i++) { const a = i / 120 * Math.PI * 2; g.beginPath(); g.moveTo(Math.cos(a) * 70, Math.sin(a) * 70); g.lineTo(Math.cos(a) * 84, Math.sin(a) * 84); g.stroke(); }
+  ring(68, 1.2);
+  /* rosette */
+  for (let i = 0; i < 8; i++) { g.save(); g.rotate(i / 8 * Math.PI * 2); g.strokeStyle = ink; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, 10); g.bezierCurveTo(22, 24, 14, 52, 0, 60); g.bezierCurveTo(-14, 52, -22, 24, 0, 10); g.stroke(); g.lineWidth = 0.8; g.beginPath(); g.moveTo(0, 16); g.lineTo(0, 50); g.stroke(); g.restore(); }
+  ring(10, 1.4); g.fillStyle = ink; g.beginPath(); g.arc(0, 0, 4, 0, Math.PI * 2); g.fill();
+  GOLD_TOP = new THREE.CanvasTexture(c); GOLD_TOP.anisotropy = 4;
+  return GOLD_TOP;
+}
+function goldFluteTex() {   /* fluted (gadrooned) rim: soft light and dark stripes around it */
+  if (GOLD_FLUTE) return GOLD_FLUTE;
+  const c = document.createElement('canvas'); c.width = 64; c.height = 8; const g = c.getContext('2d');
+  const lg = g.createLinearGradient(0, 0, 64, 0); lg.addColorStop(0, '#8a6220'); lg.addColorStop(0.35, '#f4d68a'); lg.addColorStop(0.6, '#d8a84c'); lg.addColorStop(1, '#8a6220');
+  g.fillStyle = lg; g.fillRect(0, 0, 64, 8);
+  GOLD_FLUTE = new THREE.CanvasTexture(c); GOLD_FLUTE.wrapS = THREE.RepeatWrapping; GOLD_FLUTE.repeat.set(40, 1);
+  return GOLD_FLUTE;
+}
+function goldMat(map, bump, rough) { return new THREE.MeshStandardMaterial({ color: 0xffffff, map, bumpMap: bump || null, bumpScale: 0.035, metalness: 1, roughness: rough == null ? 0.3 : rough, envMap: goldEnv(), envMapIntensity: 1.9 }); }
+function victorianTray(r) {   /* the top sits at y = 0, like the old flat trays */
+  const g = new THREE.Group();
+  const top = new THREE.Mesh(new THREE.CircleGeometry(r * 0.94, 96), goldMat(goldTopTex(), goldTopTex(), 0.32));
+  top.rotation.x = -Math.PI / 2; top.position.y = 0.001; g.add(top);
+  const P = [[0.94, 0], [0.985, 0.025], [1.02, 0.07], [1.05, 0.1], [1.075, 0.095], [1.07, 0.055], [1.035, -0.025], [0.97, -0.06], [0.72, -0.07], [0.64, -0.11], [0.62, -0.15], [0.001, -0.15]].map(p => new THREE.Vector2(p[0] * r, p[1]));
+  const rim = new THREE.Mesh(new THREE.LatheGeometry(P, 128), goldMat(goldFluteTex(), goldFluteTex(), 0.26)); rim.material.side = THREE.DoubleSide; g.add(rim);
+  const n = Math.round(Math.PI * 2 * r * 1.065 / 0.05), bead = new THREE.InstancedMesh(new THREE.SphereGeometry(0.021, 10, 8), goldMat(null, null, 0.18), n), m4 = new THREE.Matrix4();
+  bead.material.color.setHex(0xe8bd62);
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; m4.makeTranslation(Math.cos(a) * r * 1.065, 0.105, Math.sin(a) * r * 1.065); bead.setMatrixAt(i, m4); }
+  g.add(bead);
+  return g;
+}
+function angelLights(scene) {   /* dimmer room light and a strong warm spotlight from above, with a warm rim from behind: dramatic, like a jewelry case */
+  if (scene.userData.drama) return; scene.userData.drama = true;
+  scene.children.forEach(o => { if (o.isHemisphereLight) o.intensity = 0.32; else if (o.isDirectionalLight) o.intensity *= 0.45; });
+  const spot = new THREE.SpotLight(0xffe4b8, 1.3, 0, 0.55, 0.65, 1); spot.position.set(2.2, 7, 4.5); scene.add(spot); scene.add(spot.target);
+  const rim = new THREE.DirectionalLight(0xffc27a, 1.0); rim.position.set(-3, 3, -5); scene.add(rim);
+  const cool = new THREE.DirectionalLight(0x8fa2ff, 0.18); cool.position.set(-5, 1, 3); scene.add(cool);
+}
+const ANGEL_COIN = { base: '#a2652d', ink: '#3b1f07', color: 0x94592a, fancy: true };   /* a darker bronze than the table coin */
+function angelSleeve() {   /* the white sleeve standing up, with the ruby record pulled half out of the top */
+  const g = new THREE.Group(), S = 1.55, L = new THREE.TextureLoader();
+  const cover = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }), back = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), edge = new THREE.MeshStandardMaterial({ color: 0xe9e3d6, roughness: 0.7 });
+  L.load('/images/album/front-red.jpg', t => { t.anisotropy = 4; cover.map = t; cover.needsUpdate = true; });
+  L.load('/images/album/back-white.jpg', t => { back.map = t; back.needsUpdate = true; });
+  const sl = new THREE.Mesh(new THREE.BoxGeometry(S, S, 0.035), [edge, edge, edge, edge, cover, back]);
+  sl.position.y = S / 2; g.add(sl);
+  const RR = S / 2 * 0.97, c = document.createElement('canvas'); c.width = c.height = 512; const cg = c.getContext('2d'), tex = new THREE.CanvasTexture(c);
+  const draw = lab => { cg.clearRect(0, 0, 512, 512); cg.fillStyle = 'rgba(178,0,22,0.94)'; cg.beginPath(); cg.arc(256, 256, 256, 0, Math.PI * 2); cg.fill();
+    for (let r = 96; r < 252; r += 2.2) { cg.strokeStyle = 'rgba(70,0,8,' + (0.08 + 0.06 * Math.sin(r * 1.7)) + ')'; cg.lineWidth = 1; cg.beginPath(); cg.arc(256, 256, r, 0, Math.PI * 2); cg.stroke(); }
+    [128, 160, 190, 222].forEach(r => { cg.strokeStyle = 'rgba(60,0,8,0.35)'; cg.lineWidth = 2.5; cg.beginPath(); cg.arc(256, 256, r, 0, Math.PI * 2); cg.stroke(); });
+    cg.save(); cg.beginPath(); cg.arc(256, 256, 88, 0, Math.PI * 2); cg.clip(); if (lab) cg.drawImage(lab, 168, 168, 176, 176); else { cg.fillStyle = '#f2ece0'; cg.fillRect(168, 168, 176, 176); } cg.restore();
+    cg.fillStyle = '#1a0e0a'; cg.beginPath(); cg.arc(256, 256, 7, 0, Math.PI * 2); cg.fill(); tex.needsUpdate = true; };
+  draw(null); const im = new Image(); im.onload = () => draw(im); im.src = '/images/album/label-a.jpg';
+  const recMat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.18, metalness: 0.05, envMap: goldEnv(), envMapIntensity: 0.5 });
+  const rec = new THREE.Mesh(new THREE.CylinderGeometry(RR, RR, 0.012, 96), [new THREE.MeshStandardMaterial({ color: 0x8a0014, roughness: 0.3 }), recMat, recMat]);
+  rec.rotation.set(Math.PI / 2, 0, 0.5); rec.position.set(S * 0.08, S / 2 + S * 0.36, -0.004);
+  if (typeof rubySheen === 'function' && typeof sheenDir === 'function') { const d = sheenDir(), sn = rubySheen(RR, RR * 44 / 128, new THREE.Vector3(d.x, -d.z, d.y)); sn.rotation.x = -Math.PI / 2; sn.position.y = 0.007; rec.add(sn); }
+  g.add(rec);
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(S * 0.8, 0.07, 0.3), goldMat(goldFluteTex(), null, 0.25)); foot.position.y = 0.035; g.add(foot);
+  const lip = new THREE.Mesh(new THREE.BoxGeometry(S * 0.8, 0.12, 0.03), foot.material); lip.position.set(0, 0.09, 0.14); g.add(lip);
+  sl.position.z = -0.03; rec.position.z -= 0.03;
+  return g;
+}
 function pedestal(r, glow) {
+  if (glow) return victorianTray(r);   /* v50: Angel edition trays are fine Victorian gold now (no glowing rings) */
   const g = new THREE.Group();
   const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 64), new THREE.MeshStandardMaterial({ color: glow ? 0xd8b25a : 0x2a1714, roughness: glow ? 0.3 : 0.8, metalness: glow ? 0.55 : 0, emissive: glow ? 0x4a3208 : 0x000000 }));   /* v45: Angel edition trays are gold */
   d.position.y = -0.03;
@@ -2402,6 +2518,7 @@ function buildExtras(v, painted, st) {
     return sub;
   };
   const dieS = mkSub(TRAYS.die), coinS = mkSub(TRAYS.coin, 0.55);
+  if (painted) [dieS, coinS].forEach(sc => angelLights(sc.scene));   /* v50 */
   v.subs = [dieS, coinS];
 
   const ease = k => 1 - Math.pow(1 - k, 3), TAU = Math.PI * 2;
@@ -2435,7 +2552,7 @@ function buildExtras(v, painted, st) {
   const cRoll = new THREE.Group(); cTilt.add(cRoll);   /* the sideways flip */
   const cYaw = new THREE.Group(); cRoll.add(cYaw);   /* the edge spin */
   const cFlip = new THREE.Group(); cFlip.rotation.x = Math.PI / 2; cYaw.add(cFlip);
-  const coin = makeCoin(painted);
+  const coin = makeCoin(painted, painted ? ANGEL_COIN : undefined);   /* v50: Angel edition coin is a darker bronze */
   coin.scale.setScalar(COIN_S);
   coin.material[1].map.center.set(0.5, 0.5); coin.material[1].map.rotation = Math.PI / 2;      /* same as the desk coin: JOY is turned the other way so it reads upright while spinning and after a sideways flip */
   coin.material[2].map.center.set(0.5, 0.5); coin.material[2].map.rotation = Math.PI / 2;
@@ -2460,8 +2577,9 @@ function buildExtras(v, painted, st) {
   if (painted) {
     const tkS = mkSub(TRAYS.ticket), shS = mkSub(TRAYS.shirt);
     v.backSubs = [tkS, shS];
+    v.backSubs.forEach(sc => angelLights(sc.scene));   /* v50 */
     [tkS, shS].forEach(sc => { const bp = pedestal(0.8, true); sc.stage.add(bp); v.glowSub.push(bp); });
-    const FONT_S = "'KCStrikerSans', 'Arial Black', sans-serif";
+    const FONT_S = "'ArchivoExpBlack', 'Arial Black', sans-serif";   /* v50: Archivo like every header (was Striker Sans) */
     /* the ticket: a notched gold slab with a printed face */
     const hw = 0.85, hh = 0.45, nr = 0.1, tkShape = new THREE.Shape();
     tkShape.moveTo(-hw, -hh); tkShape.lineTo(hw, -hh); tkShape.lineTo(hw, -nr); tkShape.absarc(hw, 0, nr, -Math.PI / 2, Math.PI / 2, true);
@@ -2606,7 +2724,7 @@ function buildScene(v, p) {
 
   const n = ids.length;
   const R = n === 1 ? 0 : (n <= 3 ? (painted ? 1.0 : 1.2) : 1.6);   /* Angel edition: the painted pieces sit a little closer together */
-  v.zoom = painted ? 0.96 : 1;   /* and the camera moves in, so they look a little bigger than on the other cards */
+  v.zoom = painted ? 1.06 : 1;   /* v50: was 0.96; a little further back so the sleeve in the back fits */   /* and the camera moves in, so they look a little bigger than on the other cards */
   v.glowMain = [];
   ids.forEach((id, i) => {
     const idx = PEOPLE.findIndex(x => x.id === id);
@@ -2626,6 +2744,13 @@ function buildScene(v, p) {
   const mainPed = pedestal(pr, painted);
   v.stage.add(mainPed);
   if (painted) v.glowMain.push(mainPed);
+  if (painted) {   /* v50: Angel edition: dramatic light, a little gleam on the painted busts, and the sleeve with the record peeking out in the back middle (it sways, it does not spin with the tray) */
+    angelLights(v.scene);
+    v.stage.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial && !o.material.envMap) { o.material.envMap = goldEnv(); o.material.envMapIntensity = 0.25; o.material.needsUpdate = true; } });
+    if (!v.angelSleeve) { v.angelSleeve = angelSleeve(); v.scene.add(v.angelSleeve); }
+    v.angelSleeve.position.set(0, -0.15, -(pr + 0.25));
+    const of = v.onFrame; v.onFrame = t => { if (of) of(t); v.angelSleeve.rotation.y = REDUCE ? 0 : Math.sin(t / 2600) * 0.12; };
+  }
   v.radius = pr;
   v.fit();
   if (v.visible) kickLoads(v);
@@ -2998,7 +3123,7 @@ function makeStore(el) {
   const DISC_X = 1.0;   /* the record slides out to the right of the stack */
   disc.position.set(DISC_X, VTH / 2, 0.06); disc.rotation.y = -0.4;
   noHit(disc); vinylG.add(disc);
-  { const sn = rubySheen(VR, VR * 44 / 128, new THREE.Vector3(-0.35, 1, 0.6), 2.2); sn.rotation.x = -Math.PI / 2; sn.position.y = VTH / 2 + 0.002; disc.add(sn); }   /* v46: the real-record shine */
+  { const sn = rubySheen(VR, VR * 44 / 128); sn.rotation.x = -Math.PI / 2; sn.position.y = VTH / 2 + 0.002; disc.add(sn); }   /* v46: the real-record shine */
   hitBox(VR * 2 + DISC_X + 0.3, 0.3, VR * 2 + 0.4, DISC_X / 2, 0.06, 0, 'vinyl', vinylG);
   const stackBlob = blob(VR * 2 + DISC_X + 1, VR * 2 + 1, VX + DISC_X / 2, VZ, 0.55);
   window.__vinylBack = () => { board.visible = true; disc.visible = true; };   /* v45: back on the table once the page closes */
@@ -4075,7 +4200,7 @@ function sleeveViewer() {
   const discTex = side => { const c = document.createElement('canvas'); c.width = c.height = 512; drawRubyDisc(c.getContext('2d'), 512, 512, null, 0.9); const t = new THREE.CanvasTexture(c); t.center.set(0.5, 0.5); t.rotation = LABEL_TURN; artImg(side, im => { drawRubyDisc(c.getContext('2d'), 512, 512, im, 0.9); t.needsUpdate = true; }); return t; };
   const recMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.016, 72), [new THREE.MeshStandardMaterial({ color: 0xa8001a, roughness: 0.25, transparent: true, opacity: 0.9 }), new THREE.MeshStandardMaterial({ map: discTex('label-a'), roughness: 0.15, metalness: 0.05, transparent: true }), new THREE.MeshStandardMaterial({ map: discTex('label-b'), roughness: 0.15, metalness: 0.05, transparent: true })]);
   recMesh.rotation.x = Math.PI / 2;   /* label A faces the front */
-  [1, -1].forEach(sd => { const sn = rubySheen(0.96, 0.96 * 44 / 128, new THREE.Vector3(1, 0.85, 0.5), 1.3); sn.rotation.x = -sd * Math.PI / 2; sn.position.y = sd * 0.0085; recMesh.add(sn); });   /* v46: the real-record shine, on both sides */
+  [1, -1].forEach(sd => { const sn = rubySheen(0.96, 0.96 * 44 / 128, new THREE.Vector3(sheenDir().x, -sheenDir().z, sheenDir().y)); sn.rotation.x = -sd * Math.PI / 2; sn.position.y = sd * 0.0085; recMesh.add(sn); });   /* v46: the real-record shine, on both sides */
   const record = piece('record', recMesh);
   const PIECES = [jacket, insert, record], NAMES = { jacket: 'Album art', insert: 'Insert', record: 'Vinyl' };
   PIECES.forEach((p, i) => { p.ph = i * 2.1; });   /* each piece sways on its own beat */
