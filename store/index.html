@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v24) -->
+<!-- STORE (v25) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -2263,15 +2263,25 @@ function coinFaceShiny(text, base, ink, fancy) {   /* fancy: a beaded border, fi
   g.textBaseline = 'middle';
   g.fillStyle = 'rgba(255,245,220,0.55)'; g.fillText(text, 130, 135);   /* lettering: highlight, then ink */
   g.fillStyle = ink; g.fillText(text, 128, 132);
-  if (fancy) {   /* a bright glint, like a polished highlight */
-    g.save(); g.translate(78, 74); g.globalCompositeOperation = 'lighter'; const gl = g.createRadialGradient(0, 0, 0, 0, 0, 30); gl.addColorStop(0, 'rgba(255,255,240,0.8)'); gl.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = gl; g.beginPath(); g.arc(0, 0, 30, 0, Math.PI * 2); g.fill();
-    g.fillStyle = 'rgba(255,255,245,0.85)'; g.beginPath(); g.moveTo(0, -26); g.lineTo(3, -3); g.lineTo(26, 0); g.lineTo(3, 3); g.lineTo(0, 26); g.lineTo(-3, 3); g.lineTo(-26, 0); g.lineTo(-3, -3); g.closePath(); g.fill(); g.restore();
-  }
+  /* v45: no painted glint dot any more: the coin is real shiny metal now (see coinEnv) */
   };
   draw();
   const tex = new THREE.CanvasTexture(c);
   COIN_REDRAW.push(() => { draw(); tex.needsUpdate = true; });
   return tex;
+}
+let COIN_ENV = null;
+function coinEnv() {   /* v45: a small soft "room" for metal to reflect (warm walls, a bright ceiling light, a window), so the coin really shines and catches light as it turns */
+  if (COIN_ENV) return COIN_ENV;
+  const face = (kind) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, kind === 'down' ? '#7a5c44' : '#f2e2c8'); gr.addColorStop(1, kind === 'up' ? '#fff8ec' : '#9a7a5c'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    if (kind === 'up') { const rg = g.createRadialGradient(64, 64, 4, 64, 64, 60); rg.addColorStop(0, '#ffffff'); rg.addColorStop(1, 'rgba(255,240,215,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+    if (kind === 'win') { g.fillStyle = 'rgba(255,252,240,0.95)'; g.fillRect(30, 22, 68, 54); g.fillStyle = 'rgba(90,60,40,0.6)'; g.fillRect(62, 22, 4, 54); g.fillRect(30, 47, 68, 4); }
+    if (kind === 'lamp') { const rg = g.createRadialGradient(40, 40, 2, 40, 40, 34); rg.addColorStop(0, '#fff3d6'); rg.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+    return c; };
+  COIN_ENV = new THREE.CubeTexture([face('win'), face('side'), face('up'), face('down'), face('lamp'), face('side')]);
+  COIN_ENV.needsUpdate = true;
+  return COIN_ENV;
 }
 function makeCoin(bronze, tone) {
   const geo = new THREE.CylinderGeometry(0.3, 0.3, 0.06, 48);
@@ -2279,22 +2289,20 @@ function makeCoin(bronze, tone) {
   if (bronze) {
     tone = tone || {};
     const base = tone.base || '#c98b4a', ink = tone.ink || '#5a3512';
-    const mc = bronzeMatcap();
-    const mk = (map, col) => new THREE.MeshMatcapMaterial({ matcap: mc, map: map, color: col || new THREE.Color(1.3, 1.3, 1.3) });
+    const mk = (map, col) => new THREE.MeshStandardMaterial({ map: map, color: col || new THREE.Color(1, 1, 1), metalness: 0.85, roughness: 0.22, envMap: coinEnv(), envMapIntensity: 1.7 });   /* v45: real reflective metal (was a pre-lit matcap) */
     mats = [
-      mk(null, new THREE.Color(tone.color || 0xc98b4a).multiplyScalar(1.45)),
+      mk(null, new THREE.Color(tone.color || 0xc98b4a)),
       mk(coinFaceShiny('FEAR', base, ink, tone.fancy)),
       mk(coinFaceShiny('JOY', base, ink, tone.fancy))
     ];
     if (tone.fancy) {   /* polished: a brighter matcap with a sharper highlight, a reeded (grooved) edge, and a raised rim on each face */
-      const fm = polishMatcap();
-      mats.forEach(m => { m.matcap = fm; m.needsUpdate = true; });
+      mats.forEach(m => { m.roughness = 0.16; m.needsUpdate = true; });   /* v45: polished = smoother, sharper reflections */
       const rc = document.createElement('canvas'); rc.width = 256; rc.height = 8; const rg = rc.getContext('2d');
       for (let i = 0; i < 128; i++) { rg.fillStyle = i % 2 ? '#ffffff' : '#6e6e6e'; rg.fillRect(i * 2, 0, 2, 8); }
       const rt = new THREE.CanvasTexture(rc); rt.wrapS = THREE.RepeatWrapping; rt.wrapT = THREE.RepeatWrapping;
       mats[0].map = rt; mats[0].needsUpdate = true;
       const mesh = new THREE.Mesh(geo, mats);
-      const rimMat = new THREE.MeshMatcapMaterial({ matcap: fm, color: new THREE.Color(tone.color || 0xc98b4a).multiplyScalar(1.6) });
+      const rimMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(tone.color || 0xc98b4a), metalness: 0.95, roughness: 0.14, envMap: coinEnv(), envMapIntensity: 1.5 });
       [-1, 1].forEach(sd => { const rim = new THREE.Mesh(new THREE.TorusGeometry(0.283, 0.016, 8, 64), rimMat); rim.rotation.x = Math.PI / 2; rim.position.y = sd * 0.03; mesh.add(rim); });
       return mesh;
     }
@@ -2738,7 +2746,7 @@ function makeStore(el) {
   }
   const mkTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); return new THREE.CanvasTexture(c); };
   const fontsReady = [];   /* every canvas picture that uses the heading fonts gets redrawn once they are loaded */
-  const fontsP = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load("120px 'KCStrikerSans'"), document.fonts.load("76px 'KCPelletierTyped'"), document.fonts.load("30px 'KCStrikerSans'")]).then(() => fontsReady.forEach(f => f())).catch(() => {}) : Promise.resolve();
+  const fontsP = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load("120px 'KCStrikerSans'"), document.fonts.load("76px 'KCPelletierTyped'"), document.fonts.load("30px 'KCStrikerSans'"), document.fonts.load("120px 'ArchivoExpBlack'")]).then(() => fontsReady.forEach(f => f())).catch(() => {}) : Promise.resolve();
   const redrawTex = (tex, draw) => { fontsReady.push(() => { draw(tex.image.getContext('2d'), tex.image.width, tex.image.height); tex.needsUpdate = true; }); return tex; };
 
   /* ---------- the table ---------- */
@@ -2822,11 +2830,17 @@ function makeStore(el) {
   const BN_W = 5.6, BN_H = 1.1, BNY = 4.35;
   const drawBanner = (g, w, h) => {
     g.fillStyle = '#d5b38e'; g.fillRect(0, 0, w, h);
-    g.fillStyle = 'rgba(0,0,0,0.06)'; for (let y = 0; y < h; y += 6) g.fillRect(0, y, w, 2);   /* woven cloth */
+    /* v45: canvas fabric: a fine weave both ways, slubby threads, a few soft folds and a little fuzz */
+    g.fillStyle = 'rgba(0,0,0,0.07)'; for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1.5);
+    g.fillStyle = 'rgba(0,0,0,0.05)'; for (let x = 0; x < w; x += 4) g.fillRect(x, 0, 1.5, h);
+    g.fillStyle = 'rgba(255,248,230,0.08)'; for (let y = 2; y < h; y += 4) g.fillRect(0, y, w, 1);
+    for (let i = 0; i < 160; i++) { const y = Math.random() * h, x = Math.random() * w; g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.08)' : 'rgba(255,245,225,0.1)'; g.fillRect(x, y, 20 + Math.random() * 90, 1.5); }
+    for (let i = 0; i < 2500; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.05)'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+    [0.22, 0.5, 0.79].forEach((p, i) => { const x = w * p, gr = g.createLinearGradient(x - 60, 0, x + 60, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.45, 'rgba(0,0,0,' + (0.05 + i % 2 * 0.03) + ')'); gr.addColorStop(0.55, 'rgba(255,250,235,0.07)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - 60, 0, 120, h); });
     g.strokeStyle = '#43061f'; g.lineWidth = 8; g.strokeRect(14, 14, w - 28, h - 28);
     g.textBaseline = 'middle'; g.textAlign = 'left';
-    const font = "'KCStrikerSans', 'Arial Black', sans-serif";
-    let px = h * 0.5;
+    const font = "'ArchivoExpBlack', 'Arial Black', sans-serif";   /* v45: Archivo (was Striker Sans) */
+    let px = h * 0.44;
     const meas = () => { g.font = px + 'px ' + font; return g.measureText('FEARJOY').width + g.measureText('THE STORE').width + px * 1.25 + px * 0.8; };
     while (px > 20 && meas() > w - 120) px -= 4;
     g.font = px + 'px ' + font;
@@ -3018,25 +3032,30 @@ function makeStore(el) {
 
   /* ---------- the mailbox (email list) and the letter (contact us), at the left end of the table ---------- */
   const mailG = new THREE.Group();
-  mailG.position.set(-3.15, 0, -0.65);
+  mailG.position.set(-3.15, -0.04 * 1.45, -0.65);   /* v45: (lowered by the old platform's height) */
   mailG.rotation.y = 0.35;
   mailG.scale.setScalar(1.45);
   stage.add(mailG);
-  const mailBlue = std(0x13737a, 0.45, 0.15), mailDark = std(0x0d5459, 0.5, 0.15), mailRed = std(0xc9382c, 0.45), mailMetal = std(0xb9bec6, 0.35, 0.6);
+  const metalTex = mkTex(128, 128, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); } });   /* v45: the same painted-metal texture as the home mailbox */
+  metalTex.wrapS = metalTex.wrapT = THREE.RepeatWrapping; metalTex.repeat.set(2, 2);
+  const mailBlue = new THREE.MeshStandardMaterial({ color: 0x13737a, map: metalTex, roughness: 0.45, metalness: 0.15 }), mailDark = std(0x0d5459, 0.5, 0.15), mailRed = std(0xc9382c, 0.45), mailMetal = std(0xb9bec6, 0.35, 0.6);
   const MB_W = 0.62, MB_H = 0.26, MB_D = 0.78;   /* width, height of the square lower part, depth (front to back) */
-  const mbBase = new THREE.Mesh(new THREE.BoxGeometry(MB_W + 0.1, 0.04, MB_D + 0.1), std(0x5a4a3a, 0.8)); mbBase.position.y = 0.02; mailG.add(mbBase);
+  /* v45: no wooden platform under the mailbox (it is lowered by the platform's height) */
   const mbLow = new THREE.Mesh(new THREE.BoxGeometry(MB_W, MB_H, MB_D), mailBlue); mbLow.position.y = 0.04 + MB_H / 2; mailG.add(mbLow);
   const mbArch = new THREE.Mesh(new THREE.CylinderGeometry(MB_W / 2, MB_W / 2, MB_D, 28, 1, false, -Math.PI / 2, Math.PI), mailBlue);   /* half a cylinder lying along the box = the arched top */
   mbArch.rotation.x = -Math.PI / 2; mbArch.position.y = 0.04 + MB_H; mailG.add(mbArch);
+  const dW = (MB_W - 0.06) / 2, dS = MB_H - 0.02;   /* the door: a square lower part with a round top, like the box */
   const drawDoor = (g, w, h) => {
     g.fillStyle = '#0d5459'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 4; g.strokeRect(10, 10, w - 20, h - 20);
+    for (let i = 0; i < 900; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.06)'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }   /* v45: a little painted-metal texture */
+    const kv = h * (1 - dS / (dS + dW)), m = 12;   /* v45: the thin light outline follows the door's own shape (a square bottom with a round top), not a square */
+    g.strokeStyle = 'rgba(255,255,255,0.3)'; g.lineWidth = 4; g.beginPath();
+    g.moveTo(m, kv); g.lineTo(m, h - m); g.lineTo(w - m, h - m); g.lineTo(w - m, kv); g.ellipse(w / 2, kv, w / 2 - m, kv - m, 0, 0, Math.PI, true); g.closePath(); g.stroke();
     g.fillStyle = '#f4ecd4'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = "bold 62px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText('EMAIL', 128, 98);
     g.fillText('LIST', 128, 164);
   };
   const mbDoorTex = mkTex(256, 256, drawDoor);
-  const dW = (MB_W - 0.06) / 2, dS = MB_H - 0.02;   /* the door: a square lower part with a round top, like the box */
   const doorShape = new THREE.Shape(); doorShape.moveTo(-dW, 0); doorShape.lineTo(dW, 0); doorShape.lineTo(dW, dS); doorShape.absarc(0, dS, dW, 0, Math.PI, false); doorShape.lineTo(-dW, 0);
   const doorGeo = new THREE.ShapeGeometry(doorShape, 24);
   const dPos = doorGeo.attributes.position, dUv = doorGeo.attributes.uv;
@@ -3447,7 +3466,7 @@ function makeStore(el) {
     const now = performance.now();
     {   /* the backdrop is only about 10 units wide on every screen, so poster, shirts and the painting all share one row inside it: the poster is smaller, the shirts hang close together, and the painting sits at the right. On tall (phone shaped) screens the joystick also comes out from under the table. */
       const cam = v.camera;
-      paintG.position.set(3.0, 2.45, BDZ + 0.1); paintG.scale.setScalar(0.8);
+      paintG.position.set(3.15, 2.4, BDZ + 0.1); paintG.scale.setScalar(1.6);   /* v45: the Patreon painting is twice as big */
       posterG.position.set(-3.1, 2.4, BDZ + 0.1); posterG.scale.setScalar(0.74);
       const rc = -0.1, rl = 3.5;
       rail.position.x = rc; rail.scale.y = rl / 3.9;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- HOME (v45) -->
+<!-- HOME (v46) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -1808,15 +1808,25 @@ function coinFaceShiny(text, base, ink, fancy) {   /* fancy: a beaded border, fi
   g.textBaseline = 'middle';
   g.fillStyle = 'rgba(255,245,220,0.55)'; g.fillText(text, 130, 135);   /* lettering: highlight, then ink */
   g.fillStyle = ink; g.fillText(text, 128, 132);
-  if (fancy) {   /* a bright glint, like a polished highlight */
-    g.save(); g.translate(78, 74); g.globalCompositeOperation = 'lighter'; const gl = g.createRadialGradient(0, 0, 0, 0, 0, 30); gl.addColorStop(0, 'rgba(255,255,240,0.8)'); gl.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = gl; g.beginPath(); g.arc(0, 0, 30, 0, Math.PI * 2); g.fill();
-    g.fillStyle = 'rgba(255,255,245,0.85)'; g.beginPath(); g.moveTo(0, -26); g.lineTo(3, -3); g.lineTo(26, 0); g.lineTo(3, 3); g.lineTo(0, 26); g.lineTo(-3, 3); g.lineTo(-26, 0); g.lineTo(-3, -3); g.closePath(); g.fill(); g.restore();
-  }
+  /* v45: no painted glint dot any more: the coin is real shiny metal now (see coinEnv) */
   };
   draw();
   const tex = new THREE.CanvasTexture(c);
   COIN_REDRAW.push(() => { draw(); tex.needsUpdate = true; });
   return tex;
+}
+let COIN_ENV = null;
+function coinEnv() {   /* v45: a small soft "room" for metal to reflect (warm walls, a bright ceiling light, a window), so the coin really shines and catches light as it turns */
+  if (COIN_ENV) return COIN_ENV;
+  const face = (kind) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, kind === 'down' ? '#7a5c44' : '#f2e2c8'); gr.addColorStop(1, kind === 'up' ? '#fff8ec' : '#9a7a5c'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    if (kind === 'up') { const rg = g.createRadialGradient(64, 64, 4, 64, 64, 60); rg.addColorStop(0, '#ffffff'); rg.addColorStop(1, 'rgba(255,240,215,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+    if (kind === 'win') { g.fillStyle = 'rgba(255,252,240,0.95)'; g.fillRect(30, 22, 68, 54); g.fillStyle = 'rgba(90,60,40,0.6)'; g.fillRect(62, 22, 4, 54); g.fillRect(30, 47, 68, 4); }
+    if (kind === 'lamp') { const rg = g.createRadialGradient(40, 40, 2, 40, 40, 34); rg.addColorStop(0, '#fff3d6'); rg.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+    return c; };
+  COIN_ENV = new THREE.CubeTexture([face('win'), face('side'), face('up'), face('down'), face('lamp'), face('side')]);
+  COIN_ENV.needsUpdate = true;
+  return COIN_ENV;
 }
 function makeCoin(bronze, tone) {
   const geo = new THREE.CylinderGeometry(0.3, 0.3, 0.06, 48);
@@ -1824,22 +1834,20 @@ function makeCoin(bronze, tone) {
   if (bronze) {
     tone = tone || {};
     const base = tone.base || '#c98b4a', ink = tone.ink || '#5a3512';
-    const mc = bronzeMatcap();
-    const mk = (map, col) => new THREE.MeshMatcapMaterial({ matcap: mc, map: map, color: col || new THREE.Color(1.3, 1.3, 1.3) });
+    const mk = (map, col) => new THREE.MeshStandardMaterial({ map: map, color: col || new THREE.Color(1, 1, 1), metalness: 0.85, roughness: 0.22, envMap: coinEnv(), envMapIntensity: 1.7 });   /* v45: real reflective metal (was a pre-lit matcap) */
     mats = [
-      mk(null, new THREE.Color(tone.color || 0xc98b4a).multiplyScalar(1.45)),
+      mk(null, new THREE.Color(tone.color || 0xc98b4a)),
       mk(coinFaceShiny('FEAR', base, ink, tone.fancy)),
       mk(coinFaceShiny('JOY', base, ink, tone.fancy))
     ];
     if (tone.fancy) {   /* polished: a brighter matcap with a sharper highlight, a reeded (grooved) edge, and a raised rim on each face */
-      const fm = polishMatcap();
-      mats.forEach(m => { m.matcap = fm; m.needsUpdate = true; });
+      mats.forEach(m => { m.roughness = 0.16; m.needsUpdate = true; });   /* v45: polished = smoother, sharper reflections */
       const rc = document.createElement('canvas'); rc.width = 256; rc.height = 8; const rg = rc.getContext('2d');
       for (let i = 0; i < 128; i++) { rg.fillStyle = i % 2 ? '#ffffff' : '#6e6e6e'; rg.fillRect(i * 2, 0, 2, 8); }
       const rt = new THREE.CanvasTexture(rc); rt.wrapS = THREE.RepeatWrapping; rt.wrapT = THREE.RepeatWrapping;
       mats[0].map = rt; mats[0].needsUpdate = true;
       const mesh = new THREE.Mesh(geo, mats);
-      const rimMat = new THREE.MeshMatcapMaterial({ matcap: fm, color: new THREE.Color(tone.color || 0xc98b4a).multiplyScalar(1.6) });
+      const rimMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(tone.color || 0xc98b4a), metalness: 0.95, roughness: 0.14, envMap: coinEnv(), envMapIntensity: 1.5 });
       [-1, 1].forEach(sd => { const rim = new THREE.Mesh(new THREE.TorusGeometry(0.283, 0.016, 8, 64), rimMat); rim.rotation.x = Math.PI / 2; rim.position.y = sd * 0.03; mesh.add(rim); });
       return mesh;
     }
@@ -2886,7 +2894,7 @@ function makeDesk(el) {
   const tableBlob = blob(7.6, 4.9, 0, TZ, 0.75); tableBlob.position.y = FLOOR + 0.004;   /* shadow on the floor under the table */
 
   /* the board game: a white square, half an inch thick, with the TV picture on top. Everything else sits on `deck`, the board's top surface. */
-  const BS = 3.1, BT = 0.09, BX = -1.3, VT = 0.04, BROT = 0.09;   /* VT = thickness of the record under the board; BROT = board is a little askew */
+  const BS = 3.1, BT = 0.045, BX = -1.3, VT = 0.04, BROT = 0.09;   /* v45: BT (board thickness) halved from 0.09. VT = thickness of the record under the board; BROT = board is a little askew */
   const boardWhite = std(0xf4f1ea, 0.6), boardTop = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 });
   const board = new THREE.Mesh(new THREE.BoxGeometry(BS, BT, BS), [boardWhite, boardWhite, boardTop, boardWhite, boardWhite, boardWhite]);
   board.position.set(BX, BT / 2 + VT, TZ);
@@ -3452,7 +3460,7 @@ function makeDesk(el) {
   const poleBlob = blob(0.9, 0.9, PLX, PLZ, 0.6); poleBlob.position.y = FLOOR + 0.004;
   /* a mailbox on a pole, standing on the floor beside the left end of the table and reaching up over the desk: a blue box with an arched top, a door that says EMAIL LIST, and a red flag on the side that pops up when you tap it */
   const mailG = new THREE.Group();
-  mailG.position.set(PLX, PLTOP, PLZ);
+  mailG.position.set(PLX, PLTOP - 0.04 * 1.7, PLZ);   /* v45: (lowered by the old platform's height, so the box sits on the post) */
   mailG.rotation.y = 0.3;
   mailG.scale.setScalar(1.7);
   stage.add(mailG);
@@ -3460,7 +3468,7 @@ function makeDesk(el) {
   metalTex.wrapS = metalTex.wrapT = THREE.RepeatWrapping; metalTex.repeat.set(2, 2);
   const mailBlue = new THREE.MeshStandardMaterial({ color: 0x13737a, map: metalTex, roughness: 0.45, metalness: 0.15 }), mailDark = std(0x0d5459, 0.5, 0.15), mailRed = std(0xc9382c, 0.45), mailMetal = std(0xb9bec6, 0.35, 0.6);
   const MB_W = 0.62, MB_H = 0.26, MB_D = 0.78;   /* width, height of the square lower part, depth (front to back) */
-  const mbBase = new THREE.Mesh(new THREE.BoxGeometry(MB_W + 0.1, 0.04, MB_D + 0.1), std(0x5a4a3a, 0.8)); mbBase.position.y = 0.02; mailG.add(mbBase);
+  /* v45: no wooden platform: the box sits right on the post (the whole mailbox is lowered by the platform's height) */
   const mbLow = new THREE.Mesh(new THREE.BoxGeometry(MB_W, MB_H, MB_D), mailBlue); mbLow.position.y = 0.04 + MB_H / 2; mailG.add(mbLow);
   const mbArch = new THREE.Mesh(new THREE.CylinderGeometry(MB_W / 2, MB_W / 2, MB_D, 28, 1, false, -Math.PI / 2, Math.PI), mailBlue);   /* half a cylinder lying along the box = the arched top */
   mbArch.rotation.x = -Math.PI / 2; mbArch.position.y = 0.04 + MB_H; mailG.add(mbArch);
@@ -3614,6 +3622,11 @@ function makeDesk(el) {
   bagG.scale.setScalar(1.1);
   stage.add(bagG);
   const BGW = 1.2, BGH = 1.3, BGD = 0.6;
+  const bagPaper = (g, W, H) => {   /* v45: a matte paper-bag texture: fine fibers, speckle, and a few soft creases */
+    for (let i = 0; i < 5000; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.11)' : 'rgba(255,255,255,0.08)'; g.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+    for (let i = 0; i < 260; i++) { const x = Math.random() * W, y = Math.random() * H, a = Math.random() * Math.PI, l = 6 + Math.random() * 18; g.strokeStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.1)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    [[0.18, 0.1, 0.32, 0.95], [0.7, 0.05, 0.6, 0.9], [0.05, 0.62, 0.95, 0.7]].forEach(c => { g.strokeStyle = 'rgba(0,0,0,0.13)'; g.lineWidth = 4; g.beginPath(); g.moveTo(c[0] * W, c[1] * H); g.lineTo(c[2] * W, c[3] * H); g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 3; g.beginPath(); g.moveTo(c[0] * W + 3, c[1] * H); g.lineTo(c[2] * W + 3, c[3] * H); g.stroke(); });
+  };
   const bagCv = document.createElement('canvas'); bagCv.width = 512; bagCv.height = 555;
   const bagTex = new THREE.CanvasTexture(bagCv); bagTex.anisotropy = 4;
   function drawBag() {
@@ -3621,6 +3634,7 @@ function makeDesk(el) {
     g.fillStyle = '#13737A'; g.fillRect(0, 0, W, H);
     const sh = g.createLinearGradient(0, 0, W, 0); sh.addColorStop(0, 'rgba(0,0,0,0.18)'); sh.addColorStop(0.5, 'rgba(255,255,255,0.06)'); sh.addColorStop(1, 'rgba(0,0,0,0.2)'); g.fillStyle = sh; g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(0,0,0,0.14)'; g.fillRect(0, H - 22, W, 22);   /* the bottom fold */
+    bagPaper(g, W, H);   /* v45: paper texture */
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F3E6C8';
     [['FEARJOY', 205], ['STORE', 350]].forEach(q => {   /* each word is as big as the wide face lets it be */
       let px = 240; g.font = px + 'px ' + F;
@@ -3631,7 +3645,8 @@ function makeDesk(el) {
   }
   drawBag();
   if (document.fonts && document.fonts.load) document.fonts.load("40px 'ArchivoExpBlack'").then(drawBag).catch(() => {});
-  const bagSide = std(0x0e5c62, 0.8), bagIn = std(0x061f21, 0.9), bagFront = new THREE.MeshStandardMaterial({ map: bagTex, roughness: 0.75 });
+  const bagSideCv = document.createElement('canvas'); bagSideCv.width = bagSideCv.height = 256; { const g = bagSideCv.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); bagPaper(g, 256, 256); }
+  const bagSide = new THREE.MeshStandardMaterial({ color: 0x0e5c62, map: new THREE.CanvasTexture(bagSideCv), roughness: 0.8 }), bagIn = std(0x061f21, 0.9), bagFront = new THREE.MeshStandardMaterial({ map: bagTex, roughness: 0.75 });
   /* a hollow bag: a front panel (the only thing that hides what is inside), a back panel, two sides and a bottom, all thin. The inside faces are darker. */
   const BGT = 0.03;
   const bagPanel = (w, h, d, x, y, z, mats) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats); m.position.set(x, y, z); bagG.add(m); return m; };
