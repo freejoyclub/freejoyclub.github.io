@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<!-- HOME (v52) -->
+<!-- HOME (v53) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<style>html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }</style>
+<script>/* v53: the page always opens at 100% and never pinch-zooms (taps on the 3D pieces kept getting in the way of zooming back out). Safari ignores user-scalable, so its pinch gestures are stopped here too. */
+(function () { const stop = e => e.preventDefault(); ['gesturestart', 'gesturechange', 'gestureend'].forEach(n => document.addEventListener(n, stop, { passive: false })); document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false }); })();</script>
 <title>FEARJOY</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <style>
@@ -824,12 +827,14 @@ dialog.big { background-image: var(--grain), linear-gradient(160deg, #5a2c24, #2
 .fly-wrap.slide .fly-disc { transition: left 0.45s cubic-bezier(.55,0,.75,.4), transform 0.45s ease-in, opacity 0.2s; }
 .fly-wrap.flip .fly-card { transition: transform 0.6s cubic-bezier(.45,0,.25,1); transform: rotateY(180deg) !important; }
 .fly-wrap.fill .fly-card { transition: left 0.42s cubic-bezier(.6,0,.3,1), top 0.42s cubic-bezier(.6,0,.3,1), width 0.42s cubic-bezier(.6,0,.3,1), height 0.42s cubic-bezier(.6,0,.3,1); transform: rotateY(180deg) !important; }
+.fly-wrap.fill .fly-back { box-shadow: none; transition: box-shadow 0.42s ease; }   /* v53: the page has no shadow, so the card loses its own as it opens out */
+dialog.whiteback[open] > * { animation: fjIn 0.32s ease both; } @keyframes fjIn { from { opacity: 0; } to { opacity: 1; } }   /* v53: the page content fades in on the white back instead of popping */
 .fly-face, .fly-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.55); }
 .fly-face { background: #fff center / cover no-repeat; }
 .fly-back { transform: rotateY(180deg); background-color: #f6f3ec; background-image: var(--grain); }
 .fly-disc { border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, rgba(255,190,195,0.06) 0 1px, rgba(90,0,12,0.07) 1px 2.4px), radial-gradient(circle, rgba(196,0,20,0.9) 0 61%, rgba(120,0,16,0.95) 61.5% 62.5%, rgba(190,0,20,0.9) 63% 100%); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
 .fly-disc img { width: 34%; height: 34%; border-radius: 50%; object-fit: cover; }
-@media (max-aspect-ratio: 9/10) { dialog.whiteback { width: 100vw !important; height: calc(100vh - 80px); height: calc(100dvh - 80px); } }   /* v46: on a phone the white back keeps a soft gap top and bottom */
+/* v53: (the phone-only white back size was never used: the rule below always won, so phones get the same soft 24px margin all round. The fly-up now ends at exactly that box.) */
 .fly-disc.real { background: none; box-shadow: 0 0 0 1.5px rgba(150,0,18,0.85), 0 20px 50px rgba(0,0,0,0.5); }
 .fly-disc .fly-rec { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: transform 0.72s cubic-bezier(.2,1.1,.35,1); }
 .fly-wrap.slide .fly-disc .fly-rec { transition: transform 0.45s ease-in; }
@@ -1103,8 +1108,7 @@ function screenRectOf(obj, camera, canvasEl) {   /* where a 3D thing sits on the
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 function whiteRect(W, H) {   /* v46: the white back's size and place on the screen: roughly square with a soft margin (sides on a computer, top and bottom on a phone). Matches dialog.whiteback in the CSS. */
-  if (W < H * 0.9) { const h = H - 80; return { x: 0, y: (H - h) / 2, w: W, h }; }
-  const h = H - 48, w = Math.min(W - 48, h); return { x: (W - w) / 2, y: 24, w, h };
+  const h = H - 48, w = Math.min(W - 48, h); return { x: (W - w) / 2, y: (H - h) / 2, w, h };   /* v53: exactly the box dialog.whiteback takes in the CSS, on every screen, so the fly-up hands over to the page with no jump */
 }
 function flyOpen(o) {   /* o: { face: picture on the cover as it lies on the table, label: the record's label picture, cover: rect, disc: rect, hide: [3D things to hide meanwhile], done: opens the page } */
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

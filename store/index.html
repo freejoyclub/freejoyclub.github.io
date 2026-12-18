@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<!-- STORE (v33) -->
+<!-- STORE (v34) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<style>html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }</style>
+<script>/* v53: the page always opens at 100% and never pinch-zooms (taps on the 3D pieces kept getting in the way of zooming back out). Safari ignores user-scalable, so its pinch gestures are stopped here too. */
+(function () { const stop = e => e.preventDefault(); ['gesturestart', 'gesturechange', 'gestureend'].forEach(n => document.addEventListener(n, stop, { passive: false })); document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false }); })();</script>
 <title>FEARJOY | The Store</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta name="robots" content="noindex">
@@ -380,8 +383,9 @@ user-select: none;
 .gpb-dice .sw.dice { width: 32px; height: 32px; border-radius: 9px; background-color: rgba(0,0,0,0.04); }
 .gpb-dice .sw.dice.sel { border-color: currentColor; box-shadow: 0 0 0 2px rgba(128,128,128,0.25); background-color: rgba(0,0,0,0.06); }
 .gpb-price { font-size: 1rem; white-space: nowrap; } .gpb-price b { font-size: 1.2rem; }
-.gpb-add { display: block; width: 100%; margin-top: 12px; padding: 11px 18px; border: 0; border-radius: 999px; background: #a3142a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s; }
-.gpb-add:hover { background: #7e0f20; } .gpb-add:active { transform: scale(0.98); }
+.vbtn { display: block; width: 100%; margin-top: 14px; padding: 13px 18px; border: 1.5px solid var(--vb-line, transparent); border-radius: 999px; background: var(--vb-bg, #43061F); color: var(--vb-ink, #fff); font-family: 'ArchivoExpBlack', sans-serif; font-size: 1rem; letter-spacing: 0.3px; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.15s, filter 0.2s; }   /* v53: the vinyl page buttons wear the sleeve color */
+.vbtn:hover { filter: brightness(1.12); } .vbtn:active { transform: scale(0.98); }
+.gpb-add { margin-top: 12px; }
 .gpb.deal .gpb-top .t::before { content: 'Package deal'; display: block; font-size: 0.68rem; letter-spacing: 1.2px; text-transform: uppercase; color: #d23a4a; margin-bottom: 2px; }
 .gpb-by { margin: 12px 0 0; font-size: 0.85rem; opacity: 0.75; }
 .gpb-more { margin-top: 4px; font-size: 0.85rem; }
@@ -1015,6 +1019,13 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 .sleeve-cta { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 8px 18px; border-radius: 999px; background: rgba(20,14,12,0.5); color: #fff; font: 600 0.95rem -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.4px; opacity: 0; transition: opacity 0.6s; pointer-events: none; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); white-space: nowrap; } .sleeve-cta.on { opacity: 1; }   /* v52: "tap to open" over the spinning sleeve after 3 seconds */
 .sleeve-tools { position: absolute; right: 4px; top: 4px; display: flex; gap: 6px; } .sleeve-tools[hidden] { display: none; }
 .sleeve-tools button { font: inherit; font-size: 0.9rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
+.sleeve-wrap.zoomfull { position: fixed; inset: 0; z-index: 60; background: #2a1411; }   /* v53: Zoom fills the whole screen; drag to look around, Zoom out to go back */
+dialog.whiteback .sleeve-wrap.zoomfull { background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; }
+.sleeve-wrap.zoomfull canvas.sleeve3d { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; cursor: grab; touch-action: none; }
+.sleeve-wrap.zoomfull .sleeve-tools { position: fixed; top: 14px; right: 14px; }
+.sleeve-wrap.zoomfull .sleeve-tools button { font-size: 1rem; padding: 7px 16px; }
+.sleeve-wrap.zoomfull .sleeve-back, .sleeve-wrap.zoomfull .sleeve-label, .sleeve-wrap.zoomfull .sleeve-tag, .sleeve-wrap.zoomfull .sleeve-cta { display: none; }
+.sleeve-wrap.zoomfull .sleeve-hint { position: fixed; left: 50%; right: auto; bottom: 18px; transform: translateX(-50%); width: max-content; padding: 5px 14px; border-radius: 999px; background: rgba(20,14,12,0.55); color: #fff; opacity: 1; }
 dialog.whiteback .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0,0.35); background: rgba(255,255,255,0.7); }   /* v52: Zoom and Flip on the chosen piece */
 .sleeve-hint { text-align: center; font-size: 0.72rem; opacity: 0; transition: opacity 0.4s; margin-top: 2px; letter-spacing: 0.5px; } .sleeve-hint.on { opacity: 0.55; }   /* v45 */
 .sleeve-hint.big { font-size: 1rem; font-weight: 600; letter-spacing: 0.6px; } .sleeve-hint.big.on { opacity: 0.85; }   /* v51: the closed sleeve's "tap to look inside" is bigger */
@@ -1072,12 +1083,14 @@ body { background-image: var(--grain), linear-gradient(45deg, #884a40, #64332b, 
 .fly-wrap.slide .fly-disc { transition: left 0.45s cubic-bezier(.55,0,.75,.4), transform 0.45s ease-in, opacity 0.2s; }
 .fly-wrap.flip .fly-card { transition: transform 0.6s cubic-bezier(.45,0,.25,1); transform: rotateY(180deg) !important; }
 .fly-wrap.fill .fly-card { transition: left 0.42s cubic-bezier(.6,0,.3,1), top 0.42s cubic-bezier(.6,0,.3,1), width 0.42s cubic-bezier(.6,0,.3,1), height 0.42s cubic-bezier(.6,0,.3,1); transform: rotateY(180deg) !important; }
+.fly-wrap.fill .fly-back { box-shadow: none; transition: box-shadow 0.42s ease; }   /* v53: the page has no shadow, so the card loses its own as it opens out */
+dialog.whiteback[open] > * { animation: fjIn 0.32s ease both; } @keyframes fjIn { from { opacity: 0; } to { opacity: 1; } }   /* v53: the page content fades in on the white back instead of popping */
 .fly-face, .fly-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.55); }
 .fly-face { background: #fff center / cover no-repeat; }
 .fly-back { transform: rotateY(180deg); background-color: #f6f3ec; background-image: var(--grain); }
 .fly-disc { border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, rgba(255,190,195,0.06) 0 1px, rgba(90,0,12,0.07) 1px 2.4px), radial-gradient(circle, rgba(196,0,20,0.9) 0 61%, rgba(120,0,16,0.95) 61.5% 62.5%, rgba(190,0,20,0.9) 63% 100%); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
 .fly-disc img { width: 34%; height: 34%; border-radius: 50%; object-fit: cover; }
-@media (max-aspect-ratio: 9/10) { dialog.whiteback { width: 100vw !important; height: calc(100vh - 80px); height: calc(100dvh - 80px); } }   /* v46: on a phone the white back keeps a soft gap top and bottom */
+/* v53: (the phone-only white back size was never used: the rule below always won, so phones get the same soft 24px margin all round. The fly-up now ends at exactly that box.) */
 .fly-disc.real { background: none; box-shadow: 0 0 0 1.5px rgba(150,0,18,0.85), 0 20px 50px rgba(0,0,0,0.5); }
 .fly-disc .fly-rec { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: transform 0.72s cubic-bezier(.2,1.1,.35,1); }
 .fly-wrap.slide .fly-disc .fly-rec { transition: transform 0.45s ease-in; }
@@ -1406,8 +1419,7 @@ function screenRectOf(obj, camera, canvasEl) {   /* where a 3D thing sits on the
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 function whiteRect(W, H) {   /* v46: the white back's size and place on the screen: roughly square with a soft margin (sides on a computer, top and bottom on a phone). Matches dialog.whiteback in the CSS. */
-  if (W < H * 0.9) { const h = H - 80; return { x: 0, y: (H - h) / 2, w: W, h }; }
-  const h = H - 48, w = Math.min(W - 48, h); return { x: (W - w) / 2, y: 24, w, h };
+  const h = H - 48, w = Math.min(W - 48, h); return { x: (W - w) / 2, y: (H - h) / 2, w, h };   /* v53: exactly the box dialog.whiteback takes in the CSS, on every screen, so the fly-up hands over to the page with no jump */
 }
 function flyOpen(o) {   /* o: { face: picture on the cover as it lies on the table, label: the record's label picture, cover: rect, disc: rect, hide: [3D things to hide meanwhile], done: opens the page } */
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3986,6 +3998,7 @@ function makeViewer(el, p) {
     if (!tp) return;
     if (tp.rg === 'die' && v.rollDie) v.rollDie();
     else if (tp.rg === 'coin' && v.flipCoin) v.flipCoin();
+    else if (tp.rg.indexOf('head:') === 0 && v.tapPiece) v.tapPiece(+tp.rg.slice(5));   /* v53: the vinyl page pieces row */
   });
 
   if ('IntersectionObserver' in window) {
@@ -4130,7 +4143,7 @@ function sheetOptionsHTML(p) {
   if (p.kind === 'vinyl') {
     return `<div class="prev"><canvas id="itemPrev" width="360" height="250"></canvas></div>
       <div class="swatches" role="group" aria-label="Sleeve color">${ALBUM_COLORS.map((c, i) => `<button type="button" class="sw color" data-opt="vinyl:color:${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')}</div>
-      <p class="note cname" id="itemNote"></p>${qtyHTML(p)}${gpbHTML()}`;   /* v51: + the game pieces add-on */
+      <p class="note cname" id="itemNote"></p>${qtyHTML(p)}<button type="button" class="vbtn" id="vinylAdd">Add vinyl to cart</button>${gpbHTML()}`;   /* v53: its own Add vinyl button, right by the vinyl */   /* v51: + the game pieces add-on */
   }
   if (p.kind === 'shirt') {   /* v52: the crewneck comes in one color, so no color swatches */
     return `<div class="prev"><canvas id="itemPrev" width="360" height="250"></canvas></div>
@@ -4244,7 +4257,7 @@ function sleeveViewer() {
   const wrap = document.createElement('div'); wrap.className = 'sleeve-wrap';
   const canvas = document.createElement('canvas'); canvas.className = 'sleeve3d'; wrap.appendChild(canvas);
   const label = document.createElement('div'); label.className = 'sleeve-label'; wrap.appendChild(label);
-  const hint = document.createElement('div'); hint.className = 'sleeve-hint'; const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches; const HINTS = { closed: 'tap to look inside', focus: 'tap or drag to flip' };   /* v51: Grant's wording */   /* v46: a hint on the closed sleeve too */ wrap.appendChild(hint);
+  const hint = document.createElement('div'); hint.className = 'sleeve-hint'; const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches; const HINTS = { closed: 'tap to look inside', focus: 'tap or drag to flip', zoom: 'drag to look around' };   /* v51: Grant's wording */   /* v46: a hint on the closed sleeve too */ wrap.appendChild(hint);
   const tags = ['cover', 'insert', 'vinyl'].map(n => { const d = document.createElement('div'); d.className = 'sleeve-tag'; d.textContent = n; wrap.appendChild(d); return d; });   /* the little names under each piece */
   const cta = document.createElement('div'); cta.className = 'sleeve-cta'; cta.textContent = 'tap to open'; wrap.appendChild(cta);   /* v52 */
   const tools = document.createElement('div'); tools.className = 'sleeve-tools'; tools.hidden = true; tools.innerHTML = '<button type="button" data-st="zoom">Zoom</button><button type="button" data-st="flip">Flip</button>'; wrap.appendChild(tools);
@@ -4270,7 +4283,7 @@ function sleeveViewer() {
   const record = piece('record', recMesh);
   const PIECES = [jacket, insert, record], NAMES = { jacket: 'Album art', insert: 'Insert', record: 'Vinyl' };
   PIECES.forEach((p, i) => { p.ph = i * 2.1; });   /* each piece sways on its own beat */
-  let hover = null, hoverK = 0, zoomed = false, lastAct = 0;   /* v52: zoomed = the chosen piece is shown extra big; lastAct = last time anyone touched the viewer */   /* v51: the piece under the mouse grows a little and wiggles */
+  let hover = null, hoverK = 0, zoomed = false, lastAct = 0; const pan = { x: 0, y: 0 };   /* v52: zoomed = the chosen piece is shown extra big; lastAct = last time anyone touched the viewer */   /* v51: the piece under the mouse grows a little and wiggles */
   let mode = 'closed', focus = null, openAt = 0, t0 = 0, last = 0, raf = 0, color = '', drag = null, spinA = 0, camZ = 0;   /* spinA: the closed sleeve's slow full turn; camZ: the camera eases in close for the lone sleeve and back out for all three */
   const setT = (pc, x, y, z, s, ry) => { const t = pc.t; t.x = x; t.y = y; t.z = z; t.s = s; if (ry != null) t.ry = ry; };
   const nearestFace = ry => Math.round(ry / Math.PI) * Math.PI;   /* (0 = front, PI = back, ...) */
@@ -4278,12 +4291,12 @@ function sleeveViewer() {
     if (mode === 'closed') { setT(jacket, 0, 0, 0, 1.55); return; }
     if (mode === 'open') { setT(jacket, -2.25, 0, 0, 1, nearestFace(jacket.t.ry)); setT(insert, 0, 0, 0, 1, nearestFace(insert.t.ry)); setT(record, 2.2, 0, 0, 1.02, nearestFace(record.t.ry)); return; }
     const others = PIECES.filter(p => p !== focus);   /* focus: the chosen piece comes forward and big, the other two step back to the lower corners */
-    if (zoomed) { setT(focus, 0, 0.05, 1.15, 2.05); others.forEach((p, i) => setT(p, i ? 3.9 : -3.9, -1.6, -4, 0.35, nearestFace(p.t.ry))); return; }   /* v52: Zoom: the chosen piece fills the view */
+    if (zoomed) { setT(focus, pan.x, pan.y, 0, focus === record ? 1.02 : 1); others.forEach((p, i) => setT(p, i ? 6 : -6, -3, -8, 0.01, nearestFace(p.t.ry))); return; }   /* v53: Zoom: the whole screen, the chosen piece much bigger than the screen, moved around by dragging */
     setT(focus, 0, 0.12, 0.6, 1.62);
     others.forEach((p, i) => setT(p, i ? 2.75 : -2.75, -0.95, -2.2, 0.5, nearestFace(p.t.ry)));
   }
   function setLabel() {
-    hint.textContent = HINTS.focus; hint.classList.toggle('on', mode === 'focus'); tools.hidden = mode !== 'focus'; tools.querySelector('[data-st="zoom"]').textContent = zoomed ? 'Zoom out' : 'Zoom';   /* v52: the closed sleeve's hint sits over it now (cta) */
+    hint.textContent = zoomed ? HINTS.zoom : HINTS.focus; hint.classList.toggle('on', mode === 'focus'); tools.hidden = mode !== 'focus'; tools.querySelector('[data-st="zoom"]').textContent = zoomed ? 'Zoom out' : 'Zoom';   /* v52: the closed sleeve's hint sits over it now (cta) */
     if (mode !== 'focus') { label.textContent = ''; return; }
     const side = Math.cos(focus.p.ry) >= 0 ? 'front' : 'back';
     label.textContent = NAMES[focus.name] + ' \u2013 ' + (focus.name === 'record' ? (side === 'front' ? 'A side' : 'B side') : side);   /* v51: the record says A side / B side */
@@ -4300,11 +4313,21 @@ function sleeveViewer() {
     setTimeout(() => { if (mode === 'open') { insert.t.z = 0; record.t.z = 0; } }, 1250);   /* once they are clear of each other, they all come level */
     backBtn.hidden = true; setLabel();
   }
-  function focusOn(p) { if (mode === 'closed') return expand(); if (focus !== p) zoomed = false; [insert, record].forEach(q => { q.g.visible = true; }); if (focus && focus !== p) focus.t.ry = nearestFace(focus.p.ry); mode = 'focus'; focus = p; layout(); backBtn.hidden = false; setLabel(); }
-  function overview() { if (mode === 'closed') return; zoomed = false; mode = 'open'; focus = null; layout(); backBtn.hidden = true; setLabel(); }
+  function setZoom(on) {   /* v53 */
+    zoomed = on; pan.x = pan.y = 0; wrap.classList.toggle('zoomfull', on);
+    if (focus) { focus.p.ry += focus.sw; focus.sw = 0; focus.t.ry = nearestFace(focus.p.ry); }
+    fit(); layout(); setLabel();
+  }
+  const zoomLimits = () => {   /* how far the picture can be moved before its edge would come into view */
+    const tv = Math.tan(camera.fov * Math.PI / 360), hh = camZ * tv, hw = hh * camera.aspect, s = focus ? focus.t.s : 1;
+    return { x: Math.max(0, s - hw), y: Math.max(0, s - hh), perPx: 2 * hh / (canvas.clientHeight || 1) };
+  };
+  dlg.addEventListener('cancel', e => { if (zoomed) { e.preventDefault(); setZoom(false); } });   /* Esc leaves the zoom first */
+  function focusOn(p) { if (mode === 'closed') return expand(); if (focus !== p && zoomed) setZoom(false); [insert, record].forEach(q => { q.g.visible = true; }); if (focus && focus !== p) focus.t.ry = nearestFace(focus.p.ry); mode = 'focus'; focus = p; layout(); backBtn.hidden = false; setLabel(); }
+  function overview() { if (mode === 'closed') return; if (zoomed) setZoom(false); mode = 'open'; focus = null; layout(); backBtn.hidden = true; setLabel(); }
   backBtn.addEventListener('click', e => { e.stopPropagation(); overview(); });
   tools.addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (!b || mode !== 'focus') return; e.stopPropagation(); lastAct = performance.now();
-    if (b.dataset.st === 'zoom') { zoomed = !zoomed; layout(); setLabel(); }
+    if (b.dataset.st === 'zoom') setZoom(!zoomed);
     else { focus.p.ry += focus.sw; focus.sw = 0; focus.t.ry = nearestFace(focus.p.ry) + Math.PI; }   /* Flip: over to the other side, smoothly from wherever it is */
   });
   const fit = () => {
@@ -4315,6 +4338,7 @@ function sleeveViewer() {
   const camFor = () => {   /* v46: how far back the camera sits: close in for the lone sleeve (so it fills the space), further for all three side by side */
     const tv = Math.tan(camera.fov * Math.PI / 360);
     if (mode === 'closed') { const hw = 1.55 * 1.34; return Math.max(hw / tv, hw / (tv * camera.aspect)) + 0.25; }
+    if (zoomed) { const half = 0.5; return camera.aspect >= 1 ? half / tv : half / (tv * camera.aspect); }   /* v53: the shorter side of the screen shows half the piece, so it is about twice the screen size */
     const halfW = 3.45, halfH = 1.95;
     return Math.max(halfH / tv, halfW / (tv * camera.aspect)) + 0.3;
   };
@@ -4341,10 +4365,10 @@ function sleeveViewer() {
     hoverK += ((hover ? 1 : 0) - hoverK) * Math.min(1, 0.15 * dt);
     PIECES.forEach(pc => {
       spring(pc, dt);
-      const swT = mode === 'closed' ? 0 : (pc.g.visible && !(drag && drag.p === pc) && t - openAt > 1300 ? Math.sin(t / 1300 + pc.ph) * 0.3 : 0);   /* v46: open, every piece sways clearly back and forth, the big one too (not while you are turning it); closed, the sleeve spins */
+      const swT = mode === 'closed' || zoomed ? 0 : (pc.g.visible && !(drag && drag.p === pc) && t - openAt > 1300 ? Math.sin(t / 1300 + pc.ph) * 0.3 : 0);   /* v46: open, every piece sways clearly back and forth, the big one too (not while you are turning it); closed, the sleeve spins */
       pc.sw += (swT - pc.sw) * Math.min(1, 0.05 * dt);   /* v52: the sway eases in and out, so nothing ever jumps from where it is */
       const sway = mode === 'closed' ? (pc === jacket ? spinA : 0) : pc.sw;
-      const hv = pc === hover && !(drag && drag.p === pc) ? hoverK : 0;
+      const hv = pc === hover && !(drag && drag.p === pc) && !zoomed ? hoverK : 0;
       pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s) * (1 + 0.03 * hv)); pc.g.rotation.y = pc.p.ry + sway; pc.g.rotation.z = REDUCE ? 0 : Math.sin(t / 260) * 0.018 * hv;   /* v51: hover = a little bigger and a small wiggle (v52: gentler and smooth) */
     });
     if (mode === 'focus') setLabel();
@@ -4357,16 +4381,19 @@ function sleeveViewer() {
     if (canvas.width !== Math.round((canvas.clientWidth || 360) * renderer.getPixelRatio())) fit();
     renderer.render(scene, camera);
   };
-  canvas.addEventListener('pointerdown', e => { lastAct = performance.now(); const p0 = pickAt(e); if (mode === 'focus' && p0 === focus) { focus.p.ry += focus.sw; focus.t.ry = focus.p.ry; focus.sw = 0; }   /* v52: take hold of it exactly where it is */
+  canvas.addEventListener('pointerdown', e => { lastAct = performance.now();
+    if (zoomed && focus) { drag = { pan: true, x: e.clientX, y: e.clientY, x0: e.clientX, px: pan.x, py: pan.y }; canvas.classList.add('grabbing'); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} return; }   /* v53: in the zoom, dragging moves the picture around */
+    const p0 = pickAt(e); if (mode === 'focus' && p0 === focus) { focus.p.ry += focus.sw; focus.t.ry = focus.p.ry; focus.sw = 0; }   /* v52: take hold of it exactly where it is */
     const p = p0; drag = { x: e.clientX, x0: e.clientX, p: mode === 'focus' && p === focus ? focus : null, hit: p }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
   canvas.addEventListener('pointermove', e => {
     lastAct = performance.now();
+    if (drag && drag.pan) { const L = zoomLimits(); pan.x = Math.max(-L.x, Math.min(L.x, drag.px + (e.clientX - drag.x) * L.perPx)); pan.y = Math.max(-L.y, Math.min(L.y, drag.py - (e.clientY - drag.y) * L.perPx)); focus.t.x = focus.p.x = pan.x; focus.t.y = focus.p.y = pan.y; focus.v.x = focus.v.y = 0; return; }
     if (drag) { if (drag.p) { const dx = e.clientX - drag.x; drag.p.p.ry += dx * 0.012; drag.p.t.ry = drag.p.p.ry; drag.p.v.ry = 0; canvas.classList.add('grabbing'); } drag.x = e.clientX; return; }
     const p = pickAt(e); hover = mode === 'closed' ? (closedHit(e) ? jacket : null) : (p && p.g.visible ? p : null);
     canvas.style.cursor = mode === 'closed' ? (hover ? 'pointer' : 'default') : p ? (mode === 'focus' && p === focus ? 'grab' : 'pointer') : 'default';
   });
   const up = e => {
-    const d = drag; drag = null; canvas.classList.remove('grabbing'); if (!d) return;
+    const d = drag; drag = null; canvas.classList.remove('grabbing'); if (!d || d.pan) return;
     const moved = Math.abs(e.clientX - d.x0) > 6;
     if (d.p) { const f = d.p; if (!moved) f.t.ry = nearestFace(f.p.ry) + Math.PI; else f.t.ry = nearestFace(f.p.ry); return; }   /* tap = flip it over; a drag settles on the nearest side */
     if (moved) return;
@@ -4386,7 +4413,7 @@ function sleeveViewer() {
         const sm = sleeveMats(c, 2 / 0.05, true); jacket.obj.material = [sm.edge, sm.spine, sm.edge, sm.edge, frontM, backM];   /* v45: the edges in the sleeve's color, titles on the spine */
       }
       if (fresh) {
-        mode = 'closed'; focus = null; zoomed = false; lastAct = 0; t0 = performance.now(); backBtn.hidden = true; spinA = 0; camZ = 0;
+        mode = 'closed'; focus = null; zoomed = false; pan.x = pan.y = 0; wrap.classList.remove('zoomfull'); lastAct = 0; t0 = performance.now(); backBtn.hidden = true; spinA = 0; camZ = 0;
         PIECES.forEach(p => { Object.assign(p.p, { x: 0, y: 0, z: 0, s: 1.55, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
         insert.g.visible = record.g.visible = false; layout(); setLabel();
       }
@@ -4500,6 +4527,7 @@ function updateSheet() {
     drawItemPreview(p);
     $$('[data-opt]').forEach(b => { const [pid, k, val] = b.dataset.opt.split(':'); b.classList.toggle('sel', String(S[pid][k]) === val); });
     const sn = $('#shirtNote'); if (sn) { const sc = SHIRT_COLORS[st.color]; sn.innerHTML = '<span class="cline">' + esc(sc.name) + '</span><span class="cfound">' + esc(sc.print.charAt(0).toUpperCase() + sc.print.slice(1)) + '</span>'; }
+    vbtnPaint();
     const nt = $('#itemNote'); if (nt) nt.innerHTML = '<span class="cline">Sleeve color: ' + esc(ALBUM_COLORS[st.color].name) + '</span><span class="cfound">12" vinyl record.<br>Limited Fearjoy Founders Edition.<br>Only 20 of each color will be printed.<br>Transparent ruby red record, game board on the back.</span>';
   }
   const qn = $('#qtyNum'); if (qn) qn.textContent = st.qty;
@@ -4547,8 +4575,9 @@ function updateSheet() {
     note.textContent = CONFIG.shippingNote + ' We will reply with a Venmo request.';
   }
   $('#copyDM').style.display = p.type === 'deluxe' ? 'none' : '';
-  $('#addCart').style.display = p.type === 'deluxe' ? 'none' : '';
-  $('#sheetPrice').innerHTML = p.type === 'deluxe' ? '' : (c.qty > 1 ? '<span>' + esc(c.qty + ' x ' + money(p.price)) + '</span>' : '<span>Price</span>') + '<b>' + symHTML(money(c.sub)) + '</b>';
+  $('#addCart').style.display = p.type === 'deluxe' || p.kind === 'vinyl' ? 'none' : '';   /* v53: the vinyl page has its own two buttons */
+  const vb = $('#vinylAdd'); if (vb && !VB.added) vb.textContent = 'Add vinyl to cart \u00b7 ' + money(c.sub);
+  $('#sheetPrice').innerHTML = p.type === 'deluxe' || p.kind === 'vinyl' ? '' : (c.qty > 1 ? '<span>' + esc(c.qty + ' x ' + money(p.price)) + '</span>' : '<span>Price</span>') + '<b>' + symHTML(money(c.sub)) + '</b>';
 }
 
 function openSheet(pid, justThis) {
@@ -4556,7 +4585,7 @@ function openSheet(pid, justThis) {
   const st = S[pid];
   if (cur.type === 'single' && st.pick.size === 0) { st.pick.set(st.view, 1); piecesChanged(pid); }   /* an empty order starts with one piece */
   $('#sheetTitle').innerHTML = symHTML(cur.type === 'deluxe' ? 'Angel Investor inquiry' : cur.name);   /* (store items open here too) */
-  GPB.open = false; GPB.deal = false; GPB.afterVinyl = false; $('#addCart').textContent = 'Add to cart';   /* v51 */
+  GPB.open = false; GPB.deal = false; GPB.afterVinyl = false; GPB.added = false; VB.added = false; $('#addCart').textContent = 'Add to cart';   /* v51 */
   $('#sheetOptions').innerHTML = sheetOptionsHTML(cur);
   gpbSync();
   renderShip();
@@ -4842,7 +4871,7 @@ function gpbHTML() {   /* v52: no 2D thumb and no open/close head: the 3D pieces
     <div class="viewer gpb-3d" id="gpb3d"></div>
     <div class="gpb-row"><div class="seg" role="group" aria-label="Which kit"><button type="button" data-gpb="kit:core-trio" class="${GPB.kit === 'core-trio' ? 'on' : ''}">Trio</button><button type="button" data-gpb="kit:full-band" class="${GPB.kit === 'full-band' ? 'on' : ''}">Full band</button></div>
     <div class="gpb-dice" id="gpbDice" role="group" aria-label="Die color"></div></div>
-    <button type="button" class="gpb-add" data-gpb="add" id="gpbAdd">Add pieces</button>
+    <button type="button" class="vbtn gpb-add" data-gpb="add" id="gpbAdd">Add pieces</button>
     <p class="gpb-by">Pieces handmade by Jesse</p>
     <details class="gpb-more"><summary>More details</summary><ul id="gpbInc"></ul>
       <details class="gpb-angel"><summary><span class="d">$$$</span>Angel Investor Edition<span class="d">$$$</span></summary><p>The one-of-one, hand-painted set with a signed record and more. $444.</p><button type="button" class="chip" data-gpb="angel">Take a look</button></details>
@@ -4857,7 +4886,8 @@ function gpbSync() {
   $('#gpbDice').innerHTML = (p.colors || []).map(cid => DIE_COLORS.find(x => x.id === cid)).map(c =>
     `<button type="button" class="sw dice${c.id === st.die ? ' sel' : ''}" data-gpb="die:${c.id}" style="background-image:url(${dieSwatchURL(c)})" aria-label="${c.name}" title="${c.name}"></button>`).join('');
   $('#gpbInc').innerHTML = (p.includes || []).map(x => '<li>' + x + '</li>').join('');
-  $('#gpbAdd').textContent = vinylCount() > dealCount() ? 'Add pieces' : 'Add vinyl + pieces';
+  const ga = $('#gpbAdd'); ga.classList.toggle('go', !!GPB.added); ga.textContent = GPB.added ? 'Go to cart' : vinylCount() > dealCount() ? 'Add pieces \u00b7 ' + money(DEAL[GPB.kit]) : 'Add vinyl + pieces';
+  vbtnPaint();
   gpb3d();
 }
 function gpb3d() {
@@ -4869,15 +4899,63 @@ function gpb3d() {
   if (!v) { v = makeViewer(el, bp); if (v) viewers.gpb = v; return; }
   if (v.p.id !== bp.id) { v.p = bp; buildScene(v, bp); }
 }
-function bundleBits(v, st, x) {   /* v52: the plain die on the left and the marble coin on the right of the row of pieces; each piece turns a little on its own */
-  const heads = v.stage.children.slice();
-  const die = makeDie('#ffffff', '#111111'); recolorDie(die, st.die); die.scale.setScalar(1.15); die.position.set(-x, 0.29, 0); die.rotation.set(0.35, 0.6, 0); v.stage.add(die); v.die = die;
+function bundleBits(v, st, x) {   /* v52: the plain die on the left and the marble coin on the right of the row of pieces; each piece turns a little on its own.
+                                     v53: the same taps as the home table: a piece spins all the way round, the die rolls, the coin flips */
+  const heads = v.stage.children.slice(), TAU = Math.PI * 2, ease = k => 1 - Math.pow(1 - k, 3);
+  const dieT = new THREE.Group(); dieT.position.set(-x, 0.29, 0); dieT.rotation.x = 0.35; v.stage.add(dieT);
+  const dieSpin = new THREE.Group(); dieT.add(dieSpin);
+  const die = makeDie('#ffffff', '#111111'); recolorDie(die, st.die); die.scale.setScalar(1.15); dieSpin.add(die); v.die = die;
   const cg = new THREE.Group(); cg.position.set(x, 0.42, 0); v.stage.add(cg);
-  const coin = makeCoin(false); coin.scale.setScalar(1.2); coin.rotation.x = Math.PI / 2; cg.add(coin);
+  const flipG = new THREE.Group(); cg.add(flipG);
+  const coin = makeCoin(false); coin.scale.setScalar(1.2); coin.rotation.x = Math.PI / 2; flipG.add(coin);
+  let roll = null, dieLand = 0, flip = null, coinLand = 0;
+  v.rollDie = () => {
+    if (roll) return;
+    dieLand = 0;
+    const tgt = FU6[1 + Math.floor(Math.random() * 6)];
+    roll = { t0: performance.now(), dur: REDUCE ? 250 : 1000, tgt, e0: [die.rotation.x, die.rotation.y, die.rotation.z], e1: tgt.map(a => a + TAU * (1 + Math.floor(Math.random() * 2))) };
+    Sound.dice();
+  };
+  v.flipCoin = () => {
+    if (flip) return;
+    coinLand = 0;
+    flip = { t0: performance.now(), dur: REDUCE ? 250 : 1100, n: Math.random() < 0.5 ? 2 : 3 };
+    Sound.coin();
+  };
+  v.tapPiece = i => { const h = heads[i]; if (h && !h.userData.spin) { h.userData.spin = performance.now(); Sound.slide(); } };
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  v.regionAt = e => {
+    const r = v.el.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
+    v.camera.updateMatrixWorld(); ray.setFromCamera(ndc, v.camera);
+    if (ray.intersectObject(dieT, true).length) return 'die';
+    if (ray.intersectObject(cg, true).length) return 'coin';
+    for (let i = 0; i < heads.length; i++) if (ray.intersectObject(heads[i], true).length) return 'head:' + i;
+    return 'main';
+  };
   v.onFrame = t => {
+    const now = performance.now();
     cg.rotation.y = REDUCE ? 0.5 : t * 0.0011;
-    die.rotation.y = REDUCE ? 0.6 : 0.6 + t * 0.0004;
-    heads.forEach(h => { h.rotation.y = REDUCE ? 0 : Math.sin(t / 1400 + h.userData.ph) * 0.35; });
+    dieSpin.rotation.y = REDUCE ? 0.6 : 0.6 + t * 0.0004;
+    heads.forEach(h => {
+      let r = REDUCE ? 0 : Math.sin(t / 1400 + h.userData.ph) * 0.35;
+      if (h.userData.spin) { const k = Math.min(1, (now - h.userData.spin) / (REDUCE ? 1 : 900)); r += TAU * ease(k); if (k >= 1) h.userData.spin = 0; }
+      h.rotation.y = r;
+    });
+    dieT.position.y = 0.29;
+    if (roll) {
+      const k = Math.min(1, (now - roll.t0) / roll.dur), e = ease(k);
+      die.rotation.set(roll.e0[0] + (roll.e1[0] - roll.e0[0]) * e, roll.e0[1] + (roll.e1[1] - roll.e0[1]) * e, roll.e0[2] + (roll.e1[2] - roll.e0[2]) * e);
+      dieT.position.y += Math.sin(Math.PI * k) * (REDUCE ? 0 : 0.45);
+      if (k >= 1) { die.rotation.set(roll.tgt[0], roll.tgt[1], roll.tgt[2]); roll = null; dieLand = now; }
+    } else if (dieLand) { const ms = now - dieLand; dieT.position.y += REDUCE ? 0 : bounceAt(ms, 0.12); if (ms >= BOUNCE_MS) dieLand = 0; }
+    cg.position.y = 0.42;
+    if (flip) {
+      const k = Math.min(1, (now - flip.t0) / flip.dur);
+      flipG.rotation.x = TAU * flip.n * ease(k);
+      cg.position.y += Math.sin(Math.PI * k) * (REDUCE ? 0 : 0.7);
+      if (k >= 1) { flipG.rotation.x = 0; flip = null; coinLand = now; }
+    } else if (coinLand) { const ms = now - coinLand; cg.position.y += REDUCE ? 0 : bounceAt(ms, 0.1); if (ms >= BOUNCE_MS) coinLand = 0; }
   };
 }
 function gpbAdd() {
@@ -4887,7 +4965,7 @@ function gpbAdd() {
   const dn = (DIE_COLORS.find(x => x.id === st.die) || {}).name || '';
   cartAdd({ key: 'kit:' + kit + ':' + st.die + ':deal', label: p.name, detail: 'Die color: ' + dn + DEAL_NOTE, price: DEAL[kit], was: p.price, qty: 1, deal: kit }, true);
   toast(both ? 'Added to cart: vinyl + ' + p.name : 'Added to cart: ' + p.name + ' at the package price');
-  closeSheet();
+  GPB.added = true; gpbSync();   /* v53: the button turns into Go to cart */
 }
 function dealSync() {   /* the package price only counts once per vinyl in the cart; extra kits go back to the regular price */
   let left = vinylCount();
@@ -4907,8 +4985,24 @@ document.addEventListener('click', e => {
   const a = b.dataset.gpb;
   if (a.indexOf('kit:') === 0) { GPB.kit = a.slice(4); gpbSync(); }
   else if (a.indexOf('die:') === 0) { setDie(GPB.kit, a.slice(4)); const v = viewers.gpb; if (v && v.die) recolorDie(v.die, a.slice(4)); gpbSync(); }
-  else if (a === 'add') gpbAdd();
+  else if (a === 'add') { if (GPB.added) { closeSheet(); openCart(); } else gpbAdd(); }
   else if (a === 'angel') { closeSheet(); setTimeout(() => { openKits(); setTimeout(() => { const c = $('#p-deluxe'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' }); }, 60); }, 60); }
+});
+/* v53: Add vinyl to cart, by the vinyl. It turns into Go to cart, and the pieces below show the package deal. Both buttons wear the sleeve color. */
+const VB = { added: false };
+function vbtnPaint() {
+  if (!cur || cur.kind !== 'vinyl') return;
+  const c = ALBUM_COLORS[S[cur.id].color] || ALBUM_COLORS[0], white = c.id === 'white';
+  ['#vinylAdd', '#gpbAdd'].forEach(id => { const b = $(id); if (!b) return;
+    b.style.setProperty('--vb-bg', c.hex); b.style.setProperty('--vb-ink', white ? '#c8102e' : '#ffffff'); b.style.setProperty('--vb-line', white ? 'rgba(200,16,46,0.45)' : c.hex); });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#vinylAdd'); if (!b || !cur) return;
+  if (VB.added) { closeSheet(); openCart(); return; }
+  const l = lineFromProduct(cur); if (!l) return;
+  cartAdd(l);
+  VB.added = true; b.textContent = 'Go to cart'; b.classList.add('go');
+  if (!CART.lines.some(x => x.key.indexOf('kit:') === 0)) { GPB.deal = true; gpbSync(); }
 });
 /* ---------- the two dollar bill: tap it on the table, it pops up, then flies into the cart ---------- */
 let billBusy = false;
