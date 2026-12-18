@@ -2303,14 +2303,12 @@ function buildScene(v, p) {
 }
 
 /* Rounded shapes for the tube TV */
-function roundedRectShape(w, h, r) {
-  const s = new THREE.Shape(), x0 = -w / 2, y0 = -h / 2, x1 = w / 2, y1 = h / 2;
-  s.moveTo(x0 + r, y0);
-  s.lineTo(x1 - r, y0); s.absarc(x1 - r, y0 + r, r, -Math.PI / 2, 0, false);
-  s.lineTo(x1, y1 - r); s.absarc(x1 - r, y1 - r, r, 0, Math.PI / 2, false);
-  s.lineTo(x0 + r, y1); s.absarc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, false);
-  s.lineTo(x0, y0 + r); s.absarc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, false);
-  return s;
+function roundedRectShape(w, h, r) {   /* v46: built from exact points (each corner is a quarter circle of points), so no near-duplicate point can make a notch in the bevel (the old arcs left one at the bottom left) */
+  const x0 = -w / 2, y0 = -h / 2, x1 = w / 2, y1 = h / 2, seg = 14, pts = [];
+  [[x1 - r, y0 + r, -Math.PI / 2], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, Math.PI / 2], [x0 + r, y0 + r, Math.PI]].forEach(c => {
+    for (let i = 0; i <= seg; i++) { const a = c[2] + i / seg * Math.PI / 2; pts.push(new THREE.Vector2(c[0] + r * Math.cos(a), c[1] + r * Math.sin(a))); }
+  });
+  return new THREE.Shape(pts);
 }
 /* a box with rounded corners (seen from the front) and softly rounded edges. r = corner radius, b = edge rounding */
 function roundedSlab(w, h, d, r, b) {
