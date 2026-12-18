@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<!-- LP1 (v64) -->
+<!-- LP1 (v65) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<style>html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }</style>
+<script>/* v53: the page always opens at 100% and never pinch-zooms (taps on the 3D pieces kept getting in the way of zooming back out). Safari ignores user-scalable, so its pinch gestures are stopped here too. */
+(function () { const stop = e => e.preventDefault(); ['gesturestart', 'gesturechange', 'gestureend'].forEach(n => document.addEventListener(n, stop, { passive: false })); document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false }); })();</script>
 <title>FEARJOY | The Game (LP1)</title>
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta name="robots" content="noindex">
