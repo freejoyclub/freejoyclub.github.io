@@ -1,18 +1,49 @@
 <!DOCTYPE html>
-<!-- PRACTICE (v1): sends you straight to the Fearjoy practice page on PatchJoy Pro -->
+<!-- PRACTICE (v2): the Fearjoy Practice Hub door. Right password (or already unlocked on this device from the music stand on home) = straight on to patchjoypro.com/fearjoy. Only a soft lock: the check runs in the page. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Fearjoy practice</title>
+<title>Fearjoy Practice Hub</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://patchjoypro.com/fearjoy">
-<link rel="canonical" href="https://patchjoypro.com/fearjoy">
 <link rel="icon" href="/favicon.png">
-<script>location.replace('https://patchjoypro.com/fearjoy');</script>
-<style>body{background:#000;color:#ccc;font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#6dff9a}</style>
+<script>
+const PRACTICE_HASH = 'b52f4df256bdfef3b735072e80a3f9dc0e3ace3af9c0c0474ae010e00fb56b7f';   /* SHA-256 of the password (lowercase), the same as on the home page */
+const PRACTICE_URL = 'https://patchjoypro.com/fearjoy';
+try { if (localStorage.getItem('fjPractice') === PRACTICE_HASH) location.replace(PRACTICE_URL); } catch (x) {}
+</script>
+<style>
+@font-face { font-family: 'KCOraleSans'; src: url('/KCOraleSans.otf'); }
+@font-face { font-family: 'KCPelletierTyped'; src: url('/KCPelletierTyped(typewriter-cool).otf'); unicode-range: U+0020-0022, U+0024-0025, U+0027-0029, U+002C-003A, U+003D, U+003F, U+0041-005A, U+005F, U+0061-007A, U+00C0-00FF, U+2018-2019, U+201C-201D; }   /* (other characters fall through to Courier New) */
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: radial-gradient(circle at 50% 30%, #4a1a1e, #120607 70%); color: #fff; font-family: 'KCPelletierTyped', 'Courier New', monospace; }
+.card { width: min(92vw, 420px); padding: 26px 24px 28px; border-radius: 28px; background: linear-gradient(160deg, #6a3328, #3a1a16); box-shadow: 0 20px 60px rgba(0,0,0,0.7); display: flex; flex-direction: column; gap: 12px; }
+h1 { font-family: 'KCOraleSans', sans-serif; font-weight: normal; font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; margin: 0; }
+p { margin: 0; opacity: 0.9; line-height: 1.4; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; }
+input { font: inherit; font-size: 1rem; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.35); background: rgba(0,0,0,0.3); color: #fff; }
+button { font: inherit; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; padding: 12px; border-radius: 999px; border: 0; background: #ffe14a; color: #1a0a05; cursor: pointer; }
+#bad { color: #ffb3b3; } #bad[hidden] { display: none; }
+a { color: #ffd9a8; font-size: 0.85rem; }
+</style>
 </head>
 <body>
-<p>Heading to practice... <a href="https://patchjoypro.com/fearjoy">tap here</a> if nothing happens.</p>
+<form class="card" id="f" autocomplete="off">
+<h1>Fearjoy Practice Hub</h1>
+<p>For the band's eyes only!<br>(for now)</p>
+<label>Enter password for the stem player + chord charts<input type="password" id="pw" required autofocus></label>
+<p id="bad" hidden>Nope, try again.</p>
+<button type="submit">Enter</button>
+<a href="/">back to freejoy.club</a>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = document.getElementById('pw');
+  let h = '';
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw.value.trim().toLowerCase())); h = Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); } catch (x) {}
+  if (h === PRACTICE_HASH) { try { localStorage.setItem('fjPractice', h); } catch (x) {} location.replace(PRACTICE_URL); }
+  else { document.getElementById('bad').hidden = false; pw.select(); }
+});
+</script>
 </body>
 </html>

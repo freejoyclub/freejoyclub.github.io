@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- HOME (v42) -->
+<!-- HOME (v43) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -466,6 +466,7 @@ box-sizing: border-box;
 .sheet textarea { min-height: 64px; resize: vertical; }
 .sheet .mail-comp { display: flex; flex-direction: column; gap: 12px; }
 .sheet .mail-comp[hidden] { display: none; }
+#practiceBad { color: #ffb3b3; margin: 0; } #practiceBad[hidden] { display: none; }   /* v42 */
 .sheet .mail-div { border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 6px 0 0; width: 100%; }
 .shipopts { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
 .sheet .shipopts label { flex-direction: row; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0.3px; font-size: 0.95rem; opacity: 1; cursor: var(--hand); }
@@ -864,6 +865,20 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 </form>
 <p class="success-message" id="successMessage">Thanks! We'll send it over when it's done.</p>
 <div class="mail-comp" id="mailComp" hidden><hr class="mail-div"><a class="btn" href="/LP1/">Go to the album companion page</a></div>
+</div>
+</dialog>
+
+<!-- ============ POPUP: PRACTICE HUB (v42: the music stand opens it; the right password goes to /practice) ============ -->
+<dialog id="practiceDlg">
+<div class="sheet">
+<button class="x" type="button" id="practiceClose" aria-label="Close">×</button>
+<h3>Fearjoy Practice Hub</h3>
+<p class="note">For the band's eyes only!<br>(for now)</p>
+<form id="practiceForm" autocomplete="off">
+<label>Enter password for the stem player + chord charts<input type="password" id="practicePw" required autocomplete="current-password"></label>
+<p class="note" id="practiceBad" hidden>Nope, try again.</p>
+<button type="submit" class="btn">Enter</button>
+</form>
 </div>
 </dialog>
 
@@ -2179,7 +2194,7 @@ function makeDesk(el) {
     const r0 = v.base.z - LOOK.z;
     const pts = (a, rk, list) => { _ao.position.set(-Math.sin(a) * r0 * rk, 0, v.base.z - Math.cos(a) * r0 * rk); _ao.rotation.y = a; _ao.updateMatrixWorld(true); return list.map(p => _ao.localToWorld(new THREE.Vector3(p[0], p[1], p[2]))); };
     const F = FLOOR, left = pts(aD, 1, [[-2.8, F + 0.1, 0.75], [-2.8, F + 4.1, -1.4], [-2.8, F, -1.4]]);   /* the candle, the top and the foot of the bamboo post */
-    const right = pts(-aD, 1, [[2.5, F, 1.4], [2.5, F + 4.1, -1.2], [2.5, F, -1.2]]).concat(pts(-aE, 1.08, [[0.45, F, 0]]));   /* the Store table and sign posts, then the egg */
+    const right = pts(-aD, 1, [[2.5, F, 1.4], [2.5, F + 4.1, -1.2], [2.5, F, -1.2], [4.2, F + 3.3, -1.0]]).concat(pts(-aE, 1.08, [[0.45, F, 0]]));   /* the Store table and sign posts, then the egg */
     const edge = (yaw, P, wantMin) => {
       cam.position.copy(v.base); cam.lookAt(LOOK); cam.rotateOnWorldAxis(Y_AXIS, yaw); cam.updateMatrixWorld(true);
       let m = wantMin ? 9 : -9; P.forEach(p => { _av.copy(p).project(cam); m = wantMin ? Math.min(m, _av.x) : Math.max(m, _av.x); }); return m;
@@ -2341,7 +2356,7 @@ function makeDesk(el) {
   const lookRadPerPx = () => 2 * Math.atan(Math.tan(15 * DEG) * v.camera.aspect) / Math.max(1, el.clientWidth) * 1.6;   /* a bit quicker than "grab the picture" so a swipe or two reaches the rooms */
   function lookDown(e) {
     LK.dn = null;
-    if (!lookOk() || (e.pointerType === 'mouse' && e.button > 0)) return;
+    if (!lookOk() || (e.pointerType === 'mouse' && e.button > 0 && e.button !== 1)) return;   /* v42: the scroll wheel button (middle click) drags the view too */
     LK.dn = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), on: false, v: 0 };
     LK.vel = 0;
   }
@@ -2433,6 +2448,57 @@ function makeDesk(el) {
     const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
   }
   function cyl(rt, rb, h, mat, x, y, z, par, seg) { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 14), mat); m.position.set(x, y, z); (par || stage).add(m); return m; }
+  /* ---- v42: a black music stand just right of the Store table, with two chord chart pages and a pair of in-ear monitors hanging over the top. Tap it: the Practice Hub password popup, then /practice. ---- */
+  const PRACTICE_PAGES = [   /* the two pages on the stand (each line is one line on the paper; '#' = a song title) */
+    ['#Figment - (Key of G - 152 BPM) v:U1P3 (mod, glide down)', 'vrs:  Em - C - Am - Bm', 'chrs: C - Am7 - Em - G  |  C - Am7 - Em - D  |', '      C - D - Am7 - - G  |  C - Am7 - Em - -', 'brdg: Em - F - C - Bm - Am - Bm - C - D - E - F', '      - Em - F - C - Bm - Am - Bm - C - Bm - Am', '      - Bm - C - D - Em', '', '#Remedy - (Key of G - 94 BPM)', 'vrs:  ?', '', '#It Happens - (Key of G - 123 BPM)  U1P5', 'vrs:  Em - Bm - C', 'chrs: C - Bm7 - Em7 - Em', 'brdg: C - D - G2maj7/E'],
+    ['#Dmitri - (Key of C - 116 BPM)', 'Intro / Verse:', '  F - - - - | - - - - | G - - - - | Dm - - - C9 |', 'PreCh:', '  Em - Am                    \u2193 (walk)', 'CH:', '  | Am - - - | - C - - - | F - - - | - G - - - |', '  | - Am - - | - C - - - | F - - - | - G - - G#dim |', 'CH (inst):', '  | Am - - - | - - - G | F - - - Dm | - - - - | (x2)', '  \u2026 Am \u2026', '\u00bd Time:', '  |  Am \u2026 -  F - Dm  |', 'Bridge:', '  \u2026F\u2026', '  | Am - - - | - - - G | F - - - Dm | - - - - |']
+  ];
+  function drawChartPage(g, W, H, lines, title) {
+    g.fillStyle = '#f4efe2'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(80,110,170,0.18)'; g.lineWidth = 2; for (let y = 120; y < H - 30; y += 40) { g.beginPath(); g.moveTo(30, y); g.lineTo(W - 30, y); g.stroke(); }   /* faint ruled lines */
+    g.fillStyle = 'rgba(120,90,40,0.06)'; g.fillRect(0, 0, W, H);
+    let y = 60;
+    if (title) { g.fillStyle = '#7a1022'; g.textAlign = 'center'; g.textBaseline = 'middle'; fitText(g, title, W - 80, 58, "'KCOraleSans', 'Arial Black', sans-serif"); g.fillText(title, W / 2, y + 6); y += 74; }
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    const step = Math.min(40, (H - y - 20) / lines.length);
+    lines.forEach(l => {
+      if (l[0] === '#') { g.fillStyle = '#16120e'; g.font = "bold 25px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText(l.slice(1), 34, y + 26, W - 60); }
+      else if (l) { g.fillStyle = '#2b2520'; g.font = "21px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText(l, 34, y + 26, W - 52); }
+      y += step;
+    });
+  }
+  function buildMusicStand() {
+    const g = new THREE.Group(); g.position.set(3.25, 0, -1.0); g.rotation.y = -0.35; stG.store.add(g); stG.stand = g;
+    const metal = std(0x141416, 0.45, 0.55);
+    const H0 = FLOOR;   /* the floor */
+    [0, 1, 2].forEach(i => { const lg = new THREE.Group(); lg.position.set(0, H0 + 0.62, 0); lg.rotation.y = i / 3 * Math.PI * 2 + 0.5; g.add(lg); const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.76, 8), metal); leg.position.set(0.23, -0.3, 0); leg.rotation.z = 0.65; lg.add(leg); });   /* the tripod feet, splayed out from the clamp to the floor */
+    cyl(0.035, 0.035, 2.25, metal, 0, H0 + 1.6, 0, g, 10);   /* the pole */
+    cyl(0.05, 0.05, 0.12, metal, 0, H0 + 0.62, 0, g, 10);   /* the clamp where the legs meet */
+    const desk = new THREE.Group(); desk.position.set(0, H0 + 2.75, 0.05); desk.rotation.x = -0.32; g.add(desk);   /* the tilted desk that holds the pages */
+    box(1.9, 1.15, 0.03, metal, 0, 0, -0.02, desk);
+    box(1.94, 0.06, 0.12, metal, 0, -0.6, 0.04, desk);   /* the lip at the bottom */
+    const pages = PRACTICE_PAGES.map((lines, i) => {
+      const tex = mkTex(600, 820, (c, W, H) => drawChartPage(c, W, H, lines, i ? '' : 'FEARJOY PRACTICE'));
+      tex.anisotropy = 4;
+      const m = noHit(new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.23), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 })));
+      m.position.set(i ? 0.47 : -0.46, 0.03, 0.012 + i * 0.004); m.rotation.z = i ? -0.025 : 0.02; desk.add(m);
+      return { tex, lines, i };
+    });
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("58px 'KCOraleSans'"), document.fonts.load("21px 'KCPelletierTyped'")]).then(() => pages.forEach(p => { drawChartPage(p.tex.image.getContext('2d'), 600, 820, p.lines, p.i ? '' : 'FEARJOY PRACTICE'); p.tex.needsUpdate = true; })).catch(() => {});
+    /* the in-ear monitors: a cable over the top of the desk, with a clear ruby shell bud hanging off each end */
+    const cableM = std(0x1b1b1e, 0.5), budM = new THREE.MeshStandardMaterial({ color: 0x9a1028, roughness: 0.15, transparent: true, opacity: 0.8 }), tipM = std(0x2a2a2e, 0.8);
+    const tube = pts => noHit(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], p[2]))), 40, 0.012, 6), cableM));
+    desk.add(tube([[0.3, 0.45, -0.12], [0.28, 0.6, -0.06], [0.22, 0.67, 0.02], [0.16, 0.6, 0.06], [0.12, 0.35, 0.06], [0.1, 0.1, 0.07]]));   /* the cable hooked over the top edge, then one ear hanging down the front... */
+    desk.add(tube([[0.22, 0.67, 0.02], [0.3, 0.62, 0.06], [0.36, 0.4, 0.07], [0.4, 0.2, 0.07], [0.42, -0.05, 0.07]]));   /* ...and the other one, a little lower */
+    desk.add(tube([[0.3, 0.45, -0.12], [0.32, 0.1, -0.13], [0.3, -0.4, -0.12], [0.26, -0.9, -0.1]]));   /* the plug end dangles down behind the desk */
+    [[0.1, 0.03, 0.08, 0.25], [0.42, -0.12, 0.08, -0.3]].forEach(b => {
+      const bud = new THREE.Group(); bud.position.set(b[0], b[1], b[2]); bud.rotation.z = b[3]; desk.add(bud);
+      const sh = noHit(new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), budM)); sh.scale.set(1, 1.25, 0.8); bud.add(sh);
+      const tp = noHit(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.06, 10), tipM)); tp.position.set(0, -0.06, 0.05); tp.rotation.x = 0.9; bud.add(tp);
+    });
+    const sh = blob(1.3, 1.1, 0, 0, 0.5, g); sh.position.y = FLOOR + 0.004;
+    hitBox(2.1, 3.7, 0.9, 0, H0 + 1.95, 0, 'stand', g);
+  }
   function buildStoreStation() {   /* a plain table with one white tee, one record and one CD, under a sign */
     const g = stG.store;
     const topM = std(0x1d1d20, 0.5, 0.08), sideM = std(0x151517, 0.6, 0.05), legM = std(0x19191b, 0.6, 0.05);   /* v39: dark dark gray, not wood */
@@ -2525,7 +2591,7 @@ function makeDesk(el) {
   }
   function buildStations() {
     if (stBuilt) return; stBuilt = true;
-    try { buildDojoStation(); buildStoreStation(); } catch (x) { console.warn('stations', x); }
+    try { buildDojoStation(); buildStoreStation(); buildMusicStand(); } catch (x) { console.warn('stations', x); }
     LK.dirty = true;
   }
 
@@ -4180,7 +4246,8 @@ function makeDesk(el) {
       const tg = x.object.userData.tag;
       if (tg === 'block') break;
       if (gateOn()) continue;   /* (v32: during the opening nothing on the table can be tapped) */
-      if ((tg === 'stDojo' || tg === 'stStore') && !x.object.parent.visible) continue;   /* (a room that is turned away is not clickable) */
+      if ((tg === 'stDojo' || tg === 'stStore') && !x.object.parent.visible) continue;
+      if (tg === 'stand' && !stG.store.visible) continue;   /* (a room that is turned away is not clickable) */
       if (tg === 'coin' && coinOut) continue;   /* the coin is in the slot or in a hand */
       if (tg !== 'vinyl' && tg !== 'stDojo' && tg !== 'stStore') { h = x; break; }   /* (v30: the big click areas of the two rooms only count when nothing smaller, like the bowl or the egg, is under the finger) */
       if (!h) h = x;
@@ -4214,7 +4281,7 @@ function makeDesk(el) {
     }
     const tag = pick(e);
     el.style.cursor = tag && !(menuOn && tag === 'tv') ? 'var(--hand)' : 'default';
-    hoverGroup = tag === 'stDojo' ? stG.dojo : tag === 'stStore' ? stG.store : (tag === 'chan' || tag === 'vr') ? pickObj.userData.btn : tag === 'bowl' ? bowlG : tag === 'painting' ? paintG : tag === 'mailbox' ? mailG : tag === 'letter' ? letterG : tag === 'tv' ? (menuOn ? null : tv) : tag === 'bust' ? pickObj.userData.bust : tag === 'coin' ? coinRoot : tag === 'die' ? dieRoot : tag === 'vinyl' ? vinylG : tag === 'joystick' ? joyG : tag === 'radio' ? radio : tag === 'knob' ? knob : tag === 'bag' ? bagG : tag === 'egg' ? eggG : null;
+    hoverGroup = tag === 'stDojo' ? stG.dojo : tag === 'stStore' ? stG.store : tag === 'stand' ? stG.stand : (tag === 'chan' || tag === 'vr') ? pickObj.userData.btn : tag === 'bowl' ? bowlG : tag === 'painting' ? paintG : tag === 'mailbox' ? mailG : tag === 'letter' ? letterG : tag === 'tv' ? (menuOn ? null : tv) : tag === 'bust' ? pickObj.userData.bust : tag === 'coin' ? coinRoot : tag === 'die' ? dieRoot : tag === 'vinyl' ? vinylG : tag === 'joystick' ? joyG : tag === 'radio' ? radio : tag === 'knob' ? knob : tag === 'bag' ? bagG : tag === 'egg' ? eggG : null;
   });
   const endKnob = () => { knobDrag = null; };
   el.addEventListener('pointerup', endKnob);
@@ -4230,6 +4297,14 @@ function makeDesk(el) {
   el.addEventListener('pointerup', lookUp); el.addEventListener('pointercancel', lookUp);
 
   ['pointermove', 'pointerdown', 'wheel'].forEach(n => el.addEventListener(n, () => { LK.act = performance.now(); }, { passive: true }));
+  el.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });   /* v42: no browser auto-scroll on a middle click, so it can drag the view */
+  el.addEventListener('wheel', e => {   /* v42: a two finger swipe on a trackpad (sideways or up and down) or the mouse scroll wheel turns the view */
+    if (e.ctrlKey || !lookOk() || document.querySelector('dialog[open]')) return;   /* (ctrlKey = a trackpad pinch: left alone) */
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY, px = d * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+    if (!px) return;
+    e.preventDefault();
+    LK.vel = 0; LK.drag = dClamp(LK.drag - px * lookRadPerPx() * 0.5); hoverGroup = null;
+  }, { passive: false });
   window.addEventListener('keydown', e => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     const t = e.target;
@@ -4278,6 +4353,7 @@ function makeDesk(el) {
     else if (tag === 'vr') { pickObj.userData.btn.userData.press = performance.now(); Sound.slide(); toggleVR(); }   /* v32: the VR toggle on the TV */
     else if (tag === 'bowl') { bowlT = performance.now(); Sound.slide(); setTimeout(() => askGo('/dojo/', ''), REDUCE ? 0 : 700); }
     else if (tag === 'stDojo') { Sound.slide(); setTimeout(() => askGo('/dojo/', ''), REDUCE ? 0 : 300); }   /* v29: the Dojo stand-in on the left */
+    else if (tag === 'stand') { Sound.slide(); openPractice(); }   /* v42: the music stand: the Practice Hub password popup */
     else if (tag === 'stStore') { Sound.slide(); setTimeout(() => { location.href = '/store/'; }, REDUCE ? 0 : 300); }   /* v29: the Store stand-in on the right */
     else if (tag === 'painting') { paintT = performance.now(); Sound.slide(); setTimeout(openPatreon, REDUCE ? 0 : 450);   /* the popup with the framed picture and the pitch */ }
     else if (tag === 'mailbox') { mailT = performance.now(); Sound.slide(); setTimeout(openMail, REDUCE ? 0 : 650); }
@@ -4333,6 +4409,7 @@ function makeDesk(el) {
     barTex.offset.y = REDUCE ? 0 : -((t / 7000) % 1);
     tvLight.intensity = 0.55 * fl;
     /* hover glow: whatever is under the pointer warms up slightly (the radio knob too, while it is turned) */
+    if (glowItems && stG.stand && !stG.stand.userData.glowed) { stG.stand.userData.glowed = true; glowItems.push({ g: stG.stand, k: 0, s: 1 }); }   /* v42: the music stand is built later, so it joins the hover glow once it exists */
     if (!glowItems) glowItems = [tv, radio, knob, coinRoot, dieRoot, vinylG, joyG, mailG, letterG, bagG, eggG, bowlG, paintG].concat(crew, chBtns, [stG.dojo, stG.store]).map(g => ({ g, k: 0, s: g === knob || chBtns.indexOf(g) >= 0 ? 1.2 : 1 }));
     const hg = knobDrag ? knob : hoverGroup;
     glowItems.forEach(it => {
@@ -4987,6 +5064,23 @@ $('#goYes').addEventListener('click', () => { goGoing = true; location.href = go
 $('#goNo').addEventListener('click', () => goDlg.close());
 goDlg.addEventListener('click', e => { if (e.target === goDlg) goDlg.close(); });
 goDlg.addEventListener('close', () => { if (goBtn && !goGoing) goBtn.classList.remove('lit'); });
+/* v42: Practice Hub popup (the music stand). Only a soft lock: the password is checked here in the page. Right password: remembered on this device, then off to /practice. */
+const PRACTICE_HASH = 'b52f4df256bdfef3b735072e80a3f9dc0e3ace3af9c0c0474ae010e00fb56b7f';   /* SHA-256 of the password (lowercase). To change it, put the new password's SHA-256 here and in /practice/index.html */
+const practiceDlg = $('#practiceDlg');
+function openPractice() {
+  if (localStorage.getItem('fjPractice') === PRACTICE_HASH) { location.href = '/practice/'; return; }   /* already unlocked on this device */
+  $('#practiceBad').hidden = true; $('#practicePw').value = '';
+  try { practiceDlg.showModal(); } catch (x) { practiceDlg.setAttribute('open', ''); }
+}
+async function sha256Hex(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); }
+$('#practiceForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  let h = ''; try { h = await sha256Hex($('#practicePw').value.trim().toLowerCase()); } catch (x) {}
+  if (h === PRACTICE_HASH) { try { localStorage.setItem('fjPractice', h); } catch (x) {} location.href = '/practice/'; }
+  else { $('#practiceBad').hidden = false; $('#practicePw').select(); }
+});
+$('#practiceClose').addEventListener('click', () => practiceDlg.close());
+practiceDlg.addEventListener('click', e => { if (e.target === practiceDlg) practiceDlg.close(); });
 function askGo(href, msg, sure) { if (!sure) { location.href = href; return; } goHref = href; goBtn = null; goGoing = false; $('#goMsg').textContent = msg; try { goDlg.showModal(); } catch (x) { goDlg.setAttribute('open', ''); } }   /* the desk objects use the same "Go to ...?" question */
 const rackPlay = $('#rackPlay'), rackKnob = $('#rackKnob');
 rackPlay.addEventListener('click', () => openSoon('Streaming', 'Streaming links coming soon.'));

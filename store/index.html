@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v21) -->
+<!-- STORE (v22) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -3797,7 +3797,7 @@ $('#shipOpts').addEventListener('click', e => {
 function orderText(p) {
   const st = S[p.id], c = calc(p), sh = shipPick();
   const lines = [`STORE ORDER: ${p.name}`];
-  if (p.kind === 'vinyl') lines.push(`Sleeve color: ${ALBUM_COLORS[st.color].name} (record is cream; any sleeve color, same price)`, `Quantity: ${c.qty}`);
+  if (p.kind === 'vinyl') lines.push(`Sleeve color: ${ALBUM_COLORS[st.color].name} (record is ruby red; any sleeve color, same price)`, `Quantity: ${c.qty}`);
   if (p.kind === 'shirt') lines.push(`Color: ${SHIRT_COLORS[st.color].name}`, `Size: ${st.size}`, `Quantity: ${c.qty}`);
   if (p.kind === 'poster') lines.push(`Quantity: ${c.qty}`);
   if (p.type === 'kit') lines.push(`Die color: ${(DIE_COLORS.find(x => x.id === st.die) || {}).name}`, `Kits: ${c.qty}`);
@@ -3815,13 +3815,14 @@ const COVER = new Image(); let coverOk = false;
 COVER.onload = () => { coverOk = true; if (cur && cur.item) drawItemPreview(cur); };
 COVER.src = CONFIG.coverImage;
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath(); }
-function drawVinylPrev(g, W, H, c) {   /* the sleeve is the chosen color; the record sliding out of it is always cream */
-  const sz = 214, sx = 22, sy = (H - sz) / 2, cx = sx + sz * 0.96, cy = H / 2, R = 104, CREAM = '#EFE3C4';
+function drawVinylPrev(g, W, H, c) {   /* the sleeve is the chosen color; the record sliding out of it is always see-through ruby red (v21, was cream) */
+  const sz = 214, sx = 22, sy = (H - sz) / 2, cx = sx + sz * 0.96, cy = H / 2, R = 104;
   const gr = g.createRadialGradient(cx - 20, cy - 24, 6, cx, cy, R);
-  gr.addColorStop(0, shadeHex(CREAM, 0.1)); gr.addColorStop(1, shadeHex(CREAM, -0.12));
+  gr.addColorStop(0, 'rgba(214,40,64,0.82)'); gr.addColorStop(1, 'rgba(120,0,22,0.82)');
   g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();   /* the disc */
-  g.strokeStyle = 'rgba(80,50,20,0.14)'; g.lineWidth = 1;
+  g.strokeStyle = 'rgba(255,140,150,0.12)'; g.lineWidth = 1;
   for (let r = 44; r < R - 4; r += 4) { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke(); }
+  g.strokeStyle = 'rgba(60,0,8,0.5)'; [[49, 1.6], [62, 2.1], [70, 1.5], [85, 2], [97, 1.7]].forEach(q => { g.lineWidth = q[1]; g.beginPath(); g.arc(cx, cy, q[0], 0, Math.PI * 2); g.stroke(); });   /* the gaps between songs: darker ruby rings */
   g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R - 2, -1.2, -0.7); g.closePath(); g.fill();   /* a shine */
   g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
   g.fillStyle = '#43061F'; g.beginPath(); g.arc(cx, cy, 36, 0, Math.PI * 2); g.fill();   /* the label */
