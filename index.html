@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- HOME (v41) -->
+<!-- HOME (v42) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -1019,7 +1019,9 @@ const CONFIG = {
   bg360: '/images/BG/360 mcm room 1.jpg',   // the room picture all around the desk when you look left and right (a 360 degree picture, 2:1 wide). Empty = no room picture.
   bgBlur: 1,                       // how soft that room picture is, in pixels (0 = raw)
   lookArc: 80,                     // how far you can look left and right, in degrees (the Dojo and Store rooms sit 10 degrees inside this)
-  vinylLabel: '/images/LabelAjpg.jpg',   // the round label picture on the black record on the table (its square corners get cut off)
+  tableWood: '/images/wood-table.jpg',   // v42: the wood picture on the table top (empty = the old drawn grain)
+  tvWood: '/images/wood-tv.jpg',         // v42: the dark wood picture on the TV cabinet; it repeats, so it should tile with no seam (empty = the old drawn grain)
+  vinylLabel: '/images/LabelAjpg.jpg',   // the round label picture on the ruby red record on the table (its square corners get cut off)
   introVideo: '/vids/fj-siz-small-1.mp4',   // the clip that plays on the TV in the opening close-up (muted, loops)
   vinylUrl: '',                    // where the record on the table sends you to buy it. Empty = the "Send me the album" email form opens instead.
   shippingNote: 'Shipping is confirmed by reply before you pay.'
@@ -2453,7 +2455,7 @@ function makeDesk(el) {
     const cvTop = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 }); if (boardTop.map) { cvTop.map = boardTop.map; cvTop.color.setHex(0xe0e0e0); }
     const cvSide = std(0xf4f1ea, 0.6);
     const cover = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.03, 1.7), [cvSide, cvSide, cvTop, cvSide, cvSide, cvSide]); cover.position.set(0.75, 0.015, -0.5); cover.rotation.y = -0.1; g.add(cover);
-    const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.035, 56), [vinSide, vCap, vCap]);   /* v37: the same black record with the new label as on the desk */ rec.position.set(1.45, 0.06, 0.45); g.add(rec);
+    const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.035, 56), [vinSide, vCap, vHid]);   /* v37: the same record with the new label as on the desk (v42: ruby red) */ rec.position.set(1.45, 0.06, 0.45); g.add(rec);
     /* the CD in its clear case */
     const cdG2 = new THREE.Group(); cdG2.position.set(0.1, 0.06, 0.9); cdG2.rotation.set(-Math.PI / 2, 0, 0.1); g.add(cdG2);
     const cdM2 = new THREE.MeshStandardMaterial({ map: bagCdTex, roughness: 0.3, metalness: 0.1, emissive: 0x808286, emissiveMap: bagCdTex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });
@@ -2661,6 +2663,10 @@ function makeDesk(el) {
   }
 
   /* ---------- small wooden table in front of the TV, with the game board on it ---------- */
+  const woodPhoto = (tex, url) => {   /* v42: swap a drawn wood texture for a real wood picture from /images (keeps the drawn one if the picture is missing) */
+    if (url) new THREE.ImageLoader().load(url, img => { tex.image = img; tex.anisotropy = 4; tex.needsUpdate = true; }, undefined, () => {});
+    return tex;
+  };
   const wood = (() => {
     const c = document.createElement('canvas'); c.width = 512; c.height = 256;
     const g = c.getContext('2d');
@@ -2673,7 +2679,7 @@ function makeDesk(el) {
       for (let x = 0; x <= 512; x += 64) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 3 + (Math.random() - 0.5) * 2);
       g.stroke();
     }
-    return new THREE.CanvasTexture(c);
+    return woodPhoto(new THREE.CanvasTexture(c), CONFIG.tableWood);   /* v42: the drawn grain shows only until the wood picture loads */
   })();
   const woodSide = std(0x47291a, 0.8), legWood = std(0x573822, 0.75);
   const TW = 6.0, TD = 3.6, TZ = 0.8, FLOOR = -1.35;   /* table top is at y = 0 (taller legs, so the gift bag fits in front of the table) */
@@ -2723,7 +2729,7 @@ function makeDesk(el) {
     }
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    return t;
+    return woodPhoto(t, CONFIG.tvWood);   /* v42: the real wood picture replaces the drawn grain once it loads */
   })();
   const tvWood = new THREE.MeshStandardMaterial({ map: tvWoodTex, roughness: 0.62 }), tvWoodDark = new THREE.MeshStandardMaterial({ map: tvWoodTex, color: 0x9a8a80, roughness: 0.7 });
   const grayBezel = std(0x34373a, 0.5);
@@ -3319,15 +3325,15 @@ function makeDesk(el) {
   hitBox(1.05, 0.75, 0.4, 0, 0.38, 0, 'letter', letterG);
   let letterT = 0;
 
-  /* ---------- cream vinyl record lying on the table, poking out from under the board (its red center label shows a little). Hover: it slides out a little. Click: it wiggles, then the buy popup opens. ---------- */
+  /* ---------- ruby red vinyl record lying on the table, poking out from under the board (its red center label shows a little). Hover: it slides out a little. Click: it wiggles, then the buy popup opens. ---------- */
   const VR = 1.45, VX = BX + 1.78, VZ = TZ + 0.1;
   const vinLabel = new Image(); let vinLabelOk = false;
-  const drawVinyl = (g, w, h) => {   /* v33: classic black, with the grooves and the gaps between songs, and a round label */
-    g.save(); g.scale(w / 256, h / 256);
-    g.fillStyle = '#17171a'; g.fillRect(0, 0, 256, 256);
-    g.strokeStyle = 'rgba(255,255,255,0.045)'; g.lineWidth = 1;
+  const drawVinyl = (g, w, h) => {   /* v42: see-through ruby red (was black), with the grooves, the darker gaps between songs, and a round label */
+    g.save(); g.clearRect(0, 0, w, h); g.scale(w / 256, h / 256);   /* cleared first: the ruby is see-through, so drawing over the old picture would stack up */
+    g.fillStyle = 'rgba(150,0,24,0.42)'; g.fillRect(0, 0, 256, 256);   /* the ruby: the alpha (0.42) is how see-through it is */
+    g.strokeStyle = 'rgba(255,140,150,0.06)'; g.lineWidth = 1;
     for (let r = 50; r < 126; r += 2.4) { g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); }
-    [[57, 1.8], [72, 2.4], [81, 1.7], [99, 2.2], [113, 1.9]].forEach(q => { g.strokeStyle = 'rgba(255,255,255,0.16)'; g.lineWidth = q[1]; g.beginPath(); g.arc(128, 128, q[0], 0, Math.PI * 2); g.stroke(); });   /* the smooth, shinier gaps between songs */
+    [[57, 1.8], [72, 2.4], [81, 1.7], [99, 2.2], [113, 1.9]].forEach(q => { g.strokeStyle = 'rgba(60,0,8,0.55)'; g.lineWidth = q[1]; g.beginPath(); g.arc(128, 128, q[0], 0, Math.PI * 2); g.stroke(); });   /* the gaps between songs: darker ruby rings */
     if (vinLabelOk) {
       g.save(); g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.clip();   /* the picture's corners are cut off by the round clip */
       const iw = vinLabel.naturalWidth, ih = vinLabel.naturalHeight, sq = Math.min(iw, ih);
@@ -3345,9 +3351,10 @@ function makeDesk(el) {
   const vinylG = new THREE.Group();
   vinylG.position.set(VX, VT / 2 + 0.002, VZ);
   stage.add(vinylG);
-  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xe0e0e0, roughness: 0.3, metalness: 0.15 });
-  const vinSide = std(0x121214, 0.4);
-  vinylG.add(new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VT, 72), [vinSide, vCap, vCap]));
+  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xe0e0e0, roughness: 0.15, metalness: 0.05, transparent: true });   /* v42: ruby, see-through (the label stays solid) */
+  const vinSide = new THREE.MeshStandardMaterial({ color: 0x8a0a1c, roughness: 0.25, transparent: true, opacity: 0.85 });
+  const vHid = new THREE.MeshBasicMaterial({ visible: false });   /* v42: the underside is not drawn, so you see through one layer of ruby, not two */
+  vinylG.add(new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VT, 72), [vinSide, vCap, vHid]));
   hitBox(VR * 2, VT * 2, VR * 2, 0, 0, 0, 'vinyl', vinylG);
   let vSlide = 0;
   let wigList = null, wigLast = null;   /* hover wiggle: a quick damped yaw shake when the pointer lands on an item */
@@ -3662,7 +3669,7 @@ function makeDesk(el) {
   adJesse.scale.setScalar(0.3); adJesse.position.set(0.47, -0.37, 0.2); adJesse.visible = false;
   screenGrp.add(adJesse);
   const adRecG = new THREE.Group(); adRecG.position.set(0.4, -0.14, 0.2); adRecG.visible = false; screenGrp.add(adRecG);   /* a spinning record in front of the vinyl ad */
-  const adRec = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.012, 40), [std(0xb8a878, 0.5), vCap, vCap]); adRec.rotation.x = Math.PI / 2; adRecG.add(adRec);
+  const adRec = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.012, 40), [vinSide, vCap, vHid]); adRec.rotation.x = Math.PI / 2; adRecG.add(adRec);
   const INFO_FONT = "'ArchivoExpBlack', 'Arial Black', sans-serif", INFO_HEAD = "'ArchivoExpBlack', 'Arial Black', sans-serif";
   function drawInfoBtn(g, W, big) {   /* the blinking order button: ORDER NOW!, with "click to" as a little note above its upper left */
     const bx = 76, by = 394, bw = 360, bh = 66;

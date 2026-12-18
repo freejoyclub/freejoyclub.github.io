@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v20) -->
+<!-- STORE (v21) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -1295,6 +1295,7 @@ const CONFIG = {
   streamLogos: { spotify: ['/images/logo-spotify.svg', '/images/spotify.svg', '/images/logo-spotify.png'], apple: ['/images/logo-apple-music.svg', '/images/apple-music.svg', '/images/apple.svg', '/images/logo-apple-music.png'], youtube: ['/images/logo-youtube.svg', '/images/youtube.svg', '/images/logo-youtube.png'] },   // logo pictures for the TV buttons (any shape, transparent background is best). Missing = the name is written instead.
   howImage: '/images/rulebook.png',   // the how-to sheet lying under the table (tap it for the How to Play pictures)
   vinylUrl: '',                    // (not used on the store page)
+  tableWood: '/images/wood-table.jpg',   // v21: the wood picture on the table top, darkened to match the stage (empty = the old drawn grain)
   tipImage: '/images/guitarmoney.png',   // the guitar case with money, lying under the table
   tipGuitarFrac: 0.5,              // how much of that picture's width the guitar itself fills (the guitar is made 3/4 as long as the table)
   cdImage: '/images/cd.png',        // the CD lying on the table
@@ -2592,7 +2593,9 @@ function makeStore(el) {
       for (let x = 0; x <= 512; x += 64) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 3 + (Math.random() - 0.5) * 2);
       g.stroke();
     }
-    return new THREE.CanvasTexture(c);
+    const t = new THREE.CanvasTexture(c);   /* v21: the drawn grain shows only until the real wood picture loads */
+    if (CONFIG.tableWood) new THREE.ImageLoader().load(CONFIG.tableWood, img => { t.image = img; t.anisotropy = 4; t.needsUpdate = true; tableWoodM.color.setHex(0x4a3a30); }, undefined, () => {});   /* the picture is lighter wood, so it is tinted dark here */
+    return t;
   })();
   const woodSide = std(0x120a06, 0.8), legWood = std(0x1a100a, 0.75);
   const TW = 7.8, TD = 4.4, TZ = 0.9, FLOOR = -2.2, VT = 0.04;   /* table top is at y = 0 (tall legs, so the guitar case fits under it) */
@@ -2601,7 +2604,8 @@ function makeStore(el) {
     for (let i = 0; i < P.count; i++) { uv[i * 2] = P.getX(i) / TW + 0.5; uv[i * 2 + 1] = P.getY(i) / TD + 0.5; }
     tableGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     tableGeo.rotateX(-Math.PI / 2); }
-  const tableTop = new THREE.Mesh(tableGeo, [new THREE.MeshStandardMaterial({ map: wood, roughness: 0.75 }), woodSide]);
+  const tableWoodM = new THREE.MeshStandardMaterial({ map: wood, roughness: 0.75 });
+  const tableTop = new THREE.Mesh(tableGeo, [tableWoodM, woodSide]);
   tableTop.position.set(0, -0.08, TZ);
   tableTop.userData.tag = 'block';
   stage.add(tableTop); hits.push(tableTop);
@@ -2768,7 +2772,7 @@ function makeStore(el) {
     shirts.push(grp);
   });
 
-  /* ---------- the vinyl: the game board is the front cover of the top (white) sleeve; the other colored sleeves are stacked askew under it and the cream record sticks out from under the stack ---------- */
+  /* ---------- the vinyl: the game board is the front cover of the top (white) sleeve; the other colored sleeves are stacked askew under it and the ruby red record (v21, was cream) sticks out from under the stack ---------- */
   const VR = 1.05, VX = -0.72, VZ = TZ + 0.1, BROT = 0.05;
   const SLT = 0.02, VTH = 0.02, BT = 0.025;   /* sleeve, record and top sleeve thickness */
   const NCOL = ALBUM_COLORS.length - 1;   /* the colored sleeves under the white one */
@@ -2784,19 +2788,19 @@ function makeStore(el) {
     const bt = tex.clone(); bt.needsUpdate = true; bt.anisotropy = 4;
     boardTop.map = bt; boardTop.color.setHex(0xe0e0e0); boardTop.needsUpdate = true; res();
   }, undefined, () => res()));
-  const vinylTex = mkTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#e6d6a6'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(90,60,30,0.10)'; g.lineWidth = 1;
+  const vinylTex = mkTex(256, 256, (g, w, h) => {   /* v21: see-through ruby red */
+    g.fillStyle = 'rgba(150,0,24,0.42)'; g.fillRect(0, 0, w, h);   /* the alpha (0.42) is how see-through it is */
+    g.strokeStyle = 'rgba(255,140,150,0.06)'; g.lineWidth = 1;
     for (let r = 50; r < 126; r += 3) { g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); }
-    g.strokeStyle = 'rgba(82,42,20,0.17)'; g.lineWidth = 1.8;   /* the gaps between songs: subtle rings */
+    g.strokeStyle = 'rgba(60,0,8,0.55)'; g.lineWidth = 1.8;   /* the gaps between songs: darker ruby rings */
     [[57, 1.6], [72, 2.2], [81, 1.5], [99, 2.0], [113, 1.7]].forEach(q => { g.lineWidth = q[1]; g.beginPath(); g.arc(128, 128, q[0], 0, Math.PI * 2); g.stroke(); });   /* a few uneven gaps, like real songs */
     g.fillStyle = '#c8442a'; g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#f6ecd0'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center';
     g.fillText('FEARJOY', 128, 112); g.fillText('THE GAME', 128, 156);
     g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(128, 128, 5, 0, Math.PI * 2); g.fill();
   });
-  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xc4c4c4, roughness: 0.35, metalness: 0.1 });
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VTH, 72), [std(0xb8a878, 0.5), vCap, vCap]);
+  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xe0e0e0, roughness: 0.15, metalness: 0.05, transparent: true });
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VTH, 72), [new THREE.MeshStandardMaterial({ color: 0x8a0a1c, roughness: 0.25, transparent: true, opacity: 0.85 }), vCap, new THREE.MeshBasicMaterial({ visible: false })]);   /* the underside is not drawn, so you see through one layer of ruby */
   const DISC_X = 1.0;   /* the record slides out to the right of the stack */
   disc.position.set(DISC_X, VTH / 2, 0.06); disc.rotation.y = -0.4;
   noHit(disc); vinylG.add(disc);
