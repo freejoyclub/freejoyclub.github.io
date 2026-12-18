@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v35) -->
+<!-- STORE (v36) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -1011,27 +1011,32 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 .sheet .prev { display: flex; justify-content: center; margin: 4px 0 10px; }
 .sheet .prev canvas { width: 100%; max-width: 360px; height: auto; }
 /* v44: the album viewer in the vinyl order sheet: as wide as the sheet, with a label under it and a back button */
-.sheet .prev.has-sleeve { display: block; }
+.sheet .prev.has-sleeve { display: block; margin-bottom: 2px; }
+.sheet h3 { position: relative; z-index: 2; pointer-events: none; }   /* v54: the spinning jacket can pass behind the title */
+.sleeve-wrap { transition: margin 0.5s ease; } .sleeve-wrap.closed { margin-top: -30px; margin-bottom: -26px; }
+.sheet .prev canvas.sleeve3d { transition: height 0.55s cubic-bezier(.4,0,.2,1); }
 .crew-wrap { width: 100%; } .crew3d { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; } .crew3d.grabbing { cursor: grabbing; }   /* v52: the crewneck viewer */
 .sleeve-wrap { position: relative; width: 100%; }
-.sheet .prev canvas.sleeve3d { display: block; width: 100%; max-width: none; aspect-ratio: 5 / 4; touch-action: pan-y; } .sheet .prev canvas.sleeve3d.grabbing { cursor: grabbing !important; }
+.sheet .prev canvas.sleeve3d { display: block; width: 100%; max-width: none; aspect-ratio: auto; height: 74vw; max-height: 520px; touch-action: pan-y; } .sheet .prev canvas.sleeve3d.grabbing { cursor: grabbing !important; }
 .sleeve-label { text-align: center; font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; margin-top: 2px; min-height: 1.3em; }
 .sleeve-back { position: absolute; left: 4px; top: 4px; font: inherit; font-size: 1rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
 .sleeve-back[hidden] { display: none; }
 .sleeve-cta { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 8px 18px; border-radius: 999px; background: rgba(20,14,12,0.5); color: #fff; font: 600 0.95rem -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.4px; opacity: 0; transition: opacity 0.6s; pointer-events: none; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); white-space: nowrap; } .sleeve-cta.on { opacity: 1; }   /* v52: "tap to open" over the spinning sleeve after 3 seconds */
 .sleeve-tools { position: absolute; right: 4px; top: 4px; display: flex; gap: 6px; } .sleeve-tools[hidden] { display: none; }
 .sleeve-tools button { font: inherit; font-size: 0.9rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
-dialog.zoomdlg { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: hidden; }   /* v53: the zoom gets its own full-screen layer, so nothing on the page can clip it */
+dialog.zoomdlg { position: fixed; inset: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: rgba(246,243,236,0.55); box-shadow: none; overflow: hidden; box-sizing: border-box; cursor: zoom-out; }   /* v54: the zoom sits over the product box only (placed in code), with a margin all round: tap the margin to leave the zoom */
 dialog.zoomdlg { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #fff; }
-dialog.zoomdlg::backdrop { background: rgba(0,0,0,0.6); animation: none; }
-.sleeve-wrap.zoomfull { position: absolute; inset: 0; z-index: 60; background: #2a1411; }   /* v53: Zoom fills the whole screen; drag to look around, Zoom out to go back */
+dialog.zoomdlg::backdrop { background: transparent; animation: none; }
+dialog.zoomdlg:not(.light) { background: rgba(42,20,17,0.55); }
+.sleeve-wrap.zoomfull { position: absolute; inset: 26px; z-index: 60; width: auto; background: #2a1411; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.35); cursor: auto; }   /* v54: inside the product box */
 dialog.zoomdlg.light .sleeve-wrap.zoomfull { background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; }
 .sleeve-wrap.zoomfull canvas.sleeve3d { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; cursor: grab; touch-action: none; }
-.sleeve-wrap.zoomfull .sleeve-tools { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 18px); right: calc(env(safe-area-inset-right, 0px) + 18px); }
+.sleeve-wrap.zoomfull .sleeve-tools { position: absolute; top: 12px; right: 12px; }
+.sleeve-pq { display: none; position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: rgba(20,14,12,0.5); color: #fff; font-size: 0.75rem; letter-spacing: 0.4px; pointer-events: none; } .sleeve-wrap.zoomfull .sleeve-pq { display: block; }   /* v54 */
 .sleeve-wrap.zoomfull .sleeve-tools button { font-size: 1rem; padding: 8px 18px; }
 dialog.zoomdlg.light .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0,0.35); background: rgba(255,255,255,0.8); }
 .sleeve-wrap.zoomfull .sleeve-back, .sleeve-wrap.zoomfull .sleeve-label, .sleeve-wrap.zoomfull .sleeve-tag, .sleeve-wrap.zoomfull .sleeve-cta { display: none; }
-.sleeve-wrap.zoomfull .sleeve-hint { position: absolute; left: 50%; right: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: translateX(-50%); width: max-content; padding: 5px 14px; border-radius: 999px; background: rgba(20,14,12,0.55); color: #fff; opacity: 1; }
+.sleeve-wrap.zoomfull .sleeve-hint { position: absolute; left: 50%; right: auto; bottom: 14px; transform: translateX(-50%); width: max-content; padding: 5px 14px; border-radius: 999px; background: rgba(20,14,12,0.55); color: #fff; opacity: 1; }
 dialog.whiteback .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0,0.35); background: rgba(255,255,255,0.7); }   /* v52: Zoom and Flip on the chosen piece */
 .sleeve-hint { text-align: center; font-size: 0.72rem; opacity: 0; transition: opacity 0.4s; margin-top: 2px; letter-spacing: 0.5px; } .sleeve-hint.on { opacity: 0.55; }   /* v45 */
 .sleeve-hint.big { font-size: 1rem; font-weight: 600; letter-spacing: 0.6px; } .sleeve-hint.big.on { opacity: 0.85; }   /* v51: the closed sleeve's "tap to look inside" is bigger */
@@ -1040,6 +1045,11 @@ dialog.whiteback .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0
 .sheet .prev img { max-width: 100%; max-height: 240px; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
 .sw.color { width: 40px; height: 40px; }
 .sheet .note.cname { margin: 4px 0 0; }
+.vd-lead { font-weight: 800; font-size: 1.08rem; line-height: 1.35; margin: 8px 0 6px; }   /* v54: the vinyl description */
+.vd-list { margin: 0; padding-left: 20px; line-height: 1.45; } .vd-list li { margin: 2px 0; } .vd-list ul { padding-left: 18px; margin: 2px 0; }
+.vd-ins summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; } .vd-ins summary::-webkit-details-marker { display: none; }
+.vd-ins summary::after { content: '\25B8'; font-size: 0.85em; opacity: 0.7; transition: transform 0.25s; } .vd-ins[open] summary::after { transform: rotate(90deg); }
+.vd-down { color: inherit !important; text-decoration: underline; text-underline-offset: 3px; }
 
 /* v44: headers use Archivo (the main title font) instead of Orale Sans, a touch smaller and tighter because Archivo is much wider; the typewriter body text (descriptions, notes, popups) is about 50% bigger. Nothing here touches the 3D pictures. */
 h1 { font-size: 3.2rem; letter-spacing: 2px; }
@@ -4265,6 +4275,7 @@ function sleeveViewer() {
   const tags = ['cover', 'insert', 'vinyl'].map(n => { const d = document.createElement('div'); d.className = 'sleeve-tag'; d.textContent = n; wrap.appendChild(d); return d; });   /* the little names under each piece */
   const cta = document.createElement('div'); cta.className = 'sleeve-cta'; cta.textContent = 'tap to open'; wrap.appendChild(cta);   /* v52 */
   const tools = document.createElement('div'); tools.className = 'sleeve-tools'; tools.hidden = true; tools.innerHTML = '<button type="button" data-st="zoom">Zoom</button><button type="button" data-st="flip">Flip</button>'; wrap.appendChild(tools);
+  const pq = document.createElement('div'); pq.className = 'sleeve-pq'; pq.textContent = 'Preview quality'; wrap.appendChild(pq);   /* v54 */
   const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'sleeve-back'; backBtn.textContent = '\u2190 back'; backBtn.hidden = true; wrap.appendChild(backBtn);
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -4320,8 +4331,8 @@ function sleeveViewer() {
   }
   let zdlg = null, home = null;
   function setZoom(on) {   /* v53 */
-    if (on && !zdlg) { zdlg = document.createElement('dialog'); zdlg.className = 'zoomdlg'; document.body.appendChild(zdlg); zdlg.addEventListener('cancel', e => { e.preventDefault(); setZoom(false); }); }
-    if (on && zdlg && !zdlg.open) { home = wrap.parentNode; zdlg.classList.toggle('light', dlg.classList.contains('whiteback')); zdlg.appendChild(wrap); try { zdlg.showModal(); } catch (e) { zdlg.setAttribute('open', ''); } }
+    if (on && !zdlg) { zdlg = document.createElement('dialog'); zdlg.className = 'zoomdlg'; document.body.appendChild(zdlg); zdlg.addEventListener('cancel', e => { e.preventDefault(); setZoom(false); }); zdlg.addEventListener('click', e => { if (e.target === zdlg) setZoom(false); }); }   /* v54: a tap on the margin (or anywhere outside) leaves the zoom, not the page */
+    if (on && zdlg && !zdlg.open) { home = wrap.parentNode; zdlg.classList.toggle('light', dlg.classList.contains('whiteback')); const R = dlg.getBoundingClientRect(); Object.assign(zdlg.style, { left: R.left + 'px', top: R.top + 'px', width: R.width + 'px', height: R.height + 'px' }); zdlg.appendChild(wrap); try { zdlg.showModal(); } catch (e) { zdlg.setAttribute('open', ''); } }
     if (!on && zdlg && zdlg.open) { if (home) home.appendChild(wrap); try { zdlg.close(); } catch (e) { zdlg.removeAttribute('open'); } }
     zoomed = on; pan.x = pan.y = 0; wrap.classList.toggle('zoomfull', on);
     if (focus) { focus.p.ry += focus.sw; focus.sw = 0; focus.t.ry = nearestFace(focus.p.ry); }
@@ -4348,7 +4359,7 @@ function sleeveViewer() {
   const camFor = () => {   /* v46: how far back the camera sits: close in for the lone sleeve (so it fills the space), further for all three side by side */
     const tv = Math.tan(camera.fov * Math.PI / 360);
     if (mode === 'closed') { const hw = 1.55 * 1.34; return Math.max(hw / tv, hw / (tv * camera.aspect)) + 0.25; }
-    if (zoomed) { const half = 0.5; return camera.aspect >= 1 ? half / tv : half / (tv * camera.aspect); }   /* v53: the shorter side of the screen shows half the piece, so it is about twice the screen size */
+    if (zoomed) { const half = 0.78; return camera.aspect >= 1 ? half / tv : half / (tv * camera.aspect); }   /* v54: zooms in less (about 1.3 times the box), so the art stays crisp */   /* v53: the shorter side of the screen shows half the piece, so it is about twice the screen size */
     const halfW = 3.45, halfH = 1.95;
     return Math.max(halfH / tv, halfW / (tv * camera.aspect)) + 0.3;
   };
@@ -4388,7 +4399,12 @@ function sleeveViewer() {
       tags[i].classList.toggle('on', on);
       if (on) { const v3 = new THREE.Vector3(pc.p.x, pc.p.y - 1.08 * pc.p.s, pc.p.z).project(camera); tags[i].style.left = ((v3.x + 1) / 2 * 100) + '%'; tags[i].style.top = ((1 - v3.y) / 2 * 100) + '%'; }
     });
-    if (canvas.width !== Math.round((canvas.clientWidth || 360) * renderer.getPixelRatio())) fit();
+    if (!zoomed) {   /* v54: closed = a tall square for the spinning jacket; open = a short strip for the three pieces; one chosen = a little taller. The height eases between them. */
+      const tw = canvas.clientWidth || 360, th = Math.round(tw * (mode === 'closed' ? 0.74 : mode === 'open' ? 1 / 1.9 : 1 / 1.45)) + 'px';
+      if (canvas.style.height !== th) canvas.style.height = th;
+    }
+    wrap.classList.toggle('closed', mode === 'closed');
+    if (canvas.width !== Math.round((canvas.clientWidth || 360) * renderer.getPixelRatio()) || canvas.height !== Math.round((canvas.clientHeight || 250) * renderer.getPixelRatio())) fit();
     renderer.render(scene, camera);
   };
   canvas.addEventListener('pointerdown', e => { lastAct = performance.now();
@@ -4541,7 +4557,15 @@ function updateSheet() {
     $$('[data-opt]').forEach(b => { const [pid, k, val] = b.dataset.opt.split(':'); b.classList.toggle('sel', String(S[pid][k]) === val); });
     const sn = $('#shirtNote'); if (sn) { const sc = SHIRT_COLORS[st.color]; sn.innerHTML = '<span class="cline">' + esc(sc.name) + '</span><span class="cfound">' + esc(sc.print.charAt(0).toUpperCase() + sc.print.slice(1)) + '</span>'; }
     vbtnPaint();
-    const nt = $('#itemNote'); if (nt) nt.innerHTML = '<span class="cline">Sleeve color: ' + esc(ALBUM_COLORS[st.color].name) + '</span><span class="cfound">12" vinyl record.<br>Limited Fearjoy Founders Edition.<br>Only 20 of each color will be printed.<br>Transparent ruby red record, game board on the back.</span>';
+    const nt = $('#itemNote'); if (nt) {   /* v54: the new vinyl description (built once, so the insert dropdown stays open when the color changes) */
+      if (!nt.querySelector('.vd')) nt.innerHTML = '<span class="cline"></span><div class="vd"><p class="vd-lead">Limited Fearjoy Founders Edition:<br>Only 20 of each color will be printed.</p><ul class="vd-list">'
+        + '<li>Transparent ruby red 12" vinyl.</li>'
+        + '<li>Playable board game on the back cover, hand-drawn by the band.</li>'
+        + '<li><details class="vd-ins"><summary>Includes 2-sided insert</summary><ul><li>Insert front: How to play The Game + album credits</li><li>Insert back: Tracklist + The Game rules<ul><li>(get started in 1 minute; no need to read them all!)</li></ul></li></ul></details></li>'
+        + '<li>1+ players, about 5 minutes per player, ages 5+</li>'
+        + '<li><a href="#gpb" class="vd-down" data-vd-down>Add game pieces below for the full experience <span aria-hidden="true">\u2193</span></a></li></ul></div>';
+      nt.querySelector('.cline').textContent = 'Sleeve color: ' + ALBUM_COLORS[st.color].name;
+    }
   }
   const qn = $('#qtyNum'); if (qn) qn.textContent = st.qty;
   renderShip();
@@ -5012,6 +5036,7 @@ function sleeveTheme(i) {   /* v53: once a sleeve color is chosen, every button 
   try { sessionStorage.setItem('fjSleeve', String(i)); } catch (e) {}
 }
 try { const k = sessionStorage.getItem('fjSleeve'); if (k !== null) sleeveTheme(Number(k)); } catch (e) {}
+document.addEventListener('click', e => { const a = e.target.closest('[data-vd-down]'); if (!a) return; e.preventDefault(); const g = $('#gpb'); if (g) g.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }); });   /* v54 */
 document.addEventListener('click', e => {
   const b = e.target.closest('#vinylAdd'); if (!b || !cur) return;
   if (VB.added) { closeSheet(); openCart(); return; }
