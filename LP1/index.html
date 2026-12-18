@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- LP1 (v59) -->
+<!-- LP1 (v60) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -9,6 +9,11 @@
 <meta name="robots" content="noindex">
 <style>
 /* ============ Font Definitions (same as home) ============ */
+@font-face {
+font-family: 'ArchivoExpBlack';
+src: url('/Archivo-ExpandedBlackPlus.ttf') format('truetype');
+font-display: swap;
+}
 @font-face {
 font-family: 'KCOraleSans';
 src: url('/KCOraleSans.otf') format('opentype');
@@ -124,7 +129,7 @@ box-sizing: border-box;
 }
 
 h1 {
-font-family: 'KCOraleSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif;
 font-size: 5.2rem;
 margin: 0;
 animation: flicker 4s infinite, subtleFloat 6s ease-in-out infinite;
@@ -174,7 +179,7 @@ margin-top: 1rem;
 .btn {
 position: relative;
 overflow: hidden;
-font-family: 'KCStrikerSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif;
 text-decoration: none;
 color: #000;
 border: 1.5px solid #000;
@@ -250,7 +255,7 @@ scroll-margin-top: 30px;
 }
 
 .section h2 {
-font-family: 'KCOraleSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif;
 font-size: 2.9rem;
 letter-spacing: 3px;
 text-transform: uppercase;
@@ -407,7 +412,7 @@ color: #000;
 .optlabel { font-family: 'KCPelletierTyped', 'Courier New', monospace; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
 
 .buyrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
-.price { font-family: 'KCOraleSans', sans-serif; font-size: 2.3rem; }
+.price { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2.3rem; }
 .price s { font-size: 1.1rem; opacity: 0.55; margin-right: 8px; }
 
 .swatches, .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -426,7 +431,7 @@ transition: transform 0.2s;
 .sw.dice { width: 48px; height: 48px; border-radius: 12px; border: 2px solid transparent; background-color: rgba(255,255,255,0.05); background-size: 94% 94%; background-position: center; background-repeat: no-repeat; }
 .sw.dice.sel { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,0.3); background-color: rgba(255,255,255,0.16); }
 .chip {
-font-family: 'KCStrikerSans', sans-serif;
+font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif;
 font-size: 0.95rem;
 color: #fff;
 background: rgba(255,255,255,0.08);
@@ -439,8 +444,8 @@ transition: all 0.2s;
 .chip:hover { background: rgba(255,255,255,0.18); }
 .chip.sel { background: linear-gradient(135deg, var(--btn-tan-start), var(--btn-tan-end)); color: #000; border-color: #000; }
 
-details.stl { font-family: 'KCStrikerSans', sans-serif; font-size: 0.95rem; }
-.product details.more { font-family: 'KCStrikerSans', sans-serif; font-size: 0.95rem; }
+details.stl { font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.95rem; }
+.product details.more { font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.95rem; }
 .product details.more summary { opacity: 0.9; }
 .product details.more ul.inc { margin: 8px 0 0; }
 details.stl summary { cursor: var(--hand); opacity: 0.9; }
@@ -481,7 +486,7 @@ text-align: left;
 font-family: 'KCPelletierTyped', 'Courier New', monospace;
 font-size: 1.25rem;
 }
-.trk-head .num { font-family: 'KCOraleSans', sans-serif; opacity: 0.6; min-width: 2ch; }
+.trk-head .num { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; opacity: 0.6; min-width: 2ch; }
 .trk-head .ttl { flex: 1; }
 .trk-head .chev { transition: transform 0.3s; font-size: 1.6rem; font-family: Arial, Helvetica, sans-serif; font-weight: 700; }
 .trk.open .trk-head .chev { transform: rotate(45deg); }
@@ -529,7 +534,7 @@ dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }
 .pat .lore-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .pat .btn:disabled { opacity: 0.55; cursor: default; }
 .sheet { padding: 24px 22px 26px; text-align: left; font-family: 'KCPelletierLight', 'Courier New', monospace; display: flex; flex-direction: column; gap: 12px; }
-.sheet h3 { font-family: 'KCOraleSans', sans-serif; font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; margin: 0; padding-right: 36px; }
+.sheet h3 { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 2rem; letter-spacing: 2px; text-transform: uppercase; margin: 0; padding-right: 36px; }
 .sheet .x {
 position: absolute;
 top: 14px;
@@ -560,7 +565,7 @@ box-sizing: border-box;
 .sheet .shipopts input { width: 18px; height: 18px; padding: 0; margin: 0; flex: none; accent-color: #ffd36b; cursor: var(--hand); }
 .sheet .totals { background: rgba(0,0,0,0.25); border-radius: 18px; padding: 12px 16px; font-size: 1.05rem; line-height: 1.7; }
 .sheet .totals .row { display: flex; justify-content: space-between; }
-.sheet .totals .tot { font-family: 'KCOraleSans', sans-serif; font-size: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 4px; padding-top: 6px; }
+.sheet .totals .tot { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); margin-top: 4px; padding-top: 6px; }
 .sheet .note { font-size: 0.9rem; line-height: 1.5; opacity: 0.85; margin: 0; }
 .sheet .note a { color: #ffecd2; }
 .sheet .stepper { display: flex; align-items: center; gap: 14px; font-size: 1.3rem; }
@@ -631,7 +636,7 @@ box-shadow: 0 -6px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.2);
 /* chunky 3D rounded buttons. Pressed in and lit in their own color when clicked or switched on. */
 .rk {
 --c: #9ad1ff;
-font-family: 'KCStrikerSans', sans-serif; font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; white-space: nowrap;
 color: #e9e9ee; background: linear-gradient(#70707a, #4a4a52 55%, #3a3a41);
 border: 1px solid #141416; border-radius: 10px; padding: 7px 12px 7px 10px;
 display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -669,7 +674,7 @@ box-shadow: 0 0 0 #131315, inset 0 3px 8px rgba(0,0,0,0.8), 0 0 12px var(--c);
 .rack-lcd.still .lcd-track span + span { display: none; }
 @keyframes lcdScroll { to { transform: translateX(-33.3333%); } }
 /* volume knob */
-.rk-vol { display: inline-flex; align-items: center; gap: 6px; font-family: 'KCStrikerSans', sans-serif; font-size: 0.6rem; letter-spacing: 1.2px; text-transform: uppercase; color: #b8b8c0; }
+.rk-vol { display: inline-flex; align-items: center; gap: 6px; font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.6rem; letter-spacing: 1.2px; text-transform: uppercase; color: #b8b8c0; }
 .rk-knob { position: relative; width: 38px; height: 38px; border-radius: 50%; background: conic-gradient(#5a5a62, #26262a, #707078, #26262a, #5a5a62); border: 2px solid #101012; box-shadow: 0 3px 6px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.3); cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; outline: none; }
 .rk-knob::after { content: ""; position: absolute; left: 50%; top: 3px; width: 3px; height: 13px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 6px #fff; transform-origin: 50% 16px; transform: rotate(var(--a, 0deg)); }
 .rk-knob:hover, .rk-knob:focus-visible, .rk-knob.turning { box-shadow: 0 3px 6px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.3), 0 0 12px rgba(255,194,122,0.75); }
@@ -772,7 +777,7 @@ dialog.big { width: 100vw; max-height: 86vh; max-height: 86dvh; margin: auto 0 0
 .rack-sub { border-color: #7a7a82; box-shadow: 0 10px 28px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,194,122,0.25); }
 .rack-nav { align-items: stretch; }
 .rack-nav > .rk, .rack-nav .rack-sub .rk { min-width: 230px; width: auto; height: 36px; box-sizing: border-box; line-height: 1; justify-content: flex-start; text-align: left; }   /* every menu button the same size, words on the left */
-.rk-slide { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font-family: 'KCStrikerSans', sans-serif; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: #d8d8de; }
+.rk-slide { display: flex; align-items: center; gap: 10px; padding: 6px 12px; font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; color: #d8d8de; }
 .rk-slide input { flex: 1; min-width: 110px; accent-color: #ffc27a; cursor: var(--hand); }
 @media (max-width: 700px) { .rack-sub { left: 0; right: 0; bottom: 0 !important; } }
 @media (max-height: 560px) { .rack-nav { max-height: calc(100dvh - var(--rackh) - 40px); overflow-y: auto; } }
@@ -788,7 +793,7 @@ transition: transform 0.06s, box-shadow 0.06s, filter 0.15s; -webkit-tap-highlig
 .cd-btn:hover { filter: brightness(1.14); }
 .cd-btn:active { transform: translateY(3px); box-shadow: 0 0 0 #131315, inset 0 3px 8px rgba(0,0,0,0.8); }
 .cd-btn:focus-visible { outline: 2px solid #ffd36b; outline-offset: 2px; }
-.cd-face { grid-area: 1 / 1; width: 76%; height: 76%; border-radius: 50%; background: var(--sc, #888); display: grid; place-items: center; overflow: hidden; opacity: 0; transition: opacity 0.6s ease; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.3), inset 0 5px 7px rgba(255,255,255,0.28); font-family: 'KCStrikerSans', sans-serif; color: #fff; text-align: center; white-space: pre; line-height: 1.05; font-size: calc(var(--cd) * 0.165); letter-spacing: 0; }
+.cd-face { grid-area: 1 / 1; width: 76%; height: 76%; border-radius: 50%; background: var(--sc, #888); display: grid; place-items: center; overflow: hidden; opacity: 0; transition: opacity 0.6s ease; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.3), inset 0 5px 7px rgba(255,255,255,0.28); font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; color: #fff; text-align: center; white-space: pre; line-height: 1.05; font-size: calc(var(--cd) * 0.165); letter-spacing: 0; }
 .cd-face.on { opacity: 1; }
 .cd-face img { width: 72%; height: 72%; object-fit: contain; display: block; pointer-events: none; }
 .cd-sub { position: absolute; left: 0; bottom: calc(100% + 16px); display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 14px; background: linear-gradient(#2c2c31, #151517); border: 1px solid #4a4a50; box-shadow: 0 8px 22px rgba(0,0,0,0.6); opacity: 0; transform: translateY(14px); pointer-events: none; visibility: hidden; transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s; }
@@ -826,7 +831,7 @@ html.game-open .lcd-track { animation-play-state: paused; }
 
 /* ============ Email list and contact popups ============ */
 .sheet form { display: flex; flex-direction: column; gap: 12px; margin: 0; }
-.success-message { display: none; font-family: 'KCStrikerSans', sans-serif; color: #fff; margin: 0; text-shadow: 0 0 10px green; font-size: 1.2rem; text-align: center; }
+.success-message { display: none; font-family: 'ArchivoExpBlack', 'KCStrikerSans', sans-serif; color: #fff; margin: 0; text-shadow: 0 0 10px green; font-size: 1.2rem; text-align: center; }
 .contact-addr { text-align: center; font-size: 1.1rem; word-break: break-all; }
 .contact-addr a { color: #ffecd2; }
 
@@ -858,7 +863,7 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) { .edge .txt { animation: neonFlick 7s infinite; } .edge-r .txt { animation-delay: -3.3s; } }
 @keyframes neonFlick { 0%, 17%, 19%, 55%, 57%, 100% { opacity: 1; } 18% { opacity: 0.55; } 56% { opacity: 0.7; } }
 @media (min-width: 900px) and (min-aspect-ratio: 5/4) {
-.edge { width: auto; top: 42%; padding: 9px 14px 6px; gap: 1px; border-radius: 14px; background: rgba(12, 6, 14, 0.42); justify-content: flex-start; font-family: 'KCStrikerSans', 'Arial Black', sans-serif; }
+.edge { width: auto; top: 42%; padding: 9px 14px 6px; gap: 1px; border-radius: 14px; background: rgba(12, 6, 14, 0.42); justify-content: flex-start; font-family: 'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif; }
 .edge-l { left: 34px; }
 .edge-r { right: 34px; }
 .edge::before, .edge::after { display: block; }
@@ -877,6 +882,40 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 .edge-l .neon-arrow { align-self: flex-end; }
 @media (prefers-reduced-motion: no-preference) { .edge .neon-arrow { animation: neonFlick 7s infinite; } .edge-r .neon-arrow { animation-delay: -3.3s; } }
 }
+
+/* v60: today's look from the home page and the store (Archivo headers, film grain, clean sans product text) */
+/* v44: headers use Archivo (the main title font) instead of Orale Sans, a touch smaller and tighter because Archivo is much wider; the typewriter body text (descriptions, notes, popups) is about 50% bigger. Nothing here touches the 3D pictures. */
+h1 { font-size: 3.2rem; letter-spacing: 2px; }
+.section h2 { font-size: 2.1rem; letter-spacing: 1.5px; }
+.price { font-size: 1.8rem; }
+.sheet h3 { font-size: 1.45rem; letter-spacing: 1px; line-height: 1.15; }
+.sheet .totals .tot { font-size: 1.2rem; }
+.sheet .note { font-size: 1.35rem; line-height: 1.45; }
+.section .sub { font-size: 1.65rem; }
+.product .blurb { font-size: 1.55rem; }
+.product ul.inc { font-size: 1.4rem; }
+.diy-list .note { font-size: 1.35rem; }
+.pnote { font-size: 1.4rem; }
+.go-ask p { font-size: 1.55rem; }
+.sheet input, .sheet textarea { font-size: 1.3rem; }
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"); }   /* v44: a subtle film-grain texture (a tiny tiling noise picture, no file to load) */
+dialog { background-image: var(--grain), linear-gradient(160deg, #6a3328, #3a1a16); background-size: 220px 220px, auto; }
+dialog.big { background-image: var(--grain), linear-gradient(160deg, #5a2c24, #2a1411); background-size: 220px 220px, auto; }
+
+/* v45: headers never use the typewriter (Archivo instead); Striker Sans is now Archivo too (a little smaller, since Archivo is wider) */
+.product h3, .trk-inner h4, .optlabel, .sheet .justthis > summary, .sheet .promo summary, .pat-kicker, .badge, .lyrics .sect, .sheet .gp-name small, .jtlink { font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-weight: normal; letter-spacing: 0.8px; }
+.product h3 { font-size: 1.35rem; }
+.optlabel, .sheet .justthis > summary, .sheet .promo summary { font-size: 0.72rem; }
+.sheet .cline { font-size: 1.25rem; }
+.sheet .cl-name, .sheet .gp-name { font-size: 0.85rem; }
+/* v45: product text is a clean modern sans (was the typewriter) */
+.product .blurb, .product ul.inc, .product details, .sheet, .sheet .note, .sheet input, .sheet textarea, .linfo p, .pnote, .diy-list .note, .sheet .cfound { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0; }
+.product .blurb { font-size: 1.12rem; line-height: 1.5; }
+.product ul.inc { font-size: 1.02rem; }
+.sheet .note { font-size: 1.04rem; line-height: 1.5; }
+.linfo p { font-size: 1rem; }
+.pnote, .diy-list .note { font-size: 1rem; }
+.sheet input, .sheet textarea { font-size: 1.05rem; }
 </style>
 <script>
 /* v10: every load, refresh or return starts at the very top (no remembered scroll spot, no #section jump) */
@@ -1130,7 +1169,7 @@ const CONFIG = {
   stlFolders: ['./', '/LP1/', '/images/'],  // where to look for the STL files, in order. './' = the same folder as this page
   bgImage: '/images/35-board-bg.webp',   // page background: the game board, blurred and half see-through (a small copy of the board; the full-size png is far too heavy for a background)
   floorPhoto: 'camcorder.jpg',   // the camcorder picture shown from the gift bag (a file in the bucket folder below)
-  tvImage: '/images/35-board.png?v=9',  // game board picture on the desk TV. The ?v=9 makes browsers fetch the newest copy: bump the number whenever you swap the file
+  tvImage: '/images/album/back-white.jpg',   // v60: the final game board (back cover) jpg  // game board picture on the desk TV. The ?v=9 makes browsers fetch the newest copy: bump the number whenever you swap the file
   sfxFolder: '/sfx/',              // sound effects (coinflip, dice1, dice2, dice5, 1up, slide1) and the radio song (endless-jam-jgg-1.mp3)
   loreFolder: '/game/bucket/',     // the lore bucket: pictures that flash on the desk TV
   patreonUrl: '',                  // the Patreon link once it exists (the framed painting on the wall goes there). Empty = a "coming soon" popup.
@@ -1145,6 +1184,9 @@ const CONFIG = {
   streamLinks: { spotify: '', apple: '', youtube: '', more: '' },   // links for the round streaming button in the bottom bar (it cycles Spotify, YouTube, Apple Music). 'more' is not used now. Empty = a "coming soon" popup.
   streamLogos: { spotify: ['/images/logo-spotify.svg', '/images/spotify.svg', '/images/logo-spotify.png'], apple: ['/images/logo-apple-music.svg', '/images/apple-music.svg', '/images/apple.svg', '/images/logo-apple-music.png'], youtube: ['/images/logo-youtube.svg', '/images/youtube.svg', '/images/logo-youtube.png'] },   // logo pictures for the TV buttons (any shape, transparent background is best). Missing = the name is written instead.
   howImage: '/images/rulebook.png',   // the how-to sheet lying under the table (tap it for the How to Play pictures)
+  vinylLabel: '/images/album/label-a.jpg',   // v60: the round label picture on the ruby red record on the table
+  tableWood: '/images/wood-table.jpg',   // v60: the wood picture on the table top (empty = the drawn grain)
+  tvWood: '/images/wood-tv.jpg',         // v60: the wood picture on the TV cabinet (empty = the drawn grain)
   vinylUrl: '',                    // where the record on the table sends you to buy it. Empty = a "coming soon" popup.
   shippingNote: 'Shipping is confirmed by reply before you pay.'
 };
@@ -1210,9 +1252,9 @@ const PRODUCTS = [
   {
     id: 'deluxe', type: 'deluxe', name: 'Angel Investor Edition', price: 444, cta: 'Inquire', badge: 'One of one',
     pieces: ['jesse', 'marco', 'grant'],
-    blurb: 'The only one ever made. This hand-finished edition is the best way to support our fully-independent art.',
-    includes: ['Hand-painted resin pieces (Jesse, Marco, Grant)', 'Dichroic glass die (color-shifting, iridescent)', 'Brass Fearjoy coin (made by Jesse)', 'Free entry to any future show'],
-    more: ['Fully unique, collectible, made by Jesse', 'Any piece of clothing from the merch store', 'Handwritten lyric sheet', "You'll be added to the album credits", 'Heads are high-quality resin, not plastic']
+    blurb: 'The only one ever made. Made by Jesse and hand-painted by Justin, it is the best way to support our fully-independent art.',
+    includes: ['Hand-painted resin pieces (Jesse, Marco, Grant)', 'Signed record: The Game on transparent ruby red vinyl', 'Dichroic glass die (color-shifting, iridescent)', 'Brass Fearjoy coin (made by Jesse)', 'Any piece of clothing from the merch store', 'Free entry to any future show'],
+    more: ['Fully unique and collectible', 'Handwritten lyric sheet', "You'll be added to the album credits", 'Heads are high-quality resin, not plastic']
   }
 ];
 
@@ -1803,14 +1845,14 @@ function recolorDie(mesh, colorId) {
 }
 
 /* Coin: FEAR on one face, JOY on the other. Lettering is the Striker Sans subheader font; the textures redraw once that font has loaded. */
-const COIN_FONT = "'KCStrikerSans', 'Arial Black', Arial, sans-serif";
+const COIN_FONT = "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', Arial, sans-serif";
 const COIN_REDRAW = [];
 function setCoinFont(g, text) {
   let px = 64;
   g.font = px + 'px ' + COIN_FONT;
   while (px > 24 && g.measureText(text).width > 170) { px -= 4; g.font = px + 'px ' + COIN_FONT; }
 }
-if (document.fonts && document.fonts.load) document.fonts.load("64px 'KCStrikerSans'").then(() => COIN_REDRAW.forEach(f => f())).catch(() => {});
+if (document.fonts && document.fonts.load) document.fonts.load("64px 'ArchivoExpBlack', 'KCStrikerSans'").then(() => COIN_REDRAW.forEach(f => f())).catch(() => {});
 function coinFace(text, base, ink, useMarble) {
   const c = document.createElement('canvas');
   c.width = c.height = 256;
@@ -1892,12 +1934,7 @@ function coinFaceShiny(text, base, ink, fancy) {   /* fancy: a beaded border, fi
   c.width = c.height = 256;
   const g = c.getContext('2d');
   const draw = () => {
-  const rg = g.createRadialGradient(96, 90, 8, 128, 128, 160);
-  rg.addColorStop(0, shadeHex(base, 0.35)); rg.addColorStop(0.5, base); rg.addColorStop(1, shadeHex(base, -0.3));
-  g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
-  const st = g.createLinearGradient(40, 0, 216, 256);   /* polished streak */
-  st.addColorStop(0.28, 'rgba(255,255,255,0)'); st.addColorStop(0.42, 'rgba(255,250,235,0.32)'); st.addColorStop(0.55, 'rgba(255,255,255,0)');
-  g.fillStyle = st; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);   /* v45: plain metal (no painted highlight or streak): the real reflections do the shine */
   g.lineWidth = 7; g.strokeStyle = shadeHex(base, 0.45); g.beginPath(); g.arc(128, 128, 114, 0, Math.PI * 2); g.stroke();   /* raised rim */
   g.lineWidth = 3; g.strokeStyle = shadeHex(base, -0.45); g.beginPath(); g.arc(128, 128, 106, 0, Math.PI * 2); g.stroke();
   if (fancy) {
@@ -1917,15 +1954,25 @@ function coinFaceShiny(text, base, ink, fancy) {   /* fancy: a beaded border, fi
   g.textBaseline = 'middle';
   g.fillStyle = 'rgba(255,245,220,0.55)'; g.fillText(text, 130, 135);   /* lettering: highlight, then ink */
   g.fillStyle = ink; g.fillText(text, 128, 132);
-  if (fancy) {   /* a bright glint, like a polished highlight */
-    g.save(); g.translate(78, 74); g.globalCompositeOperation = 'lighter'; const gl = g.createRadialGradient(0, 0, 0, 0, 0, 30); gl.addColorStop(0, 'rgba(255,255,240,0.8)'); gl.addColorStop(1, 'rgba(255,255,240,0)'); g.fillStyle = gl; g.beginPath(); g.arc(0, 0, 30, 0, Math.PI * 2); g.fill();
-    g.fillStyle = 'rgba(255,255,245,0.85)'; g.beginPath(); g.moveTo(0, -26); g.lineTo(3, -3); g.lineTo(26, 0); g.lineTo(3, 3); g.lineTo(0, 26); g.lineTo(-3, 3); g.lineTo(-26, 0); g.lineTo(-3, -3); g.closePath(); g.fill(); g.restore();
-  }
+  /* v45: no painted glint dot any more: the coin is real shiny metal now (see coinEnv) */
   };
   draw();
   const tex = new THREE.CanvasTexture(c);
   COIN_REDRAW.push(() => { draw(); tex.needsUpdate = true; });
   return tex;
+}
+let COIN_ENV = null;
+function coinEnv() {   /* v45: a small soft "room" for metal to reflect (warm walls, a bright ceiling light, a window), so the coin really shines and catches light as it turns */
+  if (COIN_ENV) return COIN_ENV;
+  const face = (kind) => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, kind === 'down' ? '#7a5c44' : '#f2e2c8'); gr.addColorStop(1, kind === 'up' ? '#fff8ec' : '#9a7a5c'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    if (kind === 'up') { const rg = g.createRadialGradient(64, 64, 4, 64, 64, 60); rg.addColorStop(0, '#ffffff'); rg.addColorStop(1, 'rgba(255,240,215,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+    if (kind === 'win') { g.fillStyle = 'rgba(255,252,240,0.95)'; g.fillRect(30, 22, 68, 54); g.fillStyle = 'rgba(90,60,40,0.6)'; g.fillRect(62, 22, 4, 54); g.fillRect(30, 47, 68, 4); }
+    if (kind === 'lamp') { const rg = g.createRadialGradient(40, 40, 2, 40, 40, 34); rg.addColorStop(0, '#fff3d6'); rg.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128); }
+    return c; };
+  COIN_ENV = new THREE.CubeTexture([face('win'), face('side'), face('up'), face('down'), face('lamp'), face('side')]);
+  COIN_ENV.needsUpdate = true;
+  return COIN_ENV;
 }
 function makeCoin(bronze, tone) {
   const geo = new THREE.CylinderGeometry(0.3, 0.3, 0.06, 48);
@@ -1933,22 +1980,20 @@ function makeCoin(bronze, tone) {
   if (bronze) {
     tone = tone || {};
     const base = tone.base || '#c98b4a', ink = tone.ink || '#5a3512';
-    const mc = bronzeMatcap();
-    const mk = (map, col) => new THREE.MeshMatcapMaterial({ matcap: mc, map: map, color: col || new THREE.Color(1.3, 1.3, 1.3) });
+    const mk = (map, col) => new THREE.MeshStandardMaterial({ map: map, color: col || new THREE.Color(1, 1, 1), metalness: 0.85, roughness: 0.22, envMap: coinEnv(), envMapIntensity: 1.7 });   /* v45: real reflective metal (was a pre-lit matcap) */
     mats = [
-      mk(null, new THREE.Color(tone.color || 0xc98b4a).multiplyScalar(1.45)),
+      mk(null, new THREE.Color(tone.color || 0xc98b4a)),
       mk(coinFaceShiny('FEAR', base, ink, tone.fancy)),
       mk(coinFaceShiny('JOY', base, ink, tone.fancy))
     ];
     if (tone.fancy) {   /* polished: a brighter matcap with a sharper highlight, a reeded (grooved) edge, and a raised rim on each face */
-      const fm = polishMatcap();
-      mats.forEach(m => { m.matcap = fm; m.needsUpdate = true; });
+      mats.forEach(m => { m.roughness = 0.16; m.needsUpdate = true; });   /* v45: polished = smoother, sharper reflections */
       const rc = document.createElement('canvas'); rc.width = 256; rc.height = 8; const rg = rc.getContext('2d');
       for (let i = 0; i < 128; i++) { rg.fillStyle = i % 2 ? '#ffffff' : '#6e6e6e'; rg.fillRect(i * 2, 0, 2, 8); }
       const rt = new THREE.CanvasTexture(rc); rt.wrapS = THREE.RepeatWrapping; rt.wrapT = THREE.RepeatWrapping;
       mats[0].map = rt; mats[0].needsUpdate = true;
       const mesh = new THREE.Mesh(geo, mats);
-      const rimMat = new THREE.MeshMatcapMaterial({ matcap: fm, color: new THREE.Color(tone.color || 0xc98b4a).multiplyScalar(1.6) });
+      const rimMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(tone.color || 0xc98b4a), metalness: 0.95, roughness: 0.14, envMap: coinEnv(), envMapIntensity: 1.5 });
       [-1, 1].forEach(sd => { const rim = new THREE.Mesh(new THREE.TorusGeometry(0.283, 0.016, 8, 64), rimMat); rim.rotation.x = Math.PI / 2; rim.position.y = sd * 0.03; mesh.add(rim); });
       return mesh;
     }
@@ -1965,7 +2010,7 @@ function makeCoin(bronze, tone) {
 
 function pedestal(r, glow) {
   const g = new THREE.Group();
-  const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 64), new THREE.MeshStandardMaterial({ color: glow ? 0x34181c : 0x2a1714, roughness: glow ? 0.5 : 0.8, metalness: glow ? 0.3 : 0 }));
+  const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 64), new THREE.MeshStandardMaterial({ color: glow ? 0xd8b25a : 0x2a1714, roughness: glow ? 0.3 : 0.8, metalness: glow ? 0.55 : 0, emissive: glow ? 0x4a3208 : 0x000000 }));   /* v45: Angel edition trays are gold */
   d.position.y = -0.03;
   g.add(d);
   const ring = new THREE.Mesh(new THREE.TorusGeometry(r - 0.02, glow ? 0.02 : 0.012, 8, 96), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: glow ? 0.95 : 0.35, blending: glow ? THREE.AdditiveBlending : THREE.NormalBlending }));
@@ -1976,10 +2021,10 @@ function pedestal(r, glow) {
     const mk = (geo, op) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.y = 0.004; g.add(m); return m; };
     const halo = mk(new THREE.RingGeometry(r, r * 1.1, 96), 0.16);
     const phase = Math.random();
-    g.userData.tint = t => {
-      const h = ((t / 7000) + phase) % 1;
-      ring.material.color.setHSL(h, 0.6, 0.66); halo.material.color.copy(ring.material.color);
-      d.material.emissive.setHSL(h, 0.5, 0.22); d.material.emissiveIntensity = 0.35;
+    g.userData.tint = t => {   /* v45: a warm gold shimmer (was a drifting rainbow) */
+      const k = 0.5 + 0.5 * Math.sin(t / 1400 + phase * 6.28);
+      ring.material.color.setHSL(0.12, 0.85, 0.6 + 0.12 * k); halo.material.color.copy(ring.material.color);
+      d.material.emissive.setHSL(0.11, 0.8, 0.18); d.material.emissiveIntensity = 0.25 + 0.15 * k;
     };
     g.userData.tint(0);
   }
@@ -2087,7 +2132,7 @@ function buildExtras(v, painted, st) {
     const tkS = mkSub(TRAYS.ticket), shS = mkSub(TRAYS.shirt);
     v.backSubs = [tkS, shS];
     [tkS, shS].forEach(sc => { const bp = pedestal(0.8, true); sc.stage.add(bp); v.glowSub.push(bp); });
-    const FONT_S = "'KCStrikerSans', 'Arial Black', sans-serif";
+    const FONT_S = "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif";
     /* the ticket: a notched gold slab with a printed face */
     const hw = 0.85, hh = 0.45, nr = 0.1, tkShape = new THREE.Shape();
     tkShape.moveTo(-hw, -hh); tkShape.lineTo(hw, -hh); tkShape.lineTo(hw, -nr); tkShape.absarc(hw, 0, nr, -Math.PI / 2, Math.PI / 2, true);
@@ -2293,11 +2338,25 @@ function applyGlow(group, k, strength) {
       let b = glowBase.get(m);
       if (!b) { b = { c: m.color ? m.color.clone() : null, e: m.emissive ? m.emissive.clone() : null, i: m.emissiveIntensity }; glowBase.set(m, b); }
       if (m.isMeshMatcapMaterial) { if (b.c) m.color.copy(b.c).multiplyScalar(1 + k * 0.18 * strength); }
+      else if (m.emissive && m.userData.glowUp) { m.emissive.copy(b.e); m.emissiveIntensity = b.i + k * 0.75 * strength; }   /* v60: the CDs: hover turns their own shine up */
       else if (m.emissive) { if (k > 0) { m.emissive.copy(GLOW_COLOR); m.emissiveIntensity = k * 0.11 * strength; } else { m.emissive.copy(b.e); m.emissiveIntensity = b.i; } }
     });
   });
 }
 
+/* v46: the record's shine, like a real record: thin bright wedges of light along the grooves that get wider toward the edge and fade out toward the middle.
+   It is worked out in 3D from the light, the record and where you are looking from, so it slides around as the record or the view moves.
+   R = record radius, r0 = label radius (no shine on the label), dir = where the light comes from (world), I = brightness. */
+function rubySheen(R, r0, dir, I) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(r0 * 1.04, R * 0.995, 96, 1), new THREE.ShaderMaterial({
+    uniforms: { uL: { value: new THREE.Vector3().copy(dir || new THREE.Vector3(-0.35, 1, 0.55)).normalize() }, uR: { value: R }, uIn: { value: r0 }, uI: { value: I == null ? 0.75 : I }, uC: { value: new THREE.Color(1, 0.86, 0.84) } },
+    vertexShader: 'varying vec3 vW; varying vec3 vT; varying vec2 vP; void main(){ vP = position.xy; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vT = normalize(mat3(modelMatrix) * vec3(-position.y, position.x, 0.0)); gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: 'uniform vec3 uL; uniform float uR; uniform float uIn; uniform float uI; uniform vec3 uC; varying vec3 vW; varying vec3 vT; varying vec2 vP; void main(){ vec3 V = normalize(cameraPosition - vW); vec3 H = normalize(uL + V); float th = dot(normalize(vT), H); float s = pow(max(0.0, 1.0 - th * th), 40.0); float r = length(vP); float f = smoothstep(uIn, uR, r); f = f * f * (0.55 + 0.45 * f); float g = 0.82 + 0.18 * sin(r / uR * 420.0); gl_FragColor = vec4(uC * s * f * g * uI, 1.0); }',
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+  }));
+  m.renderOrder = 3;
+  return m;
+}
 /* 3D desk: semi-side-view desk with the tube TV, the crew, one coin and one die on top.
    Click the TV to play, click the coin to flip it (real 50/50), click the die to roll it. */
 function makeDesk(el) {
@@ -2393,7 +2452,22 @@ function makeDesk(el) {
     return m;
   }
 
+  const RUBY_RINGS = [[62, 1.6], [75, 2.0], [84, 1.4], [100, 1.8], [113, 1.5]];   /* v44: the gaps between songs (radius, width) on a 256 wide picture; the inner one sits further out, and inside it the ruby is plain */
+  function drawRubyGrooves(g, cx, cy, k) {   /* v44: bright see-through ruby: fine grooves between the song gaps, soft half see-through gap rings, plain ruby inside the first gap. k = scale (1 = 256 wide) */
+    g.lineWidth = 0.6 * k;
+    for (let r = 63; r < 124.5; r += 1.7) {   /* the grooves (a few, not the real hundreds) */
+      if (RUBY_RINGS.some(q => Math.abs(q[0] - r) < q[1] * 0.9 + 0.6)) continue;
+      g.strokeStyle = Math.round(r / 1.7) % 2 ? 'rgba(255,190,195,0.07)' : 'rgba(90,0,12,0.08)';
+      g.beginPath(); g.arc(cx, cy, r * k, 0, Math.PI * 2); g.stroke();
+    }
+    RUBY_RINGS.forEach(q => { g.strokeStyle = 'rgba(120,0,18,0.22)'; g.lineWidth = q[1] * k; g.beginPath(); g.arc(cx, cy, q[0] * k, 0, Math.PI * 2); g.stroke(); g.strokeStyle = 'rgba(255,200,205,0.10)'; g.lineWidth = 0.6 * k; g.beginPath(); g.arc(cx, cy, (q[0] + q[1] * 0.6) * k, 0, Math.PI * 2); g.stroke(); });   /* a soft dark band with a faint shine on its outer edge */
+  }
   /* ---------- small wooden table in front of the TV, with the game board on it ---------- */
+  /* ---------- small wooden table in front of the TV, with the game board on it ---------- */
+  const woodPhoto = (tex, url) => {   /* v42: swap a drawn wood texture for a real wood picture from /images (keeps the drawn one if the picture is missing) */
+    if (url) new THREE.ImageLoader().load(url, img => { tex.image = img; tex.anisotropy = 4; tex.needsUpdate = true; }, undefined, () => {});
+    return tex;
+  };
   const wood = (() => {
     const c = document.createElement('canvas'); c.width = 512; c.height = 256;
     const g = c.getContext('2d');
@@ -2406,9 +2480,13 @@ function makeDesk(el) {
       for (let x = 0; x <= 512; x += 64) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 3 + (Math.random() - 0.5) * 2);
       g.stroke();
     }
-    return new THREE.CanvasTexture(c);
+    return woodPhoto(new THREE.CanvasTexture(c), CONFIG.tableWood);   /* v60: the drawn grain shows only until the wood picture loads */
   })();
-  const woodSide = std(0x47291a, 0.8), legWood = std(0x573822, 0.75);
+  const legGrain = ((draw) => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; draw(c.getContext('2d'), 64, 256); return new THREE.CanvasTexture(c); })((g, w, h) => {   /* v44: a vertical wood grain for the legs and posts (light, so the leg's own color shows through) */
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 26; i++) { const x = Math.random() * w; g.strokeStyle = Math.random() < 0.65 ? 'rgba(40,18,6,' + (0.12 + Math.random() * 0.2) + ')' : 'rgba(255,235,200,0.25)'; g.lineWidth = 0.6 + Math.random() * 2; g.beginPath(); g.moveTo(x, 0); for (let y = 0; y <= h; y += 32) g.lineTo(x + Math.sin(y * 0.03 + i) * 2, y); g.stroke(); }
+  });
+  const woodSide = std(0x47291a, 0.8), legWood = new THREE.MeshStandardMaterial({ color: 0x6a4428, map: legGrain, roughness: 0.75 });   /* v60: a vertical grain on legs and posts */
   const TW = 6.0, TD = 3.6, TZ = 0.8, FLOOR = -1.35;   /* table top is at y = 0 (taller legs, so the gift bag fits in front of the table) */
   const tableGeo = roundedSlab(TW, TD, 0.16, 0.22, 0.035);   /* rounded corners and softly rounded edges */
   { const P = tableGeo.attributes.position, uv = new Float32Array(P.count * 2);
@@ -2419,11 +2497,12 @@ function makeDesk(el) {
   tableTop.position.set(0, -0.08, TZ);
   tableTop.userData.tag = 'block';   /* blocks clicks to the TV behind it */
   stage.add(tableTop); hits.push(tableTop);
-  const legMeshes = [[-2.8, TZ - 1.5], [2.8, TZ - 1.5], [-2.8, TZ + 1.5], [2.8, TZ + 1.5]].map(p => box(0.22, -0.16 - FLOOR, 0.22, legWood, p[0], (FLOOR - 0.16) / 2, p[1]));
+  const tableLegWood = new THREE.MeshStandardMaterial({ color: 0x553520, map: legGrain, roughness: 0.75 });   /* v60: the table legs are a little darker */
+  const legMeshes = [[-2.8, TZ - 1.5], [2.8, TZ - 1.5], [-2.8, TZ + 1.5], [2.8, TZ + 1.5]].map(p => box(0.22, -0.16 - FLOOR, 0.22, tableLegWood, p[0], (FLOOR - 0.16) / 2, p[1]));
   const tableBlob = blob(7.6, 4.9, 0, TZ, 0.75); tableBlob.position.y = FLOOR + 0.004;   /* shadow on the floor under the table */
 
   /* the board game: a white square, half an inch thick, with the TV picture on top. Everything else sits on `deck`, the board's top surface. */
-  const BS = 3.1, BT = 0.09, BX = -0.9, VT = 0.04, BROT = 0.09;   /* VT = thickness of the record under the board; BROT = board is a little askew */
+  const BS = 3.1, BT = 0.045, BX = -0.9, VT = 0.04, BROT = 0.09;   /* VT = thickness of the record under the board; BROT = board is a little askew */
   const boardWhite = std(0xf4f1ea, 0.6), boardTop = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 });
   const board = new THREE.Mesh(new THREE.BoxGeometry(BS, BT, BS), [boardWhite, boardWhite, boardTop, boardWhite, boardWhite, boardWhite]);
   board.position.set(BX, BT / 2 + VT, TZ);
@@ -2456,7 +2535,7 @@ function makeDesk(el) {
     }
     const t = new THREE.CanvasTexture(c);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    return t;
+    return woodPhoto(t, CONFIG.tvWood);   /* v60: the real wood picture replaces the drawn grain once it loads */
   })();
   const tvWood = new THREE.MeshStandardMaterial({ map: tvWoodTex, roughness: 0.62 }), tvWoodDark = new THREE.MeshStandardMaterial({ map: tvWoodTex, color: 0x9a8a80, roughness: 0.7 });
   const grayBezel = std(0x34373a, 0.5);
@@ -2499,7 +2578,7 @@ function makeDesk(el) {
   const spkFace = new THREE.Mesh(roundedScreenGeo(0.22, 0.29, 0.03), new THREE.MeshStandardMaterial({ map: spkTex, roughness: 0.7 }));
   spkFace.position.z = 0.0405;
   spk.add(spkFace);
-  const STREAM_FONT = "'KCStrikerSans', 'Arial Black', sans-serif";
+  const STREAM_FONT = "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif";
   const CHANS = [{ dir: 1, y: 1.21 }, { dir: -1, y: 0.954 }];
   const chBtns = [];
   const chDraws = [];
@@ -2534,7 +2613,7 @@ function makeDesk(el) {
     chBtns.push(grp);
     hitBox(0.26, 0.2, 0.25, PNX, c.y, 0.55, 'chan', tv).userData = { tag: 'chan', btn: grp, dir: c.dir };
   });
-  if (document.fonts && document.fonts.load) document.fonts.load("30px 'KCStrikerSans'").then(() => chDraws.forEach(f => f())).catch(() => {});
+  if (document.fonts && document.fonts.load) document.fonts.load("30px 'ArchivoExpBlack', 'KCStrikerSans'").then(() => chDraws.forEach(f => f())).catch(() => {});
   /* a coin slot below the arrow buttons. The loading screen asks for a coin: the coin on the table slides in here. */
   const SLOT_Y = 0.70, SLOT_ZF = 0.48 + 0.0642;   /* height of the slot, and where the front of its plate is */
   const slotCv = document.createElement('canvas'); slotCv.width = 192; slotCv.height = 128;
@@ -2646,7 +2725,7 @@ function makeDesk(el) {
     g.strokeStyle = '#ff7a59'; g.lineWidth = 2; g.strokeRect(38, 38, W - 76, W - 76);
     g.textAlign = 'center'; g.textBaseline = 'middle';
     [['FEARJOY', 90], ['THE GAME', 168]].forEach(([txt, y]) => {   /* title in the header font */
-      fitText(g, txt, 400, 80, "'KCOraleSans', 'Arial Black', sans-serif");
+      fitText(g, txt, 400, 80, "'ArchivoExpBlack', 'KCOraleSans', 'Arial Black', sans-serif");
       g.fillStyle = '#ff7a59'; g.fillText(txt, W / 2 + 4, y + 4);
       g.fillStyle = '#ffffff'; g.fillText(txt, W / 2, y);
     });
@@ -2657,13 +2736,13 @@ function makeDesk(el) {
       const on = menuSel === o.id, cy = (o.y0 + o.y1) / 2;
       if (on) { g.fillStyle = '#ffd36b'; g.fillRect(MENU_X0, o.y0, MENU_X1 - MENU_X0, o.y1 - o.y0); }
       g.fillStyle = on ? '#12162e' : '#ffd36b';
-      fitText(g, o.label, 230, 42, "'KCStrikerSans', 'Arial Black', sans-serif");
+      fitText(g, o.label, 230, 42, "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif");
       g.fillText(o.label, W / 2 + 12, cy + 2);
       if (on && menuBlink) { g.beginPath(); g.moveTo(MENU_X0 + 22, cy - 13); g.lineTo(MENU_X0 + 22, cy + 13); g.lineTo(MENU_X0 + 46, cy); g.closePath(); g.fill(); }   /* blinking selector arrow */
     });
     menuTex.needsUpdate = true;
   }
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("66px 'KCOraleSans'"), document.fonts.load("36px 'KCStrikerSans'"), document.fonts.load("20px 'KCPelletierTyped'")]).then(() => { if (menuOn) drawMenu(); }).catch(() => {});
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("66px 'ArchivoExpBlack', 'KCOraleSans'"), document.fonts.load("36px 'ArchivoExpBlack', 'KCStrikerSans'"), document.fonts.load("20px 'KCPelletierTyped'")]).then(() => { if (menuOn) drawMenu(); }).catch(() => {});
   function showMenu(on) {
     menuOn = on; menuM.visible = on; jesse.visible = !on;
     if (on) { menuSel = 'start'; menuBlink = true; menuBlinkT = performance.now(); drawMenu(); }
@@ -2748,16 +2827,16 @@ function makeDesk(el) {
     g.strokeStyle = '#ffd36b'; g.lineWidth = 6; g.strokeRect(24, 24, W - 48, W - 48);
     g.strokeStyle = '#ff7a59'; g.lineWidth = 2; g.strokeRect(38, 38, W - 76, W - 76);
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillStyle = '#7fb0ff'; fitText(g, 'SECRET UNLOCKED', 380, 36, "'KCStrikerSans', 'Arial Black', sans-serif"); g.fillText('SECRET UNLOCKED', W / 2, 98);
-    fitText(g, 'THREEJOY', 400, 96, "'KCOraleSans', 'Arial Black', sans-serif");
+    g.fillStyle = '#7fb0ff'; fitText(g, 'SECRET UNLOCKED', 380, 36, "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif"); g.fillText('SECRET UNLOCKED', W / 2, 98);
+    fitText(g, 'THREEJOY', 400, 96, "'ArchivoExpBlack', 'KCOraleSans', 'Arial Black', sans-serif");
     g.fillStyle = '#ff7a59'; g.fillText('THREEJOY', W / 2 + 4, 190 + 4);
     g.fillStyle = '#ffffff'; g.fillText('THREEJOY', W / 2, 190);
     g.fillStyle = '#7fb0ff'; g.font = "24px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText('a free song for you', W / 2, 266);
     g.fillStyle = '#ffd36b'; g.fillRect(SEC_DL.x0, SEC_DL.y0, SEC_DL.x1 - SEC_DL.x0, SEC_DL.y1 - SEC_DL.y0);
-    g.fillStyle = '#12162e'; fitText(g, 'DOWNLOAD THE ENDLESS JAM', 340, 30, "'KCStrikerSans', 'Arial Black', sans-serif"); g.fillText('DOWNLOAD THE ENDLESS JAM', W / 2, (SEC_DL.y0 + SEC_DL.y1) / 2 + 2);
+    g.fillStyle = '#12162e'; fitText(g, 'DOWNLOAD THE ENDLESS JAM', 340, 30, "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif"); g.fillText('DOWNLOAD THE ENDLESS JAM', W / 2, (SEC_DL.y0 + SEC_DL.y1) / 2 + 2);
     secTex.needsUpdate = true;
   }
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("36px 'KCStrikerSans'"), document.fonts.load("96px 'KCOraleSans'"), document.fonts.load("20px 'KCPelletierTyped'")]).then(() => { if (secret) drawSecret(); }).catch(() => {});
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("36px 'ArchivoExpBlack', 'KCStrikerSans'"), document.fonts.load("96px 'ArchivoExpBlack', 'KCOraleSans'"), document.fonts.load("20px 'KCPelletierTyped'")]).then(() => { if (secret) drawSecret(); }).catch(() => {});
   function showSecretTV() {
     hideInfoTV(); endLore(); drawSecret();
     secM.visible = true; jesse.visible = false; secret = performance.now();
@@ -3045,14 +3124,14 @@ function makeDesk(el) {
   const joyTxCv = document.createElement('canvas'); joyTxCv.width = 512; joyTxCv.height = 128;
   const joyTxTex = new THREE.CanvasTexture(joyTxCv); joyTxTex.anisotropy = 4;
   const drawJoyTx = () => {   /* PLAY ONLINE in white Striker Sans on the front of the base */
-    const g = joyTxCv.getContext('2d'), F = "'KCStrikerSans', 'Arial Black', sans-serif"; g.clearRect(0, 0, 512, 128);
+    const g = joyTxCv.getContext('2d'), F = "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif"; g.clearRect(0, 0, 512, 128);
     g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
     let px = 110; g.font = px + 'px ' + F;
     while (px > 20 && g.measureText('PLAY ONLINE').width > 488) { px -= 2; g.font = px + 'px ' + F; }
     g.fillText('PLAY ONLINE', 256, 66); joyTxTex.needsUpdate = true;
   };
   drawJoyTx();
-  if (document.fonts && document.fonts.load) document.fonts.load("40px 'KCStrikerSans'").then(drawJoyTx).catch(() => {});
+  if (document.fonts && document.fonts.load) document.fonts.load("40px 'ArchivoExpBlack', 'KCStrikerSans'").then(drawJoyTx).catch(() => {});
   const joyTxt = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.155), new THREE.MeshBasicMaterial({ map: joyTxTex, transparent: true, depthWrite: false })); joyTxt.position.set(0, 0.12, 0.2535); noHit(joyTxt); joyG.add(joyTxt);
   const joyBtn = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.05, 20), std(0xe8c13a, 0.4)); joyBtn.position.set(0.19, 0.265, 0.05); joyG.add(joyBtn);
   const joyStick = new THREE.Group(); joyStick.position.set(-0.12, 0.24, 0); joyG.add(joyStick);
@@ -3154,26 +3233,31 @@ function makeDesk(el) {
   const poleBlob = blob(0.9, 0.9, PLX, PLZ, 0.6); poleBlob.position.y = FLOOR + 0.004;
   /* a mailbox on a pole, standing on the floor beside the left end of the table and reaching up over the desk: a blue box with an arched top, a door that says EMAIL LIST, and a red flag on the side that pops up when you tap it */
   const mailG = new THREE.Group();
-  mailG.position.set(PLX, PLTOP, PLZ);
+  mailG.position.set(PLX, PLTOP - 0.04 * 1.7, PLZ);   /* v60: (lowered by the old platform's height, so the box sits on the post) */
   mailG.rotation.y = 0.3;
   mailG.scale.setScalar(1.7);
   stage.add(mailG);
-  const mailBlue = std(0x13737a, 0.45, 0.15), mailDark = std(0x0d5459, 0.5, 0.15), mailRed = std(0xc9382c, 0.45), mailMetal = std(0xb9bec6, 0.35, 0.6);
+  const metalTex = mkTex(128, 128, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); for (let i = 0; i < 700; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); } for (let i = 0; i < 30; i++) { g.fillStyle = 'rgba(0,0,0,0.025)'; g.fillRect(0, Math.random() * h, w, 1); } });   /* v44: a faint painted-metal speckle */
+  metalTex.wrapS = metalTex.wrapT = THREE.RepeatWrapping; metalTex.repeat.set(2, 2);
+  const mailBlue = new THREE.MeshStandardMaterial({ color: 0x13737a, map: metalTex, roughness: 0.45, metalness: 0.15 }), mailDark = std(0x0d5459, 0.5, 0.15), mailRed = std(0xc9382c, 0.45), mailMetal = std(0xb9bec6, 0.35, 0.6);
   const MB_W = 0.62, MB_H = 0.26, MB_D = 0.78;   /* width, height of the square lower part, depth (front to back) */
-  const mbBase = new THREE.Mesh(new THREE.BoxGeometry(MB_W + 0.1, 0.04, MB_D + 0.1), std(0x5a4a3a, 0.8)); mbBase.position.y = 0.02; mailG.add(mbBase);
+  /* v60: no wooden platform: the box sits right on the post */
   const mbLow = new THREE.Mesh(new THREE.BoxGeometry(MB_W, MB_H, MB_D), mailBlue); mbLow.position.y = 0.04 + MB_H / 2; mailG.add(mbLow);
   const mbArch = new THREE.Mesh(new THREE.CylinderGeometry(MB_W / 2, MB_W / 2, MB_D, 28, 1, false, -Math.PI / 2, Math.PI), mailBlue);   /* half a cylinder lying along the box = the arched top */
   mbArch.rotation.x = -Math.PI / 2; mbArch.position.y = 0.04 + MB_H; mailG.add(mbArch);
+  const dW = (MB_W - 0.06) / 2, dS = MB_H - 0.02;   /* the door: a square lower part with a round top, like the box */
   const drawDoor = (g, w, h) => {
     g.fillStyle = '#0d5459'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 4; g.strokeRect(10, 10, w - 20, h - 20);
+    for (let i = 0; i < 900; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.06)'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }   /* v44: a little painted-metal texture */
+    const kv = h * (1 - dS / (dS + dW)), m = 12;   /* v44: the thin light outline follows the door's own shape (a square bottom with a round top), not a square */
+    g.strokeStyle = 'rgba(255,255,255,0.3)'; g.lineWidth = 4; g.beginPath();
+    g.moveTo(m, kv); g.lineTo(m, h - m); g.lineTo(w - m, h - m); g.lineTo(w - m, kv); g.ellipse(w / 2, kv, w / 2 - m, kv - m, 0, 0, Math.PI, true); g.closePath(); g.stroke();
     g.fillStyle = '#f4ecd4'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = "bold 62px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText('EMAIL', 128, 98);
     g.fillText('LIST', 128, 164);
   };
   const mbDoorTex = mkTex(256, 256, drawDoor);
-  const dW = (MB_W - 0.06) / 2, dS = MB_H - 0.02;   /* the door: a square lower part with a round top, like the box */
-  const doorShape = new THREE.Shape(); doorShape.moveTo(-dW, 0); doorShape.lineTo(dW, 0); doorShape.lineTo(dW, dS); doorShape.absarc(0, dS, dW, 0, Math.PI, false); doorShape.lineTo(-dW, 0);
+    const doorShape = new THREE.Shape(); doorShape.moveTo(-dW, 0); doorShape.lineTo(dW, 0); doorShape.lineTo(dW, dS); doorShape.absarc(0, dS, dW, 0, Math.PI, false); doorShape.lineTo(-dW, 0);
   const doorGeo = new THREE.ShapeGeometry(doorShape, 24);
   const dPos = doorGeo.attributes.position, dUv = doorGeo.attributes.uv;
   for (let i = 0; i < dPos.count; i++) dUv.setXY(i, (dPos.getX(i) + dW) / (2 * dW), dPos.getY(i) / (dS + dW));   /* the picture is stretched over the door */
@@ -3207,7 +3291,7 @@ function makeDesk(el) {
     g.beginPath(); g.moveTo(24, 24); g.lineTo(w / 2, h * 0.52); g.lineTo(w - 24, 24); g.stroke();
     g.fillStyle = '#c9382c'; g.fillRect(w - 112, 34, 70, 82);   /* a stamp */
     g.strokeStyle = '#efe4c6'; g.lineWidth = 3; g.setLineDash([5, 4]); g.strokeRect(w - 108, 38, 62, 74); g.setLineDash([]);
-    g.fillStyle = '#efe4c6'; g.font = "bold 30px 'KCStrikerSans', sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FJ', w - 77, 76);
+    g.fillStyle = '#efe4c6'; g.font = "bold 30px 'ArchivoExpBlack', 'KCStrikerSans', sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FJ', w - 77, 76);
     g.fillStyle = '#3a2a1c';
     g.font = "bold 76px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText('CONTACT', w / 2 - 12, h * 0.64); g.fillText('US', w / 2 - 12, h * 0.85);
   };
@@ -3215,7 +3299,7 @@ function makeDesk(el) {
   const letterSide = std(0xcdbf9e, 0.85);
   const letterBox = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.04, 0.85), [letterSide, letterSide, new THREE.MeshStandardMaterial({ map: letterTex, color: 0xd8d8d8, roughness: 0.8 }), letterSide, letterSide, letterSide]);
   letterLean.add(letterBox);
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("76px 'KCPelletierTyped'"), document.fonts.load("30px 'KCStrikerSans'")]).then(() => {   /* redraw once the fonts are ready */
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("76px 'KCPelletierTyped'"), document.fonts.load("30px 'ArchivoExpBlack', 'KCStrikerSans'")]).then(() => {   /* redraw once the fonts are ready */
     drawLetter(letterTex.image.getContext('2d'), lcW, lcH); letterTex.needsUpdate = true;
     drawDoor(mbDoorTex.image.getContext('2d'), 256, 256); mbDoorTex.needsUpdate = true;
   }).catch(() => {});
@@ -3223,24 +3307,35 @@ function makeDesk(el) {
   hitBox(1.05, 0.75, 0.4, 0, 0.38, 0, 'letter', letterG);
   let letterT = 0;
 
-  /* ---------- cream vinyl record lying on the table, poking out from under the board (its red center label shows a little). Hover: it slides out a little. Click: it wiggles, then the buy popup opens. ---------- */
+  /* ---------- ruby red vinyl record lying on the table, poking out from under the board (its red center label shows a little). Hover: it slides out a little. Click: it wiggles, then the buy popup opens. ---------- */
   const VR = 1.45, VX = BX + 1.45, VZ = TZ + 0.1;
-  const vinylTex = mkTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#e6d6a6'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(90,60,30,0.10)'; g.lineWidth = 1;
-    for (let r = 50; r < 126; r += 3) { g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); }
-    g.strokeStyle = 'rgba(82,42,20,0.17)'; g.lineWidth = 1.8;   /* the gaps between songs: subtle rings */
-    [[57, 1.6], [72, 2.2], [81, 1.5], [99, 2.0], [113, 1.7]].forEach(q => { g.lineWidth = q[1]; g.beginPath(); g.arc(128, 128, q[0], 0, Math.PI * 2); g.stroke(); });   /* a few uneven gaps, like real songs */
-    g.fillStyle = '#c8442a'; g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#f6ecd0'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center';
-    g.fillText('FEARJOY', 128, 112); g.fillText('THE GAME', 128, 156);
-    g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(128, 128, 5, 0, Math.PI * 2); g.fill();
-  });
+  const vinLabel = new Image(); let vinLabelOk = false;
+  const drawVinyl = (g, w, h) => {   /* v42: see-through ruby red (was black), with the grooves, the darker gaps between songs, and a round label */
+    g.save(); g.clearRect(0, 0, w, h); g.scale(w / 256, h / 256);   /* cleared first: the ruby is see-through, so drawing over the old picture would stack up */
+    g.fillStyle = 'rgba(196,0,20,0.7)'; g.fillRect(0, 0, 256, 256);   /* v45: a deeper, bolder ruby red, a little less see-through; the alpha (0.7) is how see-through it is */
+    drawRubyGrooves(g, 128, 128, 1);
+    if (vinLabelOk) {
+      g.save(); g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.clip();   /* the picture's corners are cut off by the round clip */
+      const iw = vinLabel.naturalWidth, ih = vinLabel.naturalHeight, sq = Math.min(iw, ih);
+      g.drawImage(vinLabel, (iw - sq) / 2, (ih - sq) / 2, sq, sq, 84, 84, 88, 88); g.restore();
+    } else {
+      g.fillStyle = '#c8442a'; g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#f6ecd0'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.fillText('FEARJOY', 128, 112); g.fillText('THE GAME', 128, 156);
+    }
+    g.fillStyle = '#0c0c0e'; g.beginPath(); g.arc(128, 128, 4, 0, Math.PI * 2); g.fill();   /* the spindle hole */
+    g.restore();
+  };
+  const vinylTex = mkTex(512, 512, drawVinyl);
+  vinLabel.onload = () => { vinLabelOk = true; drawVinyl(vinylTex.image.getContext('2d'), 512, 512); vinylTex.needsUpdate = true; };
+  vinLabel.src = CONFIG.vinylLabel;
   const vinylG = new THREE.Group();
   vinylG.position.set(VX, VT / 2 + 0.002, VZ);
   stage.add(vinylG);
-  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xc4c4c4, roughness: 0.35, metalness: 0.1 });   /* the grey tint keeps the cream from washing out to white under the lights */
-  vinylG.add(new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VT, 72), [std(0xb8a878, 0.5), vCap, vCap]));
+  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xffffff, roughness: 0.15, metalness: 0.05, transparent: true });   /* v42: ruby, see-through (the label stays solid) */
+  const vinSide = new THREE.MeshStandardMaterial({ color: 0xa8001a, roughness: 0.25, transparent: true, opacity: 0.9 });
+  const vHid = new THREE.MeshBasicMaterial({ visible: false });   /* v42: the underside is not drawn, so you see through one layer of ruby, not two */
+  vinylG.add(new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VT, 72), [vinSide, vCap, vHid]));
+  { const sn = rubySheen(VR, VR * 44 / 128, new THREE.Vector3(-0.35, 1, 0.6), 2.2); sn.rotation.x = -Math.PI / 2; sn.position.y = VT / 2 + 0.002; vinylG.add(sn); }   /* v46: the real-record shine */
   hitBox(VR * 2, VT * 2, VR * 2, 0, 0, 0, 'vinyl', vinylG);
   let vSlide = 0;
   let wigList = null, wigLast = null;   /* hover wiggle: a quick damped yaw shake when the pointer lands on an item */
@@ -3286,13 +3381,19 @@ function makeDesk(el) {
   bagG.scale.setScalar(1.1);
   stage.add(bagG);
   const BGW = 1.2, BGH = 1.3, BGD = 0.6;
+  const bagPaper = (g, W, H) => {   /* v45: a matte paper-bag texture: fine fibers, speckle, and a few soft creases */
+    for (let i = 0; i < 5000; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.11)' : 'rgba(255,255,255,0.08)'; g.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+    for (let i = 0; i < 260; i++) { const x = Math.random() * W, y = Math.random() * H, a = Math.random() * Math.PI, l = 6 + Math.random() * 18; g.strokeStyle = Math.random() < 0.5 ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.1)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    [[0.18, 0.1, 0.32, 0.95], [0.7, 0.05, 0.6, 0.9], [0.05, 0.62, 0.95, 0.7]].forEach(c => { g.strokeStyle = 'rgba(0,0,0,0.13)'; g.lineWidth = 4; g.beginPath(); g.moveTo(c[0] * W, c[1] * H); g.lineTo(c[2] * W, c[3] * H); g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.1)'; g.lineWidth = 3; g.beginPath(); g.moveTo(c[0] * W + 3, c[1] * H); g.lineTo(c[2] * W + 3, c[3] * H); g.stroke(); });
+  };
   const bagCv = document.createElement('canvas'); bagCv.width = 512; bagCv.height = 555;
   const bagTex = new THREE.CanvasTexture(bagCv); bagTex.anisotropy = 4;
   function drawBag() {
-    const g = bagCv.getContext('2d'), W = 512, H = 555, F = "'KCStrikerSans', 'Arial Black', sans-serif";
+    const g = bagCv.getContext('2d'), W = 512, H = 555, F = "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif";
     g.fillStyle = '#13737A'; g.fillRect(0, 0, W, H);
     const sh = g.createLinearGradient(0, 0, W, 0); sh.addColorStop(0, 'rgba(0,0,0,0.18)'); sh.addColorStop(0.5, 'rgba(255,255,255,0.06)'); sh.addColorStop(1, 'rgba(0,0,0,0.2)'); g.fillStyle = sh; g.fillRect(0, 0, W, H);
     g.fillStyle = 'rgba(0,0,0,0.14)'; g.fillRect(0, H - 22, W, 22);   /* the bottom fold */
+    bagPaper(g, W, H);   /* v60: paper texture */
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#F3E6C8';
     [['FEARJOY', 205], ['STORE', 350]].forEach(q => {   /* each word is as big as the wide face lets it be */
       let px = 240; g.font = px + 'px ' + F;
@@ -3302,8 +3403,9 @@ function makeDesk(el) {
     bagTex.needsUpdate = true;
   }
   drawBag();
-  if (document.fonts && document.fonts.load) document.fonts.load("40px 'KCStrikerSans'").then(drawBag).catch(() => {});
-  const bagSide = std(0x0e5c62, 0.8), bagIn = std(0x061f21, 0.9), bagFront = new THREE.MeshStandardMaterial({ map: bagTex, roughness: 0.75 });
+  if (document.fonts && document.fonts.load) document.fonts.load("40px 'ArchivoExpBlack', 'KCStrikerSans'").then(drawBag).catch(() => {});
+  const bagSideCv = document.createElement('canvas'); bagSideCv.width = bagSideCv.height = 256; { const g = bagSideCv.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256); bagPaper(g, 256, 256); }
+  const bagSide = new THREE.MeshStandardMaterial({ color: 0x0e5c62, map: new THREE.CanvasTexture(bagSideCv), roughness: 0.8 }), bagIn = std(0x061f21, 0.9), bagFront = new THREE.MeshStandardMaterial({ map: bagTex, roughness: 0.75 });
   /* a hollow bag: a front panel (the only thing that hides what is inside), a back panel, two sides and a bottom, all thin. The inside faces are darker. */
   const BGT = 0.03;
   const bagPanel = (w, h, d, x, y, z, mats) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mats); m.position.set(x, y, z); bagG.add(m); return m; };
@@ -3329,7 +3431,7 @@ function makeDesk(el) {
     g.fillStyle = '#d8d8de'; g.beginPath(); g.arc(c, c, 24, 0, Math.PI * 2); g.fill();   /* the clear hub */
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(c, c, 9, 0, Math.PI * 2); g.fill();   /* the hole */
   });
-  const bagCdMat = new THREE.MeshStandardMaterial({ map: bagCdTex, roughness: 0.3, metalness: 0.1, emissive: 0x808286, emissiveMap: bagCdTex, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });   /* the glow keeps the silver bright in the dim bag */
+  const bagCdMat = new THREE.MeshStandardMaterial({ map: bagCdTex, roughness: 0.3, metalness: 0.1, emissive: 0x808286, emissiveMap: bagCdTex, emissiveIntensity: 0.25, transparent: true, alphaTest: 0.5, side: THREE.DoubleSide }); bagCdMat.userData.glowUp = true;   /* v60: calm until hovered, then it brightens */   /* the glow keeps the silver bright in the dim bag */
   const cdG = new THREE.Group(); cdG.position.set(0.22, BGH + 0.12, -0.12); cdG.rotation.set(0, -0.12, -0.14); cdG.scale.setScalar(1.3); bagG.add(cdG);   /* bigger, and it stands deeper in the bag */
   const cdW = 0.56, cdH = 0.5;
   const cdClear = new THREE.MeshStandardMaterial({ color: 0xdff3f7, transparent: true, opacity: 0.2, roughness: 0.08, depthWrite: false });
@@ -3367,7 +3469,8 @@ function makeDesk(el) {
     let ph = 2.4, pw = ph * asp; if (pw > 2.6) { pw = 2.6; ph = pw / asp; }
     const bd = 0.14, wood2 = std(0x5e3a20, 0.6, 0.1);
     const pic = noHit(new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.3 }))); pic.position.z = 0.02; paintG.add(pic);
-    [[pw + bd * 2, bd, 0, (ph + bd) / 2], [pw + bd * 2, bd, 0, -(ph + bd) / 2], [bd, ph, -(pw + bd) / 2, 0], [bd, ph, (pw + bd) / 2, 0]].forEach(q => { const m = noHit(new THREE.Mesh(new THREE.BoxGeometry(q[0], q[1], 0.12), wood2)); m.position.set(q[2], q[3], 0.05); paintG.add(m); });
+    const frameWood = (w, h) => { const t = new THREE.TextureLoader().load('/images/wood-tv.jpg'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; const vert = h > w; t.center.set(0.5, 0.5); if (vert) t.rotation = Math.PI / 2; t.repeat.set((vert ? h : w) / 2.2, (vert ? w : h) / 2.2); return new THREE.MeshStandardMaterial({ map: t, color: 0xc8a888, roughness: 0.6 }); };   /* v45: real wood on the Patreon frame, the grain running along each side */
+    [[pw + bd * 2, bd, 0, (ph + bd) / 2], [pw + bd * 2, bd, 0, -(ph + bd) / 2], [bd, ph, -(pw + bd) / 2, 0], [bd, ph, (pw + bd) / 2, 0]].forEach(q => { const m = noHit(new THREE.Mesh(new THREE.BoxGeometry(q[0], q[1], 0.12), frameWood(q[0], q[1]))); m.position.set(q[2], q[3], 0.05); paintG.add(m); });
     const sh = noHit(new THREE.Mesh(new THREE.PlaneGeometry(pw + bd * 2 + 0.3, ph + bd * 2 + 0.3), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity: 0.8, depthWrite: false }))); sh.position.set(0.1, -0.1, -0.03); paintG.add(sh);   /* a soft shadow on the wall behind it */
     hitBox(pw + bd * 2 + 0.2, ph + bd * 2 + 0.2, 0.3, 0, 0, 0.05, 'painting', paintG);
     paintG.visible = true;
@@ -3467,7 +3570,7 @@ function makeDesk(el) {
   const adJesse = headFor(jIdx, marble().clone());   /* a floating Jesse head in front of the ad, beside the price burst */
   adJesse.scale.setScalar(0.3); adJesse.position.set(0.47, -0.37, 0.2); adJesse.visible = false;
   screenGrp.add(adJesse);
-  const INFO_FONT = "'KCStrikerSans', 'Arial Black', sans-serif", INFO_HEAD = "'KCOraleSans', 'Arial Black', sans-serif";
+  const INFO_FONT = "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif", INFO_HEAD = "'ArchivoExpBlack', 'KCOraleSans', 'Arial Black', sans-serif";
   function drawInfo() {
     const g = infoCv.getContext('2d'), W = INFO_PX;
     const outlined = (txt, x, y, fill) => { g.lineWidth = 8; g.lineJoin = 'round'; g.strokeStyle = '#1a0a05'; g.strokeText(txt, x, y); g.fillStyle = fill; g.fillText(txt, x, y); };
@@ -3496,7 +3599,7 @@ function makeDesk(el) {
     g.save(); g.translate(bx + 8, by - 14); g.rotate(-0.1); g.textAlign = 'left'; g.font = 'italic 30px ' + INFO_FONT; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = '#1a0a05'; g.strokeText('click to', 0, 0); g.fillStyle = '#ffffff'; g.fillText('click to', 0, 0); g.restore(); g.textAlign = 'center';   /* "click to" is a little note above the upper left of the button */
     infoTex.needsUpdate = true;
   }
-  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("46px 'KCStrikerSans'"), document.fonts.load("60px 'KCOraleSans'"), document.fonts.load("18px 'KCPelletierTyped'")]).then(() => { if (info) drawInfo(); }).catch(() => {});
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("46px 'ArchivoExpBlack', 'KCStrikerSans'"), document.fonts.load("60px 'ArchivoExpBlack', 'KCOraleSans'"), document.fonts.load("18px 'KCPelletierTyped'")]).then(() => { if (info) drawInfo(); }).catch(() => {});
   /* a short burst of static on the TV, then fn (used to switch to the ad and back) */
   let blip = null, piecesTouched = false, autoAd = 0, autoAdT0 = 0, infoAuto = false;
   function tvBlip(fn) { blip = { t0: performance.now(), fn }; staticM.visible = !REDUCE; jesse.visible = false; }
@@ -3542,7 +3645,7 @@ function makeDesk(el) {
     fitText(g, 'CLICK AROUND!', 400, 56, LD_STRIKER); g.fillStyle = '#ffffff'; g.fillText('CLICK AROUND!', W / 2, 306);
     welTex.needsUpdate = true;
   }
-  if (document.fonts && document.fonts.load) document.fonts.load("40px 'KCStrikerSans'").then(() => { if (welcome) drawWelcome(); }).catch(() => {});
+  if (document.fonts && document.fonts.load) document.fonts.load("40px 'ArchivoExpBlack', 'KCStrikerSans'").then(() => { if (welcome) drawWelcome(); }).catch(() => {});
   const wV = new THREE.Vector3();
   function scrPt(obj, dy, local) {   /* where a 3D thing is on the page, in pixels (a point on it, or its middle, a little higher if dy) */
     const r = el.getBoundingClientRect();
@@ -3608,7 +3711,7 @@ function makeDesk(el) {
      When everything is ready the TV changes channel to the game screen and everything on the table drops into place. ---------- */
   const intro = { phase: 'done', busy: false, t0: 0, t1: 0, shown: 0 };
   const drops = [];
-  const LD_PX = 512, LD_STRIKER = "'KCStrikerSans', 'Arial Black', sans-serif";
+  const LD_PX = 512, LD_STRIKER = "'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif";
   const ldCv = document.createElement('canvas'); ldCv.width = ldCv.height = LD_PX;
   const ldTex = new THREE.CanvasTexture(ldCv);
   const ldM = new THREE.Mesh(scrGeo, new THREE.MeshBasicMaterial({ map: ldTex }));
@@ -3645,7 +3748,7 @@ function makeDesk(el) {
     g.textAlign = 'center'; g.textBaseline = 'middle';
     const blink = Math.floor(now / 500) % 2 === 0;
     if (!inserted) {
-      g.fillStyle = blink ? '#ffd36b' : '#b89a3e'; g.font = '116px ' + LD_STRIKER;
+      g.fillStyle = blink ? '#ffd36b' : '#b89a3e'; g.font = '116px ' + LD_STRIKER; { let px = 116; while (px > 40 && g.measureText('INSERT').width > W - 110) { px -= 4; g.font = px + 'px ' + LD_STRIKER; } }   /* v60: Archivo is wider, so the words shrink to fit inside the frame */
       g.fillText('INSERT', W / 2, 172); g.fillText('COIN', W / 2, 296);
       const ax = 410 + (Math.floor(now / 350) % 2) * 10;   /* a little arrow at the bottom right, pointing at the coin slot (it is just right of the screen) */
       g.fillStyle = '#ffd36b'; g.beginPath(); g.moveTo(ax, 340); g.lineTo(ax + 30, 364); g.lineTo(ax, 388); g.closePath(); g.fill();
@@ -3776,7 +3879,7 @@ function makeDesk(el) {
       Promise.race([Promise.resolve(p), new Promise(r => setTimeout(r, ms || 8000))]).catch(() => {}).then(() => { t.done = true; });
     };
     track(tvImgP); track(howTexP); track(kickLoads(v)); track(Sound.whenLoaded());
-    track(document.fonts && document.fonts.load ? Promise.all([document.fonts.load("64px 'KCOraleSans'"), document.fonts.load("40px 'KCStrikerSans'"), document.fonts.load("20px 'KCPelletierTyped'")]) : null);
+    track(document.fonts && document.fonts.load ? Promise.all([document.fonts.load("64px 'ArchivoExpBlack', 'KCOraleSans'"), document.fonts.load("40px 'ArchivoExpBlack', 'KCStrikerSans'"), document.fonts.load("20px 'KCPelletierTyped'")]) : null);
     track(new Promise(res => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = '/images/how-to-credits.png'; }));
   }
   const introLive = () => intro.busy && intro.phase === 'drop' && !!intro.allT;   /* everything has landed: the table can be used even though the screen is still black */
