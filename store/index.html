@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v28) -->
+<!-- STORE (v29) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -1047,9 +1047,9 @@ body { background-image: var(--grain), linear-gradient(45deg, #884a40, #64332b, 
 .fly-disc.real { background: none; box-shadow: 0 0 0 1.5px rgba(150,0,18,0.85), 0 20px 50px rgba(0,0,0,0.5); }
 .fly-disc .fly-rec { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: transform 0.72s cubic-bezier(.2,1.1,.35,1); }
 .fly-wrap.slide .fly-disc .fly-rec { transition: transform 0.45s ease-in; }
-.fly-sheen { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;   /* v46: the classic record shine: two thin wedges of light, wider at the edge, gone toward the middle */
-  background: conic-gradient(from -28deg, rgba(255,230,230,0) 0deg, rgba(255,230,230,0.75) 9deg, rgba(255,230,230,0) 18deg, rgba(255,230,230,0) 180deg, rgba(255,230,230,0.55) 189deg, rgba(255,230,230,0) 198deg);
-  -webkit-mask: radial-gradient(circle, transparent 0 36%, rgba(0,0,0,0.35) 55%, #000 98%, transparent 100%); mask: radial-gradient(circle, transparent 0 36%, rgba(0,0,0,0.35) 55%, #000 98%, transparent 100%); }
+.fly-sheen { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;   /* v50: matches the 3D shine: two thin stripes of light that widen toward the edge, plain from the label out to about half way */
+  background: conic-gradient(from -28deg, rgba(255,230,225,0) 0deg, rgba(255,230,225,0.42) 4deg, rgba(255,230,225,0) 8deg, rgba(255,230,225,0) 180deg, rgba(255,230,225,0.3) 184deg, rgba(255,230,225,0) 188deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); }
 /* the page on the white back of the record: fills the screen, dark text on white */
 dialog.whiteback { width: min(calc(100vw - 48px), calc(100vh - 48px)) !important; width: min(calc(100vw - 48px), calc(100dvh - 48px)) !important; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-width: none !important; max-height: none !important; margin: auto !important; border-radius: 18px !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
 dialog.whiteback::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: none; }
@@ -1346,14 +1346,16 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
 <script>
-/* v46: the record's shine, like a real record: thin bright wedges of light along the grooves that get wider toward the edge and fade out toward the middle.
-   It is worked out in 3D from the light, the record and where you are looking from, so it slides around as the record or the view moves.
-   R = record radius, r0 = label radius (no shine on the label), dir = where the light comes from (world), I = brightness. */
+/* v50: the record's shine, tuned by Grant in the "Record shine test": a thin stripe of light along the grooves that starts partway out (the middle by the label stays plain)
+   and gets wider toward the edge. Worked out in 3D from the light, the record and where you are looking from, so it slides around as the record or the view moves.
+   R = record radius, r0 = label radius, dir = where the light comes from (world), I = brightness. SHEEN = Grant's chosen settings. */
+const SHEEN = { bright: 0.5, sharp: 281, widen: 4.7, start: 0.48, soft: 0.03, edgeFade: 0.02, grooves: 0.74, lightAz: -52, lightEl: 55 };
+function sheenDir() { const az = SHEEN.lightAz * Math.PI / 180, el = SHEEN.lightEl * Math.PI / 180; return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); }
 function rubySheen(R, r0, dir, I) {
-  const m = new THREE.Mesh(new THREE.RingGeometry(r0 * 1.04, R * 0.995, 96, 1), new THREE.ShaderMaterial({
-    uniforms: { uL: { value: new THREE.Vector3().copy(dir || new THREE.Vector3(-0.35, 1, 0.55)).normalize() }, uR: { value: R }, uIn: { value: r0 }, uI: { value: I == null ? 0.75 : I }, uC: { value: new THREE.Color(1, 0.86, 0.84) } },
+  const m = new THREE.Mesh(new THREE.RingGeometry(r0 * 1.04, R * 0.998, 160, 8), new THREE.ShaderMaterial({
+    uniforms: { uL: { value: new THREE.Vector3().copy(dir || sheenDir()).normalize() }, uR: { value: R }, uI: { value: I == null ? SHEEN.bright : I }, uE: { value: SHEEN.sharp }, uW: { value: SHEEN.widen }, uS: { value: SHEEN.start }, uSoft: { value: SHEEN.soft }, uEF: { value: SHEEN.edgeFade }, uG: { value: SHEEN.grooves } },
     vertexShader: 'varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vP = position.xy; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vT = normalize(mat3(modelMatrix) * vec3(-position.y, position.x, 0.0)); vN = normalize(mat3(modelMatrix) * vec3(0.0, 0.0, 1.0)); gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: 'uniform vec3 uL; uniform float uR; uniform float uIn; uniform float uI; uniform vec3 uC; varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vec3 V = normalize(cameraPosition - vW); vec3 H = normalize(uL + V); float th = dot(normalize(vT), H); float hn = abs(dot(normalize(vN), H)); float tilt = smoothstep(0.12, 0.45, sqrt(max(0.0, 1.0 - hn * hn))); float s = pow(max(0.0, 1.0 - th * th), 22.0) * tilt; float r = length(vP); float f = smoothstep(uIn, uR, r); f = f * f * (0.55 + 0.45 * f); float g = 0.82 + 0.18 * sin(r / uR * 420.0); gl_FragColor = vec4(uC * s * f * g * uI, 1.0); }',
+    fragmentShader: 'uniform vec3 uL; uniform float uR; uniform float uI; uniform float uE; uniform float uW; uniform float uS; uniform float uSoft; uniform float uEF; uniform float uG; varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vec3 V = normalize(cameraPosition - vW); vec3 H = normalize(uL + V); float th = dot(normalize(vT), H); float hn = abs(dot(normalize(vN), H)); float tilt = smoothstep(0.1, 0.4, sqrt(max(0.0, 1.0 - hn * hn))); float r = length(vP) / uR; float t = clamp((r - uS) / max(0.001, 1.0 - uS), 0.0, 1.0); float e = uE / (1.0 + uW * t); float s = pow(max(0.0, 1.0 - th * th), e * 0.5) * tilt; float on = smoothstep(uS, uS + uSoft, r) * (1.0 - smoothstep(1.0 - uEF, 1.0, r)); float gr = 1.0 - uG * 0.5 + uG * 0.5 * sin(r * uR * 560.0); gl_FragColor = vec4(vec3(1.0, 0.9, 0.88) * s * on * gr * uI, 1.0); }',
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
   }));
   m.renderOrder = 3;
@@ -2998,7 +3000,7 @@ function makeStore(el) {
   const DISC_X = 1.0;   /* the record slides out to the right of the stack */
   disc.position.set(DISC_X, VTH / 2, 0.06); disc.rotation.y = -0.4;
   noHit(disc); vinylG.add(disc);
-  { const sn = rubySheen(VR, VR * 44 / 128, new THREE.Vector3(-0.35, 1, 0.6), 2.2); sn.rotation.x = -Math.PI / 2; sn.position.y = VTH / 2 + 0.002; disc.add(sn); }   /* v46: the real-record shine */
+  { const sn = rubySheen(VR, VR * 44 / 128); sn.rotation.x = -Math.PI / 2; sn.position.y = VTH / 2 + 0.002; disc.add(sn); }   /* v46: the real-record shine */
   hitBox(VR * 2 + DISC_X + 0.3, 0.3, VR * 2 + 0.4, DISC_X / 2, 0.06, 0, 'vinyl', vinylG);
   const stackBlob = blob(VR * 2 + DISC_X + 1, VR * 2 + 1, VX + DISC_X / 2, VZ, 0.55);
   window.__vinylBack = () => { board.visible = true; disc.visible = true; };   /* v45: back on the table once the page closes */
@@ -4075,7 +4077,7 @@ function sleeveViewer() {
   const discTex = side => { const c = document.createElement('canvas'); c.width = c.height = 512; drawRubyDisc(c.getContext('2d'), 512, 512, null, 0.9); const t = new THREE.CanvasTexture(c); t.center.set(0.5, 0.5); t.rotation = LABEL_TURN; artImg(side, im => { drawRubyDisc(c.getContext('2d'), 512, 512, im, 0.9); t.needsUpdate = true; }); return t; };
   const recMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.016, 72), [new THREE.MeshStandardMaterial({ color: 0xa8001a, roughness: 0.25, transparent: true, opacity: 0.9 }), new THREE.MeshStandardMaterial({ map: discTex('label-a'), roughness: 0.15, metalness: 0.05, transparent: true }), new THREE.MeshStandardMaterial({ map: discTex('label-b'), roughness: 0.15, metalness: 0.05, transparent: true })]);
   recMesh.rotation.x = Math.PI / 2;   /* label A faces the front */
-  [1, -1].forEach(sd => { const sn = rubySheen(0.96, 0.96 * 44 / 128, new THREE.Vector3(1, 0.85, 0.5), 1.3); sn.rotation.x = -sd * Math.PI / 2; sn.position.y = sd * 0.0085; recMesh.add(sn); });   /* v46: the real-record shine, on both sides */
+  [1, -1].forEach(sd => { const sn = rubySheen(0.96, 0.96 * 44 / 128, new THREE.Vector3(sheenDir().x, -sheenDir().z, sheenDir().y)); sn.rotation.x = -sd * Math.PI / 2; sn.position.y = sd * 0.0085; recMesh.add(sn); });   /* v46: the real-record shine, on both sides */
   const record = piece('record', recMesh);
   const PIECES = [jacket, insert, record], NAMES = { jacket: 'Album art', insert: 'Insert', record: 'Vinyl' };
   PIECES.forEach((p, i) => { p.ph = i * 2.1; });   /* each piece sways on its own beat */

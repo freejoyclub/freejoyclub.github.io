@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- LP1 (v61) -->
+<!-- LP1 (v62) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -2342,14 +2342,16 @@ function applyGlow(group, k, strength) {
   });
 }
 
-/* v46: the record's shine, like a real record: thin bright wedges of light along the grooves that get wider toward the edge and fade out toward the middle.
-   It is worked out in 3D from the light, the record and where you are looking from, so it slides around as the record or the view moves.
-   R = record radius, r0 = label radius (no shine on the label), dir = where the light comes from (world), I = brightness. */
+/* v50: the record's shine, tuned by Grant in the "Record shine test": a thin stripe of light along the grooves that starts partway out (the middle by the label stays plain)
+   and gets wider toward the edge. Worked out in 3D from the light, the record and where you are looking from, so it slides around as the record or the view moves.
+   R = record radius, r0 = label radius, dir = where the light comes from (world), I = brightness. SHEEN = Grant's chosen settings. */
+const SHEEN = { bright: 0.5, sharp: 281, widen: 4.7, start: 0.48, soft: 0.03, edgeFade: 0.02, grooves: 0.74, lightAz: -52, lightEl: 55 };
+function sheenDir() { const az = SHEEN.lightAz * Math.PI / 180, el = SHEEN.lightEl * Math.PI / 180; return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); }
 function rubySheen(R, r0, dir, I) {
-  const m = new THREE.Mesh(new THREE.RingGeometry(r0 * 1.04, R * 0.995, 96, 1), new THREE.ShaderMaterial({
-    uniforms: { uL: { value: new THREE.Vector3().copy(dir || new THREE.Vector3(-0.35, 1, 0.55)).normalize() }, uR: { value: R }, uIn: { value: r0 }, uI: { value: I == null ? 0.75 : I }, uC: { value: new THREE.Color(1, 0.86, 0.84) } },
-    vertexShader: 'varying vec3 vW; varying vec3 vT; varying vec2 vP; void main(){ vP = position.xy; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vT = normalize(mat3(modelMatrix) * vec3(-position.y, position.x, 0.0)); gl_Position = projectionMatrix * viewMatrix * w; }',
-    fragmentShader: 'uniform vec3 uL; uniform float uR; uniform float uIn; uniform float uI; uniform vec3 uC; varying vec3 vW; varying vec3 vT; varying vec2 vP; void main(){ vec3 V = normalize(cameraPosition - vW); vec3 H = normalize(uL + V); float th = dot(normalize(vT), H); float s = pow(max(0.0, 1.0 - th * th), 40.0); float r = length(vP); float f = smoothstep(uIn, uR, r); f = f * f * (0.55 + 0.45 * f); float g = 0.82 + 0.18 * sin(r / uR * 420.0); gl_FragColor = vec4(uC * s * f * g * uI, 1.0); }',
+  const m = new THREE.Mesh(new THREE.RingGeometry(r0 * 1.04, R * 0.998, 160, 8), new THREE.ShaderMaterial({
+    uniforms: { uL: { value: new THREE.Vector3().copy(dir || sheenDir()).normalize() }, uR: { value: R }, uI: { value: I == null ? SHEEN.bright : I }, uE: { value: SHEEN.sharp }, uW: { value: SHEEN.widen }, uS: { value: SHEEN.start }, uSoft: { value: SHEEN.soft }, uEF: { value: SHEEN.edgeFade }, uG: { value: SHEEN.grooves } },
+    vertexShader: 'varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vP = position.xy; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vT = normalize(mat3(modelMatrix) * vec3(-position.y, position.x, 0.0)); vN = normalize(mat3(modelMatrix) * vec3(0.0, 0.0, 1.0)); gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: 'uniform vec3 uL; uniform float uR; uniform float uI; uniform float uE; uniform float uW; uniform float uS; uniform float uSoft; uniform float uEF; uniform float uG; varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vec3 V = normalize(cameraPosition - vW); vec3 H = normalize(uL + V); float th = dot(normalize(vT), H); float hn = abs(dot(normalize(vN), H)); float tilt = smoothstep(0.1, 0.4, sqrt(max(0.0, 1.0 - hn * hn))); float r = length(vP) / uR; float t = clamp((r - uS) / max(0.001, 1.0 - uS), 0.0, 1.0); float e = uE / (1.0 + uW * t); float s = pow(max(0.0, 1.0 - th * th), e * 0.5) * tilt; float on = smoothstep(uS, uS + uSoft, r) * (1.0 - smoothstep(1.0 - uEF, 1.0, r)); float gr = 1.0 - uG * 0.5 + uG * 0.5 * sin(r * uR * 560.0); gl_FragColor = vec4(vec3(1.0, 0.9, 0.88) * s * on * gr * uI, 1.0); }',
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
   }));
   m.renderOrder = 3;
@@ -3333,7 +3335,7 @@ function makeDesk(el) {
   const vinSide = new THREE.MeshStandardMaterial({ color: 0xa8001a, roughness: 0.25, transparent: true, opacity: 0.9 });
   const vHid = new THREE.MeshBasicMaterial({ visible: false });   /* v42: the underside is not drawn, so you see through one layer of ruby, not two */
   vinylG.add(new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VT, 72), [vinSide, vCap, vHid]));
-  { const sn = rubySheen(VR, VR * 44 / 128, new THREE.Vector3(-0.35, 1, 0.6), 2.2); sn.rotation.x = -Math.PI / 2; sn.position.y = VT / 2 + 0.002; vinylG.add(sn); }   /* v46: the real-record shine */
+  { const sn = rubySheen(VR, VR * 44 / 128); sn.rotation.x = -Math.PI / 2; sn.position.y = VT / 2 + 0.002; vinylG.add(sn); }   /* v46: the real-record shine */
   hitBox(VR * 2, VT * 2, VR * 2, 0, 0, 0, 'vinyl', vinylG);
   let vSlide = 0;
   let wigList = null, wigLast = null;   /* hover wiggle: a quick damped yaw shake when the pointer lands on an item */
