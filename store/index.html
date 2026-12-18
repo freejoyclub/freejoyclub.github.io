@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v26) -->
+<!-- STORE (v27) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -979,7 +979,7 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 /* v44: the album viewer in the vinyl order sheet: as wide as the sheet, with a label under it and a back button */
 .sheet .prev.has-sleeve { display: block; }
 .sleeve-wrap { position: relative; width: 100%; }
-.sheet .prev canvas.sleeve3d { display: block; width: 100%; max-width: none; aspect-ratio: 16 / 11; touch-action: pan-y; } .sheet .prev canvas.sleeve3d.grabbing { cursor: grabbing !important; }
+.sheet .prev canvas.sleeve3d { display: block; width: 100%; max-width: none; aspect-ratio: 5 / 4; touch-action: pan-y; } .sheet .prev canvas.sleeve3d.grabbing { cursor: grabbing !important; }
 .sleeve-label { text-align: center; font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; margin-top: 2px; min-height: 1.3em; }
 .sleeve-back { position: absolute; left: 4px; top: 4px; font: inherit; font-size: 1rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
 .sleeve-back[hidden] { display: none; }
@@ -1043,8 +1043,15 @@ body { background-image: var(--grain), linear-gradient(45deg, #884a40, #64332b, 
 .fly-back { transform: rotateY(180deg); background-color: #f6f3ec; background-image: var(--grain); }
 .fly-disc { border-radius: 50%; display: grid; place-items: center; background: repeating-radial-gradient(circle, rgba(255,190,195,0.06) 0 1px, rgba(90,0,12,0.07) 1px 2.4px), radial-gradient(circle, rgba(196,0,20,0.9) 0 61%, rgba(120,0,16,0.95) 61.5% 62.5%, rgba(190,0,20,0.9) 63% 100%); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
 .fly-disc img { width: 34%; height: 34%; border-radius: 50%; object-fit: cover; }
+@media (max-aspect-ratio: 9/10) { dialog.whiteback { width: 100vw !important; height: calc(100vh - 80px); height: calc(100dvh - 80px); } }   /* v46: on a phone the white back keeps a soft gap top and bottom */
+.fly-disc.real { background: none; box-shadow: 0 0 0 1.5px rgba(150,0,18,0.85), 0 20px 50px rgba(0,0,0,0.5); }
+.fly-disc .fly-rec { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: transform 0.72s cubic-bezier(.2,1.1,.35,1); }
+.fly-wrap.slide .fly-disc .fly-rec { transition: transform 0.45s ease-in; }
+.fly-sheen { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;   /* v46: the classic record shine: two thin wedges of light, wider at the edge, gone toward the middle */
+  background: conic-gradient(from -28deg, rgba(255,230,230,0) 0deg, rgba(255,230,230,0.75) 9deg, rgba(255,230,230,0) 18deg, rgba(255,230,230,0) 180deg, rgba(255,230,230,0.55) 189deg, rgba(255,230,230,0) 198deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 36%, rgba(0,0,0,0.35) 55%, #000 98%, transparent 100%); mask: radial-gradient(circle, transparent 0 36%, rgba(0,0,0,0.35) 55%, #000 98%, transparent 100%); }
 /* the page on the white back of the record: fills the screen, dark text on white */
-dialog.whiteback { width: 100vw !important; height: 100vh; height: 100dvh; max-width: none !important; max-height: none !important; margin: 0 !important; border-radius: 0 !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
+dialog.whiteback { width: min(calc(100vw - 48px), calc(100vh - 48px)) !important; width: min(calc(100vw - 48px), calc(100dvh - 48px)) !important; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-width: none !important; max-height: none !important; margin: auto !important; border-radius: 18px !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
 dialog.whiteback::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: none; }
 dialog.whiteback .sheet { max-width: 720px; margin: 0 auto; padding-top: 40px; }
 dialog.whiteback .sheet .note, dialog.whiteback .sheet label, dialog.whiteback .optlabel { color: #3a2e27; opacity: 1; }
@@ -1339,6 +1346,19 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
 <script>
+/* v46: the record's shine, like a real record: thin bright wedges of light along the grooves that get wider toward the edge and fade out toward the middle.
+   It is worked out in 3D from the light, the record and where you are looking from, so it slides around as the record or the view moves.
+   R = record radius, r0 = label radius (no shine on the label), dir = where the light comes from (world), I = brightness. */
+function rubySheen(R, r0, dir, I) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(r0 * 1.04, R * 0.995, 96, 1), new THREE.ShaderMaterial({
+    uniforms: { uL: { value: new THREE.Vector3().copy(dir || new THREE.Vector3(-0.35, 1, 0.55)).normalize() }, uR: { value: R }, uIn: { value: r0 }, uI: { value: I == null ? 0.75 : I }, uC: { value: new THREE.Color(1, 0.86, 0.84) } },
+    vertexShader: 'varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vP = position.xy; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vT = normalize(mat3(modelMatrix) * vec3(-position.y, position.x, 0.0)); vN = normalize(mat3(modelMatrix) * vec3(0.0, 0.0, 1.0)); gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: 'uniform vec3 uL; uniform float uR; uniform float uIn; uniform float uI; uniform vec3 uC; varying vec3 vW; varying vec3 vT; varying vec3 vN; varying vec2 vP; void main(){ vec3 V = normalize(cameraPosition - vW); vec3 H = normalize(uL + V); float th = dot(normalize(vT), H); float hn = abs(dot(normalize(vN), H)); float tilt = smoothstep(0.12, 0.45, sqrt(max(0.0, 1.0 - hn * hn))); float s = pow(max(0.0, 1.0 - th * th), 22.0) * tilt; float r = length(vP); float f = smoothstep(uIn, uR, r); f = f * f * (0.55 + 0.45 * f); float g = 0.82 + 0.18 * sin(r / uR * 420.0); gl_FragColor = vec4(uC * s * f * g * uI, 1.0); }',
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+  }));
+  m.renderOrder = 3;
+  return m;
+}
 /* v45: tapping the record on the table: the cover and the record fly up off the table toward you and get big, the record slides back into the cover, the cover flips over to a plain white back,
    and that white back opens out to fill the screen and becomes the page (the album form on home, the product page on the store). Skipped (straight to the page) with "reduce motion" on. */
 function screenRectOf(obj, camera, canvasEl) {   /* where a 3D thing sits on the screen, as a box in page pixels */
@@ -1347,13 +1367,18 @@ function screenRectOf(obj, camera, canvasEl) {   /* where a 3D thing sits on the
   for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).project(camera); const x = r.left + (v.x + 1) / 2 * r.width, y = r.top + (1 - v.y) / 2 * r.height; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
+function whiteRect(W, H) {   /* v46: the white back's size and place on the screen: roughly square with a soft margin (sides on a computer, top and bottom on a phone). Matches dialog.whiteback in the CSS. */
+  if (W < H * 0.9) { const h = H - 80; return { x: 0, y: (H - h) / 2, w: W, h }; }
+  const h = H - 48, w = Math.min(W - 48, h); return { x: (W - w) / 2, y: 24, w, h };
+}
 function flyOpen(o) {   /* o: { face: picture on the cover as it lies on the table, label: the record's label picture, cover: rect, disc: rect, hide: [3D things to hide meanwhile], done: opens the page } */
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !o.cover) { o.done(); return; }
   (o.hide || []).forEach(m => { m.visible = false; });
   const W = innerWidth, H = innerHeight, S = Math.min(W * 0.78, H * 0.72, 720), cx = (W - S) / 2, cy = (H - S) / 2;
   const wrap = document.createElement('div'); wrap.className = 'fly-wrap';
-  const disc = document.createElement('div'); disc.className = 'fly-disc'; disc.innerHTML = `<img alt="" src="${o.label}">`;
+  const disc = document.createElement('div'); disc.className = 'fly-disc' + (o.discImg ? ' real' : ''); disc.innerHTML = o.discImg ? `<img class="fly-rec" alt="" src="${o.discImg}"><div class="fly-sheen"></div>` : `<img alt="" src="${o.label}">`;   /* v46: the same see-through ruby record as on the table (its own picture), with the same kind of shine */
+  const spin = deg => { const r = disc.querySelector('.fly-rec'); if (r) r.style.transform = `rotate(${deg}deg)`; return r ? '' : ` rotate(${deg}deg)`; };
   const card = document.createElement('div'); card.className = 'fly-card'; card.innerHTML = `<div class="fly-face" style="background-image:url('${o.face}')"></div><div class="fly-back"></div>`;
   wrap.appendChild(disc); wrap.appendChild(card); document.body.appendChild(wrap);
   const place = (el, r) => { el.style.left = r.x + 'px'; el.style.top = r.y + 'px'; el.style.width = r.w + 'px'; el.style.height = r.h + 'px'; };
@@ -1365,11 +1390,11 @@ function flyOpen(o) {   /* o: { face: picture on the cover as it lies on the tab
   const D = S * 0.94;
   requestAnimationFrame(() => {
     place(card, { x: cx, y: cy, w: S, h: S }); card.style.transform = 'rotateX(0deg)';   /* 1: up off the table and toward you */
-    place(disc, { x: cx + S * 0.5, y: cy + (S - D) / 2, w: D, h: D }); disc.style.transform = 'rotateX(0deg) rotate(200deg)';
+    place(disc, { x: cx + S * 0.5, y: cy + (S - D) / 2, w: D, h: D }); disc.style.transform = 'rotateX(0deg)' + spin(200);
   });
-  setTimeout(() => { wrap.classList.add('slide'); place(disc, { x: cx + (S - D) / 2, y: cy + (S - D) / 2, w: D, h: D }); disc.style.transform = 'rotate(320deg)'; }, 760);   /* 2: the record slides back into the cover */
+  setTimeout(() => { wrap.classList.add('slide'); place(disc, { x: cx + (S - D) / 2, y: cy + (S - D) / 2, w: D, h: D }); disc.style.transform = 'rotateX(0deg)' + spin(320); }, 760);   /* 2: the record slides back into the cover */
   setTimeout(() => { disc.style.opacity = '0'; wrap.classList.add('flip'); }, 1260);   /* 3: the cover flips over to its white back */
-  setTimeout(() => { wrap.classList.add('fill'); place(card, { x: 0, y: 0, w: W, h: H }); }, 1900);   /* 4: the white back opens out to fill the screen */
+  setTimeout(() => { wrap.classList.add('fill'); place(card, whiteRect(W, H)); }, 1900);   /* 4: the white back opens out into the page (v46: a soft margin all round, roughly square) */
   setTimeout(() => { o.done(); setTimeout(() => wrap.remove(), 60); }, 2340);   /* 5: it becomes the page */
 }
 // STORE (v20)
@@ -1394,7 +1419,7 @@ const CONFIG = {
   stlFolders: ['./', '/LP1/', '/images/'],  // where to look for the STL files, in order. './' = the same folder as this page
   bgImage: '/images/35-board-bg.webp',   // page background: the game board, blurred and half see-through (a small copy of the board; the full-size png is far too heavy for a background)
   floorPhoto: 'camcorder.jpg',   // the camcorder picture shown from the gift bag (a file in the bucket folder below)
-  tvImage: '/images/35-board.png?v=9',  // game board picture on the desk TV. The ?v=9 makes browsers fetch the newest copy: bump the number whenever you swap the file
+  tvImage: '/images/album/back-white.jpg',   // v46: the final game board (back cover) jpg (was 35-board.png)  // game board picture on the desk TV. The ?v=9 makes browsers fetch the newest copy: bump the number whenever you swap the file
   sfxFolder: '/sfx/',              // sound effects (coinflip, dice1, dice2, dice5, 1up, slide1) and the radio song (endless-jam-jgg-1.mp3)
   loreFolder: '/game/bucket/',     // the lore bucket: pictures that flash on the desk TV
   patreonUrl: '',                  // the Patreon link once it exists (the framed painting on the wall goes there). Empty = a "coming soon" popup.
@@ -1416,7 +1441,7 @@ const CONFIG = {
   tipGuitarFrac: 0.5,              // how much of that picture's width the guitar itself fills (the guitar is made 3/4 as long as the table)
   cdImage: '/images/cd.png',        // the CD lying on the table
   tipUrl: '',                      // the Venmo tip jar link (the guitar case under the table): empty shows a coming soon popup
-  coverImage: '/images/35-transp-board (1).PNG',   // the game art on the record covers (a small transparent copy of the board)
+  coverImage: '/images/album/front-red.jpg',   // v46: the final cover jpg (was a png of the board)   // the game art on the record covers (a small transparent copy of the board)
   posterImage: 'camcorder.jpg',    // the poster on the backdrop: a file in the bucket folder above
   prices: { vinyl: 33, poster: 9, shirt: 30 },   // PLACEHOLDER prices in dollars: set the real ones here
   shipItems: { vinyl: [6, 3], poster: [5, 2], shirt: [5, 2] },   // PLACEHOLDER continental US shipping: [first one, each additional]
@@ -2975,6 +3000,7 @@ function makeStore(el) {
   const DISC_X = 1.0;   /* the record slides out to the right of the stack */
   disc.position.set(DISC_X, VTH / 2, 0.06); disc.rotation.y = -0.4;
   noHit(disc); vinylG.add(disc);
+  { const sn = rubySheen(VR, VR * 44 / 128, new THREE.Vector3(-0.35, 1, 0.6), 2.2); sn.rotation.x = -Math.PI / 2; sn.position.y = VTH / 2 + 0.002; disc.add(sn); }   /* v46: the real-record shine */
   hitBox(VR * 2 + DISC_X + 0.3, 0.3, VR * 2 + 0.4, DISC_X / 2, 0.06, 0, 'vinyl', vinylG);
   const stackBlob = blob(VR * 2 + DISC_X + 1, VR * 2 + 1, VX + DISC_X / 2, VZ, 0.55);
   window.__vinylBack = () => { board.visible = true; disc.visible = true; };   /* v45: back on the table once the page closes */
@@ -3212,7 +3238,7 @@ function makeStore(el) {
   const billTex = new THREE.CanvasTexture(billCv); billTex.anisotropy = 4;
   const billPhoto = new Image();   /* the real picture of the bill replaces the drawn one when it loads (the drawn one stays if the file is missing) */
   billPhoto.onload = () => { billPhoto.ok = true; billCv.getContext('2d').drawImage(billPhoto, 0, 0, billCv.width, billCv.height); billTex.needsUpdate = true; };
-  const billFiles = ['/images/2-bill.jpg', '/images/2-bill.jpeg', '/images/2-bill.JPG', '/images/2-bill.png', '/images/2-bill.webp', '/images/2-Bill.jpg'];   /* the first one that exists wins */
+  const billFiles = ['/images/2-bill.jpg', '/images/2-bill.jpeg', '/images/2-bill.JPG', '/images/2-bill.jpg', '/images/2-bill.webp', '/images/2-Bill.jpg'];   /* the first one that exists wins */
   let billTry = 0;
   billPhoto.onerror = () => { if (++billTry < billFiles.length) billPhoto.src = billFiles[billTry]; };
   billPhoto.src = billFiles[0];
@@ -3439,7 +3465,7 @@ function makeStore(el) {
     if (tag === 'vinyl') {   /* v45: the top cover and the record fly up off the table, the record slides in, the cover flips to its white back and that becomes the product page */
       Sound.slide();
       const cv = v.renderer.domElement;
-      flyOpen({ face: artUrl(ALBUM_ART.white[0]), label: artUrl('label-a'), cover: screenRectOf(board, v.camera, cv), disc: screenRectOf(disc, v.camera, cv), hide: [board, disc],
+      flyOpen({ face: artUrl(ALBUM_ART.white[0]), label: artUrl('label-a'), discImg: (() => { try { return vinylTex.image.toDataURL(); } catch (x) { return ''; } })(), cover: screenRectOf(board, v.camera, cv), disc: screenRectOf(disc, v.camera, cv), hide: [board, disc],
         done: () => { dlg.classList.add('whiteback'); openSheet('vinyl'); } });
     }
     else if (tag === 'poster') { wig(posterG); Sound.slide(); later(() => openSheet('poster')); }
@@ -4007,9 +4033,9 @@ COVER.onload = () => { coverOk = true; if (cur && cur.item) drawItemPreview(cur)
 COVER.src = CONFIG.coverImage;
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath(); }
 /* ---------- v22: the album art (the final covers): each sleeve color has its own front and back (the back is the game board), plus the insert and the two record labels. Small jpgs in CONFIG.albumArt. ---------- */
-function drawRubyDisc(g, w, h, label) {   /* the see-through ruby record with the darker song gap rings and a round label picture (used on the table and in the sleeve viewer) */
+function drawRubyDisc(g, w, h, label, alpha) {   /* the see-through ruby record with the darker song gap rings and a round label picture (used on the table and in the sleeve viewer) */
   g.save(); g.clearRect(0, 0, w, h); g.scale(w / 256, h / 256);
-  g.fillStyle = 'rgba(196,0,20,0.7)'; g.fillRect(0, 0, 256, 256);   /* v45: a deeper, bolder ruby red, a little less see-through; the alpha (0.7) is how see-through it is */
+  g.fillStyle = 'rgba(196,0,20,' + (alpha || 0.7) + ')'; g.fillRect(0, 0, 256, 256);   /* v46: alpha = how solid (the viewer's record is a bit more solid, so it stays deep red over the light page) */ /* v45: a deeper, bolder ruby red, a little less see-through; the alpha (0.7) is how see-through it is */
   drawRubyGrooves(g, 128, 128, 1);
   g.save(); g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.clip();
   if (label) g.drawImage(label, 84, 84, 88, 88);
@@ -4023,6 +4049,7 @@ function drawRubyDisc(g, w, h, label) {   /* the see-through ruby record with th
    Tap a piece: it comes forward and gets big (the others step back small); drag it round to see both sides, or tap it to flip it. Tap one of the small ones to switch straight to it.
    "back" (or the empty space) shows all three again. Hovering does nothing. The label at the bottom says what you are looking at (front or back). */
 let SLEEVE = null;
+const LABEL_TURN = 80 * Math.PI / 180;   /* v46: the record's label is turned 80 degrees counterclockwise in the viewer */
 function sleeveViewer() {
   if (SLEEVE !== null) return SLEEVE;
   SLEEVE = false;
@@ -4030,7 +4057,7 @@ function sleeveViewer() {
   const wrap = document.createElement('div'); wrap.className = 'sleeve-wrap';
   const canvas = document.createElement('canvas'); canvas.className = 'sleeve3d'; wrap.appendChild(canvas);
   const label = document.createElement('div'); label.className = 'sleeve-label'; wrap.appendChild(label);
-  const hint = document.createElement('div'); hint.className = 'sleeve-hint'; hint.textContent = 'tap or drag to flip'; wrap.appendChild(hint);
+  const hint = document.createElement('div'); hint.className = 'sleeve-hint'; const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches; const HINTS = { closed: (COARSE ? 'tap' : 'click') + ' to open', focus: 'tap or drag to flip' };   /* v46: a hint on the closed sleeve too */ wrap.appendChild(hint);
   const tags = ['cover', 'insert', 'vinyl'].map(n => { const d = document.createElement('div'); d.className = 'sleeve-tag'; d.textContent = n; wrap.appendChild(d); return d; });   /* the little names under each piece */
   const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'sleeve-back'; backBtn.textContent = '\u2190 back'; backBtn.hidden = true; wrap.appendChild(backBtn);
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
@@ -4047,13 +4074,14 @@ function sleeveViewer() {
   const piece = (name, obj) => { const g = new THREE.Group(); g.add(obj); obj.userData.piece = name; scene.add(g); return { name, g, obj, p: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, v: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, t: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, spin: 0 }; };
   const jacket = piece('jacket', new THREE.Mesh(new THREE.BoxGeometry(2, 2, 0.05), [edge, edge, edge, edge, frontM, backM]));   /* (the edges and the spine take the sleeve color in show()) */
   const insert = piece('insert', new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.92, 0.006), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: tex('insert-front'), color: 0xe8e8e8, roughness: 0.75 }), new THREE.MeshStandardMaterial({ map: tex('insert-back'), color: 0xe8e8e8, roughness: 0.75 })]));
-  const discTex = side => { const c = document.createElement('canvas'); c.width = c.height = 512; drawRubyDisc(c.getContext('2d'), 512, 512, null); const t = new THREE.CanvasTexture(c); artImg(side, im => { drawRubyDisc(c.getContext('2d'), 512, 512, im); t.needsUpdate = true; }); return t; };
+  const discTex = side => { const c = document.createElement('canvas'); c.width = c.height = 512; drawRubyDisc(c.getContext('2d'), 512, 512, null, 0.9); const t = new THREE.CanvasTexture(c); t.center.set(0.5, 0.5); t.rotation = LABEL_TURN; artImg(side, im => { drawRubyDisc(c.getContext('2d'), 512, 512, im, 0.9); t.needsUpdate = true; }); return t; };
   const recMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.016, 72), [new THREE.MeshStandardMaterial({ color: 0xa8001a, roughness: 0.25, transparent: true, opacity: 0.9 }), new THREE.MeshStandardMaterial({ map: discTex('label-a'), roughness: 0.15, metalness: 0.05, transparent: true }), new THREE.MeshStandardMaterial({ map: discTex('label-b'), roughness: 0.15, metalness: 0.05, transparent: true })]);
   recMesh.rotation.x = Math.PI / 2;   /* label A faces the front */
+  [1, -1].forEach(sd => { const sn = rubySheen(0.96, 0.96 * 44 / 128, new THREE.Vector3(1, 0.85, 0.5), 1.3); sn.rotation.x = -sd * Math.PI / 2; sn.position.y = sd * 0.0085; recMesh.add(sn); });   /* v46: the real-record shine, on both sides */
   const record = piece('record', recMesh);
   const PIECES = [jacket, insert, record], NAMES = { jacket: 'Album art', insert: 'Insert', record: 'Vinyl' };
   PIECES.forEach((p, i) => { p.ph = i * 2.1; });   /* each piece sways on its own beat */
-  let mode = 'closed', focus = null, openAt = 0, t0 = 0, last = 0, raf = 0, color = '', drag = null;
+  let mode = 'closed', focus = null, openAt = 0, t0 = 0, last = 0, raf = 0, color = '', drag = null, spinA = 0, camZ = 0;   /* spinA: the closed sleeve's slow full turn; camZ: the camera eases in close for the lone sleeve and back out for all three */
   const setT = (pc, x, y, z, s, ry) => { const t = pc.t; t.x = x; t.y = y; t.z = z; t.s = s; if (ry != null) t.ry = ry; };
   const nearestFace = ry => Math.round(ry / Math.PI) * Math.PI;   /* (0 = front, PI = back, ...) */
   function layout() {
@@ -4064,7 +4092,7 @@ function sleeveViewer() {
     others.forEach((p, i) => setT(p, i ? 2.75 : -2.75, -0.95, -2.2, 0.5, nearestFace(p.t.ry)));
   }
   function setLabel() {
-    hint.classList.toggle('on', mode === 'focus');
+    hint.textContent = mode === 'closed' ? HINTS.closed : HINTS.focus; hint.classList.toggle('on', mode === 'focus' || mode === 'closed');
     if (mode !== 'focus') { label.textContent = ''; return; }
     const side = Math.cos(focus.p.ry) >= 0 ? 'front' : 'back';
     label.textContent = NAMES[focus.name] + ' \u2013 ' + side;
@@ -4072,6 +4100,7 @@ function sleeveViewer() {
   function expand() {
     if (mode !== 'closed') return;
     mode = 'open'; openAt = performance.now();
+    const a = ((spinA % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2); jacket.p.ry = a > Math.PI ? a - Math.PI * 2 : a; spinA = 0;   /* (it comes out of its spin facing front) */
     [insert, record].forEach(p => { p.g.visible = false; Object.assign(p.p, { x: jacket.p.x, y: jacket.p.y, z: -0.03, s: 1, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
     setT(jacket, -2.25, 0, 0, 1, 0); jacket.t.ry = 0;
     setT(insert, jacket.p.x, 0, -0.03, 1, 0); setT(record, jacket.p.x, 0, -0.03, 1.02, 0);
@@ -4085,9 +4114,15 @@ function sleeveViewer() {
   const fit = () => {
     const w = canvas.clientWidth || 360, h = canvas.clientHeight || 250;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    const halfW = 3.45, halfH = 1.95, tv = Math.tan(camera.fov * Math.PI / 360);   /* keep the widest layout (all three side by side) and the biggest piece inside the picture */
-    camera.position.set(0, 0.1, Math.max(halfH / tv, halfW / (tv * camera.aspect)) + 0.7); camera.lookAt(0, 0, 0);
-    camera.updateProjectionMatrix();
+    camera.updateProjectionMatrix(); place(true);
+  };
+  const camFor = () => {   /* v46: how far back the camera sits: close in for the lone sleeve (so it fills the space), further for all three side by side */
+    const tv = Math.tan(camera.fov * Math.PI / 360);
+    if (mode === 'closed') { const hw = 1.55 * 1.12; return Math.max(hw / tv, hw / (tv * camera.aspect)) + 0.25; }
+    const halfW = 3.45, halfH = 1.95;
+    return Math.max(halfH / tv, halfW / (tv * camera.aspect)) + 0.3;
+  };
+  const place = now => { const z = camFor(); camZ = now || !camZ ? z : camZ + (z - camZ) * 0.08; camera.position.set(0, 0.1, camZ); camera.lookAt(0, 0, 0);
   };
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const pickAt = e => { const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(PIECES.filter(p => p.g.visible).map(p => p.obj), false)[0]; return hit ? PIECES.find(p => p.obj === hit.object) : null; };
@@ -4100,10 +4135,11 @@ function sleeveViewer() {
     raf = requestAnimationFrame(loop);
     if (!dlg.open) { t0 = t; last = t; return; }   /* (waits, without drawing, until the sheet is showing; the 5 seconds start then) */
     const dt = Math.min(3, (t - (last || t)) / 16.67) || 1; last = t;
-    if (mode === 'closed' && !REDUCE && t - t0 > 5000) expand();   /* opens up on its own after 5 seconds */
+    if (mode === 'closed' && !REDUCE) spinA += dt * 0.012;   /* v46: the lone sleeve turns all the way round, slowly, until you open it */
+    place(false);
     PIECES.forEach(pc => {
       spring(pc, dt);
-      const sway = (mode === 'closed' && pc === jacket) || (mode !== 'closed' && pc !== focus && pc.g.visible) ? Math.sin(t / 1100 + pc.ph) * 0.12 : 0;   /* each piece sways a few degrees back and forth (not the one you are turning) */
+      const sway = mode === 'closed' ? (pc === jacket ? spinA : 0) : (pc.g.visible && !(drag && drag.p === pc) ? Math.sin(t / 1300 + pc.ph) * 0.3 : 0);   /* v46: open, every piece sways clearly back and forth, the big one too (not while you are turning it); closed, the sleeve spins */
       pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s)); pc.g.rotation.y = pc.p.ry + sway;
     });
     if (mode === 'focus') setLabel();
@@ -4140,7 +4176,7 @@ function sleeveViewer() {
         const sm = sleeveMats(c, 2 / 0.05, true); jacket.obj.material = [sm.edge, sm.spine, sm.edge, sm.edge, frontM, backM];   /* v45: the edges in the sleeve's color, titles on the spine */
       }
       if (fresh) {
-        mode = 'closed'; focus = null; t0 = performance.now(); backBtn.hidden = true;
+        mode = 'closed'; focus = null; t0 = performance.now(); backBtn.hidden = true; spinA = 0; camZ = 0;
         PIECES.forEach(p => { Object.assign(p.p, { x: 0, y: 0, z: 0, s: 1.55, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
         insert.g.visible = record.g.visible = false; layout(); setLabel();
       }
