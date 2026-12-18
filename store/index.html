@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v20) -->
+<!-- STORE (v22) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -971,6 +971,7 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 }
 .sheet .prev { display: flex; justify-content: center; margin: 4px 0 10px; }
 .sheet .prev canvas { width: 100%; max-width: 360px; height: auto; }
+.sheet .prev canvas.sleeve3d { aspect-ratio: 36 / 25; cursor: grab; touch-action: pan-y; } .sheet .prev canvas.sleeve3d.grabbing { cursor: grabbing; }   /* v22 */
 .sheet .prev img { max-width: 100%; max-height: 240px; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
 .sw.color { width: 40px; height: 40px; }
 .sheet .note.cname { margin: 4px 0 0; }
@@ -1295,6 +1296,8 @@ const CONFIG = {
   streamLogos: { spotify: ['/images/logo-spotify.svg', '/images/spotify.svg', '/images/logo-spotify.png'], apple: ['/images/logo-apple-music.svg', '/images/apple-music.svg', '/images/apple.svg', '/images/logo-apple-music.png'], youtube: ['/images/logo-youtube.svg', '/images/youtube.svg', '/images/logo-youtube.png'] },   // logo pictures for the TV buttons (any shape, transparent background is best). Missing = the name is written instead.
   howImage: '/images/rulebook.png',   // the how-to sheet lying under the table (tap it for the How to Play pictures)
   vinylUrl: '',                    // (not used on the store page)
+  albumArt: '/images/album/',      // v22: the album art jpgs (front-*, back-*, insert-front/back, label-a/b). Which front and back go with which sleeve color: ALBUM_ART below the colors.
+  tableWood: '/images/wood-table.jpg',   // v21: the wood picture on the table top, darkened to match the stage (empty = the old drawn grain)
   tipImage: '/images/guitarmoney.png',   // the guitar case with money, lying under the table
   tipGuitarFrac: 0.5,              // how much of that picture's width the guitar itself fills (the guitar is made 3/4 as long as the table)
   cdImage: '/images/cd.png',        // the CD lying on the table
@@ -1382,6 +1385,15 @@ const ALBUM_COLORS = [
   { id: 'teal',    name: 'Dark teal', hex: '#13737A' },
   { id: 'sand',    name: 'Tan',    hex: '#D5B38E' }
 ];
+const ALBUM_ART = { white: ['front-red', 'back-white'], oxblood: ['front-burgundy', 'back-maroon'], forest: ['front-forest', 'back-forest'], teal: ['front-teal', 'back-teal'], sand: ['front-peach', 'back-tan'] };   /* sleeve color id: [front, back] file names */
+const artUrl = n => CONFIG.albumArt + n + '.jpg';
+const ART_IMG = {};
+function artImg(n, cb) {   /* one shared Image per file; cb runs once it has loaded (right away if it already has) */
+  let a = ART_IMG[n];
+  if (!a) { a = ART_IMG[n] = { im: new Image(), ok: false, cbs: [] }; a.im.onload = () => { a.ok = true; a.cbs.splice(0).forEach(f => f(a.im)); }; a.im.src = artUrl(n); }
+  if (a.ok) { if (cb) cb(a.im); } else if (cb) a.cbs.push(cb);
+  return a.ok ? a.im : null;
+}
 const SHIRT_COLORS = [
   { id: 'white', name: 'White', hex: '#EFEDE6', ink: '#111111', design: 'camcorder', print: 'camcorder print' },
   { id: 'black', name: 'Black', hex: '#141414', ink: '#FFFFFF', design: 'crew', print: 'game pieces print' }
@@ -2592,7 +2604,9 @@ function makeStore(el) {
       for (let x = 0; x <= 512; x += 64) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 3 + (Math.random() - 0.5) * 2);
       g.stroke();
     }
-    return new THREE.CanvasTexture(c);
+    const t = new THREE.CanvasTexture(c);   /* v21: the drawn grain shows only until the real wood picture loads */
+    if (CONFIG.tableWood) new THREE.ImageLoader().load(CONFIG.tableWood, img => { t.image = img; t.anisotropy = 4; t.needsUpdate = true; tableWoodM.color.setHex(0x4a3a30); }, undefined, () => {});   /* the picture is lighter wood, so it is tinted dark here */
+    return t;
   })();
   const woodSide = std(0x120a06, 0.8), legWood = std(0x1a100a, 0.75);
   const TW = 7.8, TD = 4.4, TZ = 0.9, FLOOR = -2.2, VT = 0.04;   /* table top is at y = 0 (tall legs, so the guitar case fits under it) */
@@ -2601,7 +2615,8 @@ function makeStore(el) {
     for (let i = 0; i < P.count; i++) { uv[i * 2] = P.getX(i) / TW + 0.5; uv[i * 2 + 1] = P.getY(i) / TD + 0.5; }
     tableGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     tableGeo.rotateX(-Math.PI / 2); }
-  const tableTop = new THREE.Mesh(tableGeo, [new THREE.MeshStandardMaterial({ map: wood, roughness: 0.75 }), woodSide]);
+  const tableWoodM = new THREE.MeshStandardMaterial({ map: wood, roughness: 0.75 });
+  const tableTop = new THREE.Mesh(tableGeo, [tableWoodM, woodSide]);
   tableTop.position.set(0, -0.08, TZ);
   tableTop.userData.tag = 'block';
   stage.add(tableTop); hits.push(tableTop);
@@ -2768,7 +2783,7 @@ function makeStore(el) {
     shirts.push(grp);
   });
 
-  /* ---------- the vinyl: the game board is the front cover of the top (white) sleeve; the other colored sleeves are stacked askew under it and the cream record sticks out from under the stack ---------- */
+  /* ---------- the vinyl: the game board is the front cover of the top (white) sleeve; the other colored sleeves are stacked askew under it and the ruby red record (v21, was cream) sticks out from under the stack ---------- */
   const VR = 1.05, VX = -0.72, VZ = TZ + 0.1, BROT = 0.05;
   const SLT = 0.02, VTH = 0.02, BT = 0.025;   /* sleeve, record and top sleeve thickness */
   const NCOL = ALBUM_COLORS.length - 1;   /* the colored sleeves under the white one */
@@ -2780,23 +2795,14 @@ function makeStore(el) {
   const board = new THREE.Mesh(new THREE.BoxGeometry(VR * 2, BT, VR * 2), [boardWhite, boardWhite, boardTop, boardWhite, boardWhite, boardWhite]);
   board.position.set(0.02, VTH + NCOL * SLT + BT / 2, 0.01); board.rotation.y = BROT;
   noHit(board); vinylG.add(board);
-  const tvImgP = new Promise(res => new THREE.TextureLoader().load(CONFIG.tvImage, tex => {
+  const tvImgP = new Promise(res => new THREE.TextureLoader().load(artUrl(ALBUM_ART.white[0]), tex => {   /* v22: the top (white) sleeve shows its real front cover (was the game board) */
     const bt = tex.clone(); bt.needsUpdate = true; bt.anisotropy = 4;
     boardTop.map = bt; boardTop.color.setHex(0xe0e0e0); boardTop.needsUpdate = true; res();
   }, undefined, () => res()));
-  const vinylTex = mkTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#e6d6a6'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(90,60,30,0.10)'; g.lineWidth = 1;
-    for (let r = 50; r < 126; r += 3) { g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); }
-    g.strokeStyle = 'rgba(82,42,20,0.17)'; g.lineWidth = 1.8;   /* the gaps between songs: subtle rings */
-    [[57, 1.6], [72, 2.2], [81, 1.5], [99, 2.0], [113, 1.7]].forEach(q => { g.lineWidth = q[1]; g.beginPath(); g.arc(128, 128, q[0], 0, Math.PI * 2); g.stroke(); });   /* a few uneven gaps, like real songs */
-    g.fillStyle = '#c8442a'; g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#f6ecd0'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center';
-    g.fillText('FEARJOY', 128, 112); g.fillText('THE GAME', 128, 156);
-    g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(128, 128, 5, 0, Math.PI * 2); g.fill();
-  });
-  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xc4c4c4, roughness: 0.35, metalness: 0.1 });
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VTH, 72), [std(0xb8a878, 0.5), vCap, vCap]);
+  const vinylTex = mkTex(512, 512, (g, w, h) => drawRubyDisc(g, w, h, null));   /* v22: see-through ruby red, with the real label A once it loads */
+  artImg('label-a', im => { drawRubyDisc(vinylTex.image.getContext('2d'), 512, 512, im); vinylTex.needsUpdate = true; });
+  const vCap = new THREE.MeshStandardMaterial({ map: vinylTex, color: 0xe0e0e0, roughness: 0.15, metalness: 0.05, transparent: true });
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(VR, VR, VTH, 72), [new THREE.MeshStandardMaterial({ color: 0x8a0a1c, roughness: 0.25, transparent: true, opacity: 0.85 }), vCap, new THREE.MeshBasicMaterial({ visible: false })]);   /* the underside is not drawn, so you see through one layer of ruby */
   const DISC_X = 1.0;   /* the record slides out to the right of the stack */
   disc.position.set(DISC_X, VTH / 2, 0.06); disc.rotation.y = -0.4;
   noHit(disc); vinylG.add(disc);
@@ -2984,7 +2990,8 @@ function makeStore(el) {
   const coverImg = new Image(); let coverOk = false;
   const drawCover = (g, w, h, c) => {
     g.fillStyle = c.hex; g.fillRect(0, 0, w, h);
-    if (coverOk) g.drawImage(coverImg, 0, 0, w, h);
+    const fr = artImg((ALBUM_ART[c.id] || ALBUM_ART.white)[0]);   /* v22: each sleeve shows its own real front cover */
+    if (fr) g.drawImage(fr, 0, 0, w, h); else if (coverOk) g.drawImage(coverImg, 0, 0, w, h);
     g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
   };
   const stackSheets = [];
@@ -2997,6 +3004,7 @@ function makeStore(el) {
     sheet.position.set(sk[1], VTH + SLT * (i + 0.5), sk[2]); sheet.rotation.y = sk[0]; sheet.userData.r0 = sk[0]; sheet.userData.tex = tex; sheet.userData.c = c;
     noHit(sheet); vinylG.add(sheet); stackSheets.push(sheet);
   });
+  stackSheets.forEach(m => artImg((ALBUM_ART[m.userData.c.id] || ALBUM_ART.white)[0], () => { drawCover(m.userData.tex.image.getContext('2d'), 512, 512, m.userData.c); m.userData.tex.needsUpdate = true; }));
   coverImg.onload = () => { coverOk = true; stackSheets.forEach(m => { drawCover(m.userData.tex.image.getContext('2d'), 512, 512, m.userData.c); m.userData.tex.needsUpdate = true; }); };
   const coverP = new Promise(res => { coverImg.addEventListener('load', () => res()); coverImg.addEventListener('error', () => res()); });
   coverImg.src = CONFIG.coverImage;
@@ -3793,7 +3801,7 @@ $('#shipOpts').addEventListener('click', e => {
 function orderText(p) {
   const st = S[p.id], c = calc(p), sh = shipPick();
   const lines = [`STORE ORDER: ${p.name}`];
-  if (p.kind === 'vinyl') lines.push(`Sleeve color: ${ALBUM_COLORS[st.color].name} (record is cream; any sleeve color, same price)`, `Quantity: ${c.qty}`);
+  if (p.kind === 'vinyl') lines.push(`Sleeve color: ${ALBUM_COLORS[st.color].name} (record is ruby red; any sleeve color, same price)`, `Quantity: ${c.qty}`);
   if (p.kind === 'shirt') lines.push(`Color: ${SHIRT_COLORS[st.color].name}`, `Size: ${st.size}`, `Quantity: ${c.qty}`);
   if (p.kind === 'poster') lines.push(`Quantity: ${c.qty}`);
   if (p.type === 'kit') lines.push(`Die color: ${(DIE_COLORS.find(x => x.id === st.die) || {}).name}`, `Kits: ${c.qty}`);
@@ -3811,21 +3819,95 @@ const COVER = new Image(); let coverOk = false;
 COVER.onload = () => { coverOk = true; if (cur && cur.item) drawItemPreview(cur); };
 COVER.src = CONFIG.coverImage;
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r); g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h); g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r); g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath(); }
-function drawVinylPrev(g, W, H, c) {   /* the sleeve is the chosen color; the record sliding out of it is always cream */
-  const sz = 214, sx = 22, sy = (H - sz) / 2, cx = sx + sz * 0.96, cy = H / 2, R = 104, CREAM = '#EFE3C4';
+/* ---------- v22: the album art (the final covers): each sleeve color has its own front and back (the back is the game board), plus the insert and the two record labels. Small jpgs in CONFIG.albumArt. ---------- */
+function drawRubyDisc(g, w, h, label) {   /* the see-through ruby record with the darker song gap rings and a round label picture (used on the table and in the sleeve viewer) */
+  g.save(); g.clearRect(0, 0, w, h); g.scale(w / 256, h / 256);
+  g.fillStyle = 'rgba(150,0,24,0.42)'; g.fillRect(0, 0, 256, 256);   /* the alpha (0.42) is how see-through it is */
+  g.strokeStyle = 'rgba(255,140,150,0.06)'; g.lineWidth = 1;
+  for (let r = 50; r < 126; r += 3) { g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); }
+  g.strokeStyle = 'rgba(60,0,8,0.55)';
+  [[57, 1.6], [72, 2.2], [81, 1.5], [99, 2.0], [113, 1.7]].forEach(q => { g.lineWidth = q[1]; g.beginPath(); g.arc(128, 128, q[0], 0, Math.PI * 2); g.stroke(); });
+  g.save(); g.beginPath(); g.arc(128, 128, 44, 0, Math.PI * 2); g.clip();
+  if (label) g.drawImage(label, 84, 84, 88, 88);
+  else { g.fillStyle = '#c8442a'; g.fillRect(84, 84, 88, 88); g.fillStyle = '#f6ecd0'; g.font = 'bold 11px sans-serif'; g.textAlign = 'center'; g.fillText('FEARJOY', 128, 112); g.fillText('THE GAME', 128, 156); }
+  g.restore();
+  g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(128, 128, 4, 0, Math.PI * 2); g.fill();   /* the spindle hole */
+  g.restore();
+}
+/* the order sheet's turnable sleeve: the chosen color's front and back, the ruby record sliding out of the right side (label A on the front, B on the back) and the insert poking up out of the top. Drag to turn it, tap to flip it over. */
+let SLEEVE = null;
+function sleeveViewer() {
+  if (SLEEVE !== null) return SLEEVE;
+  SLEEVE = false;
+  if (!HAVE_GL) return false;
+  const canvas = document.createElement('canvas'); canvas.className = 'sleeve3d';
+  let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  canvas.addEventListener('webglcontextlost', ev => ev.preventDefault(), false);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 360 / 250, 0.1, 50);
+  camera.position.set(0, 0.2, 5.5); camera.lookAt(0, 0.05, 0);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6b4a42, 0.95));
+  const key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(2, 3, 5); scene.add(key);
+  const back = new THREE.DirectionalLight(0xffffff, 0.6); back.position.set(-2, 2, -5); scene.add(back);
+  const spin = new THREE.Group(); spin.position.x = -0.3; scene.add(spin);
+  const tex = n => { const t = new THREE.Texture(); t.anisotropy = 4; artImg(n, im => { t.image = im; t.needsUpdate = true; }); return t; };
+  const edge = new THREE.MeshStandardMaterial({ color: 0xf0ece2, roughness: 0.8 });
+  const frontM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), backM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 });
+  const S2 = 2.0, D = 0.05;
+  spin.add(new THREE.Mesh(new THREE.BoxGeometry(S2, S2, D), [edge, edge, edge, edge, frontM, backM]));
+  const discTex = side => { const c = document.createElement('canvas'); c.width = c.height = 512; drawRubyDisc(c.getContext('2d'), 512, 512, null); const t = new THREE.CanvasTexture(c); artImg(side, im => { drawRubyDisc(c.getContext('2d'), 512, 512, im); t.needsUpdate = true; }); return t; };
+  const capA = new THREE.MeshStandardMaterial({ map: discTex('label-a'), roughness: 0.15, metalness: 0.05, transparent: true }), capB = new THREE.MeshStandardMaterial({ map: discTex('label-b'), roughness: 0.15, metalness: 0.05, transparent: true });
+  const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.016, 64), [new THREE.MeshStandardMaterial({ color: 0x8a0a1c, roughness: 0.25, transparent: true, opacity: 0.85 }), capA, capB]);
+  rec.rotation.x = Math.PI / 2; rec.position.set(0.85, 0, 0.004); spin.add(rec);   /* (turned so label A faces the front) */
+  const ins = new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.92, 0.004), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: tex('insert-front'), roughness: 0.7 }), new THREE.MeshStandardMaterial({ map: tex('insert-back'), roughness: 0.7 })]);
+  ins.position.set(-0.04, 0.42, -0.014); spin.add(ins);
+  let color = '', rotY = -0.35, vel = 0, drag = null, target = null, last = 0, raf = 0, moved = 0;
+  const fit = () => { const w = canvas.clientWidth || 360, h = canvas.clientHeight || 250; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const loop = t => {
+    if (!canvas.isConnected || !dlg.open) { raf = 0; return; }
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(3, (t - (last || t)) / 16.67) || 1; last = t;
+    if (!drag) {
+      if (target != null) { rotY += (target - rotY) * Math.min(1, 0.12 * dt); if (Math.abs(target - rotY) < 0.002) target = null; }
+      else { rotY += vel * dt; vel *= Math.pow(0.93, dt); if (Math.abs(vel) < 0.003) rotY += (REDUCE ? 0.001 : 0.004) * dt; }
+    }
+    spin.rotation.y = rotY; spin.rotation.x = 0.08;
+    if (canvas.width !== Math.round((canvas.clientWidth || 360) * renderer.getPixelRatio())) fit();
+    renderer.render(scene, camera);
+  };
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, t: performance.now() }; moved = 0; vel = 0; target = null; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} canvas.classList.add('grabbing'); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; moved += Math.abs(dx); rotY += dx * 0.012; vel = dx * 0.012 * 0.6; drag.x = e.clientX; });
+  const up = () => { if (!drag) return; drag = null; canvas.classList.remove('grabbing'); if (moved < 6) { const k = Math.round((rotY - Math.PI / 2) / Math.PI); target = (k + 1) * Math.PI - 0.35; vel = 0; } };   /* a tap flips it to the other side */
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  SLEEVE = {
+    canvas,
+    show(host, c) {   /* put the viewer in the sheet and dress the sleeve in color c */
+      if (canvas.parentNode !== host) host.appendChild(canvas);
+      if (color !== c.id) { color = c.id; const art = ALBUM_ART[c.id] || ALBUM_ART.white; frontM.map = tex(art[0]); backM.map = tex(art[1]); frontM.needsUpdate = backM.needsUpdate = true; }
+      fit(); if (!raf) { last = 0; raf = requestAnimationFrame(loop); }
+    }
+  };
+  return SLEEVE;
+}
+function drawVinylPrev(g, W, H, c) {   /* the sleeve is the chosen color; the record sliding out of it is always see-through ruby red (v21, was cream) */
+  const sz = 214, sx = 22, sy = (H - sz) / 2, cx = sx + sz * 0.96, cy = H / 2, R = 104;
   const gr = g.createRadialGradient(cx - 20, cy - 24, 6, cx, cy, R);
-  gr.addColorStop(0, shadeHex(CREAM, 0.1)); gr.addColorStop(1, shadeHex(CREAM, -0.12));
+  gr.addColorStop(0, 'rgba(214,40,64,0.82)'); gr.addColorStop(1, 'rgba(120,0,22,0.82)');
   g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();   /* the disc */
-  g.strokeStyle = 'rgba(80,50,20,0.14)'; g.lineWidth = 1;
+  g.strokeStyle = 'rgba(255,140,150,0.12)'; g.lineWidth = 1;
   for (let r = 44; r < R - 4; r += 4) { g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke(); }
+  g.strokeStyle = 'rgba(60,0,8,0.5)'; [[49, 1.6], [62, 2.1], [70, 1.5], [85, 2], [97, 1.7]].forEach(q => { g.lineWidth = q[1]; g.beginPath(); g.arc(cx, cy, q[0], 0, Math.PI * 2); g.stroke(); });   /* the gaps between songs: darker ruby rings */
   g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R - 2, -1.2, -0.7); g.closePath(); g.fill();   /* a shine */
   g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+  const lab = artImg('label-a', () => { if (cur && cur.item) drawItemPreview(cur); listDraw(); });   /* v22: the real label A once it loads */
+  if (lab) { g.save(); g.beginPath(); g.arc(cx, cy, 36, 0, Math.PI * 2); g.clip(); g.drawImage(lab, cx - 36, cy - 36, 72, 72); g.restore(); } else {
   g.fillStyle = '#43061F'; g.beginPath(); g.arc(cx, cy, 36, 0, Math.PI * 2); g.fill();   /* the label */
-  g.fillStyle = '#D5B38E'; g.font = "11px 'KCStrikerSans', sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FEARJOY', cx, cy - 8); g.fillText('THE GAME', cx, cy + 9);
+  g.fillStyle = '#D5B38E'; g.font = "11px 'KCStrikerSans', sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FEARJOY', cx, cy - 8); g.fillText('THE GAME', cx, cy + 9); }
   g.fillStyle = 'rgba(0,0,0,0.7)'; g.beginPath(); g.arc(cx, cy, 4, 0, Math.PI * 2); g.fill();
   g.save(); g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 14; g.shadowOffsetX = 4;   /* the sleeve */
   g.fillStyle = c.hex; g.fillRect(sx, sy, sz, sz); g.restore();
-  if (coverOk) g.drawImage(COVER, sx, sy, sz, sz);
+  const fr = artImg((ALBUM_ART[c.id] || ALBUM_ART.white)[0], () => { if (cur && cur.item) drawItemPreview(cur); listDraw(); });   /* v22: the real front cover of this color */
+  if (fr) g.drawImage(fr, sx, sy, sz, sz); else if (coverOk) g.drawImage(COVER, sx, sy, sz, sz);
   g.strokeStyle = 'rgba(0,0,0,0.3)'; g.lineWidth = 3; g.strokeRect(sx + 1.5, sy + 1.5, sz - 3, sz - 3);
 }
 function drawShirtPrev(g, W, H, c) {
@@ -3843,7 +3925,11 @@ function drawItemPreview(p) {
   const cv = $('#itemPrev'); if (!cv) return;
   const g = cv.getContext('2d'), st = S[p.id];
   g.clearRect(0, 0, cv.width, cv.height);
-  if (p.kind === 'vinyl') drawVinylPrev(g, cv.width, cv.height, ALBUM_COLORS[st.color]);
+  if (p.kind === 'vinyl') {
+    const sv = sleeveViewer();   /* v22: a sleeve you can turn over (front, back, record and insert); the flat drawing stays as the fallback */
+    if (sv) { cv.style.display = 'none'; sv.show(cv.parentNode, ALBUM_COLORS[st.color]); return; }
+    drawVinylPrev(g, cv.width, cv.height, ALBUM_COLORS[st.color]);
+  }
   else if (p.kind === 'shirt') drawShirtPrev(g, cv.width, cv.height, SHIRT_COLORS[st.color]);
 }
 if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("38px 'KCStrikerSans'"), document.fonts.load("15px 'KCPelletierTyped'")]).then(() => { if (cur && cur.item) drawItemPreview(cur); }).catch(() => {});
@@ -3855,7 +3941,7 @@ function updateSheet() {
     drawItemPreview(p);
     $$('[data-opt]').forEach(b => { const [pid, k, val] = b.dataset.opt.split(':'); b.classList.toggle('sel', String(S[pid][k]) === val); });
     const sn = $('#shirtNote'); if (sn) { const sc = SHIRT_COLORS[st.color]; sn.innerHTML = '<span class="cline">' + esc(sc.name) + '</span><span class="cfound">' + esc(sc.print.charAt(0).toUpperCase() + sc.print.slice(1)) + '</span>'; }
-    const nt = $('#itemNote'); if (nt) nt.innerHTML = '<span class="cline">Sleeve color: ' + esc(ALBUM_COLORS[st.color].name) + '</span><span class="cfound">12" vinyl record.<br>Limited Fearjoy Founders Edition.<br>Only 20 of each color will be printed.</span>';
+    const nt = $('#itemNote'); if (nt) nt.innerHTML = '<span class="cline">Sleeve color: ' + esc(ALBUM_COLORS[st.color].name) + '</span><span class="cfound">12" vinyl record.<br>Limited Fearjoy Founders Edition.<br>Only 20 of each color will be printed.<br>Ruby red record, game board on the back.</span>' + (SLEEVE ? '<span class="cfound" style="opacity:0.7">(drag the sleeve to turn it, tap to flip it over)</span>' : '');
   }
   const qn = $('#qtyNum'); if (qn) qn.textContent = st.qty;
   renderShip();
