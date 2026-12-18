@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v36) -->
+<!-- STORE (v37) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -1044,9 +1044,11 @@ dialog.whiteback .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0
 @media (min-width: 701px) { #orderDlg { width: min(92vw, 640px); } }   /* v44: a roomier product popup on computers (phones keep the full-width sheet) */
 .sheet .prev img { max-width: 100%; max-height: 240px; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
 .sw.color { width: 40px; height: 40px; }
+.vbtn.vmini { width: auto; margin: 0 0 0 auto; align-self: center; padding: 10px 22px; font-size: 1rem; white-space: nowrap; }   /* v55: + cart beside the sleeve colors */
+@media (max-width: 520px) { .sheet .swatches .sw.color { width: 34px; height: 34px; } .sheet .swatches { gap: 6px; } .vbtn.vmini { padding: 8px 14px; font-size: 0.9rem; } }
 .sheet .note.cname { margin: 4px 0 0; }
 .vd-lead { font-weight: 800; font-size: 1.08rem; line-height: 1.35; margin: 8px 0 6px; }   /* v54: the vinyl description */
-.vd-list { margin: 0; padding-left: 20px; line-height: 1.45; } .vd-list li { margin: 2px 0; } .vd-list ul { padding-left: 18px; margin: 2px 0; }
+.vd-list { margin: 0; padding-left: 20px; line-height: 1.45; list-style: disc; } .vd-list li { margin: 2px 0; } .vd-list ul { list-style: disc; padding-left: 22px; margin: 4px 0; } .vd-list ul ul { padding-left: 26px; }   /* v55: round bullets at every level, each level indented further */
 .vd-ins summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; } .vd-ins summary::-webkit-details-marker { display: none; }
 .vd-ins summary::after { content: '\25B8'; font-size: 0.85em; opacity: 0.7; transition: transform 0.25s; } .vd-ins[open] summary::after { transform: rotate(90deg); }
 .vd-down { color: inherit !important; text-decoration: underline; text-underline-offset: 3px; }
@@ -4160,7 +4162,7 @@ function sheetOptionsHTML(p) {
   const st = S[p.id];
   if (p.kind === 'vinyl') {
     return `<div class="prev"><canvas id="itemPrev" width="360" height="250"></canvas></div>
-      <div class="swatches" role="group" aria-label="Sleeve color">${ALBUM_COLORS.map((c, i) => `<button type="button" class="sw color" data-opt="vinyl:color:${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')}</div>
+      <div class="swatches" role="group" aria-label="Sleeve color">${ALBUM_COLORS.map((c, i) => `<button type="button" class="sw color" data-opt="vinyl:color:${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')}<button type="button" class="vbtn vmini" data-vmini>+ cart</button></div>
       <p class="note cname" id="itemNote"></p>${qtyHTML(p)}<button type="button" class="vbtn" id="vinylAdd">Add vinyl to cart</button>${gpbHTML()}`;   /* v53: its own Add vinyl button, right by the vinyl */   /* v51: + the game pieces add-on */
   }
   if (p.kind === 'shirt') {   /* v52: the crewneck comes in one color, so no color swatches */
@@ -4308,7 +4310,7 @@ function sleeveViewer() {
     if (mode === 'open') { setT(jacket, -2.25, 0, 0, 1, front(jacket.t.ry)); setT(insert, 0, 0, 0, 1, front(insert.t.ry)); setT(record, 2.2, 0, 0, 1.02, front(record.t.ry)); return; }
     const others = PIECES.filter(p => p !== focus);   /* focus: the chosen piece comes forward and big, the other two step back to the lower corners */
     if (zoomed) { setT(focus, pan.x, pan.y, 0, focus === record ? 1.02 : 1); others.forEach((p, i) => setT(p, i ? 6 : -6, -3, -8, 0.01, nearestFace(p.t.ry))); return; }   /* v53: Zoom: the whole screen, the chosen piece much bigger than the screen, moved around by dragging */
-    setT(focus, 0, 0.12, 0.6, 1.62);
+    setT(focus, 0, -0.06, 0.6, 1.62);   /* v55: a touch lower, under the back / Zoom / Flip buttons */
     others.forEach((p, i) => setT(p, i ? 2.75 : -2.75, -0.95, -2.2, 0.5, nearestFace(p.t.ry)));
   }
   function setLabel() {
@@ -4360,6 +4362,7 @@ function sleeveViewer() {
     const tv = Math.tan(camera.fov * Math.PI / 360);
     if (mode === 'closed') { const hw = 1.55 * 1.34; return Math.max(hw / tv, hw / (tv * camera.aspect)) + 0.25; }
     if (zoomed) { const half = 0.78; return camera.aspect >= 1 ? half / tv : half / (tv * camera.aspect); }   /* v54: zooms in less (about 1.3 times the box), so the art stays crisp */   /* v53: the shorter side of the screen shows half the piece, so it is about twice the screen size */
+    if (mode === 'focus') return Math.max(1.86 / tv + 0.6, 3.3 / (tv * camera.aspect) - 2.2);   /* v55: the chosen piece (it sits 0.6 forward) fills the height, with no empty band above or below */
     const halfW = 3.45, halfH = 1.95;
     return Math.max(halfH / tv, halfW / (tv * camera.aspect)) + 0.3;
   };
@@ -4400,7 +4403,7 @@ function sleeveViewer() {
       if (on) { const v3 = new THREE.Vector3(pc.p.x, pc.p.y - 1.08 * pc.p.s, pc.p.z).project(camera); tags[i].style.left = ((v3.x + 1) / 2 * 100) + '%'; tags[i].style.top = ((1 - v3.y) / 2 * 100) + '%'; }
     });
     if (!zoomed) {   /* v54: closed = a tall square for the spinning jacket; open = a short strip for the three pieces; one chosen = a little taller. The height eases between them. */
-      const tw = canvas.clientWidth || 360, th = Math.round(tw * (mode === 'closed' ? 0.74 : mode === 'open' ? 1 / 1.9 : 1 / 1.45)) + 'px';
+      const tw = canvas.clientWidth || 360, th = Math.round(tw * (mode === 'closed' ? 0.74 : mode === 'open' ? 1 / 1.9 : tw < 500 ? 1 / 1.45 : 1 / 1.75)) + 'px';
       if (canvas.style.height !== th) canvas.style.height = th;
     }
     wrap.classList.toggle('closed', mode === 'closed');
@@ -4561,8 +4564,7 @@ function updateSheet() {
       if (!nt.querySelector('.vd')) nt.innerHTML = '<span class="cline"></span><div class="vd"><p class="vd-lead">Limited Fearjoy Founders Edition:<br>Only 20 of each color will be printed.</p><ul class="vd-list">'
         + '<li>Transparent ruby red 12" vinyl.</li>'
         + '<li>Playable board game on the back cover, hand-drawn by the band.</li>'
-        + '<li><details class="vd-ins"><summary>Includes 2-sided insert</summary><ul><li>Insert front: How to play The Game + album credits</li><li>Insert back: Tracklist + The Game rules<ul><li>(get started in 1 minute; no need to read them all!)</li></ul></li></ul></details></li>'
-        + '<li>1+ players, about 5 minutes per player, ages 5+</li>'
+        + '<li><details class="vd-ins"><summary>Includes 2-sided insert</summary><ul><li>Insert front: How to play The Game + album credits</li><li>Insert back: Tracklist + The Game rules<ul><li>(get started in 1 minute; no need to read them all!)</li></ul></li><li>1+ players, about 5 minutes per player, ages 5+</li></ul></details></li>'
         + '<li><a href="#gpb" class="vd-down" data-vd-down>Add game pieces below for the full experience <span aria-hidden="true">\u2193</span></a></li></ul></div>';
       nt.querySelector('.cline').textContent = 'Sleeve color: ' + ALBUM_COLORS[st.color].name;
     }
@@ -5038,11 +5040,11 @@ function sleeveTheme(i) {   /* v53: once a sleeve color is chosen, every button 
 try { const k = sessionStorage.getItem('fjSleeve'); if (k !== null) sleeveTheme(Number(k)); } catch (e) {}
 document.addEventListener('click', e => { const a = e.target.closest('[data-vd-down]'); if (!a) return; e.preventDefault(); const g = $('#gpb'); if (g) g.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }); });   /* v54 */
 document.addEventListener('click', e => {
-  const b = e.target.closest('#vinylAdd'); if (!b || !cur) return;
+  const b = e.target.closest('#vinylAdd, [data-vmini]'); if (!b || !cur) return;   /* v55: the small + cart does the same */
   if (VB.added) { closeSheet(); openCart(); return; }
   const l = lineFromProduct(cur); if (!l) return;
   cartAdd(l);
-  VB.added = true; b.textContent = 'Go to cart'; b.classList.add('go');
+  VB.added = true; ['#vinylAdd', '[data-vmini]'].forEach(q => { const x = $(q); if (x) { x.textContent = 'Go to cart'; x.classList.add('go'); } });
   if (!CART.lines.some(x => x.key.indexOf('kit:') === 0)) { GPB.deal = true; gpbSync(); }
 });
 /* ---------- the two dollar bill: tap it on the table, it pops up, then flies into the cart ---------- */
