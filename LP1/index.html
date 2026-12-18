@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- LP1 (v62) -->
+<!-- LP1 (v63) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -2008,7 +2008,7 @@ function makeCoin(bronze, tone) {
   return new THREE.Mesh(geo, mats);
 }
 
-/* v50: Angel Investor Edition: fine Victorian gold trays (engraved top, fluted rim, beaded lip, on a foot), a darker bronze coin, a white sleeve with the ruby record peeking out
+/* v50: Angel Investor Edition: fine Victorian gold trays (engraved top, fluted rim, beaded lip, on a foot), a darker bronze coin, the ruby record on its own gold tray
    in the back middle, and moodier, more dramatic light with real reflections. */
 let GOLD_ENV = null;
 function goldEnv() {   /* a dark room with a few bright soft lights for the gold to reflect, so it gleams in streaks instead of looking flat */
@@ -2097,14 +2097,10 @@ function angelLights(scene) {   /* dimmer room light and a strong warm spotlight
   const cool = new THREE.DirectionalLight(0x8fa2ff, 0.18); cool.position.set(-5, 1, 3); scene.add(cool);
 }
 const ANGEL_COIN = { base: '#a2652d', ink: '#3b1f07', color: 0x94592a, fancy: true };   /* a darker bronze than the table coin */
-function angelSleeve() {   /* the white sleeve standing up, with the ruby record pulled half out of the top */
-  const g = new THREE.Group(), S = 1.55, L = new THREE.TextureLoader();
-  const cover = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }), back = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }), edge = new THREE.MeshStandardMaterial({ color: 0xe9e3d6, roughness: 0.7 });
-  L.load('/images/album/front-red.jpg', t => { t.anisotropy = 4; cover.map = t; cover.needsUpdate = true; });
-  L.load('/images/album/back-white.jpg', t => { back.map = t; back.needsUpdate = true; });
-  const sl = new THREE.Mesh(new THREE.BoxGeometry(S, S, 0.035), [edge, edge, edge, edge, cover, back]);
-  sl.position.y = S / 2; g.add(sl);
-  const RR = S / 2 * 0.97, c = document.createElement('canvas'); c.width = c.height = 512; const cg = c.getContext('2d'), tex = new THREE.CanvasTexture(c);
+function angelVinyl() {   /* the ruby record standing on its own gold tray in the back middle, slowly turning (v50b: no sleeve) */
+  const g = new THREE.Group();
+  g.add(victorianTray(0.8));
+  const RR = 0.72, c = document.createElement('canvas'); c.width = c.height = 512; const cg = c.getContext('2d'), tex = new THREE.CanvasTexture(c);
   const draw = lab => { cg.clearRect(0, 0, 512, 512); cg.fillStyle = 'rgba(178,0,22,0.94)'; cg.beginPath(); cg.arc(256, 256, 256, 0, Math.PI * 2); cg.fill();
     for (let r = 96; r < 252; r += 2.2) { cg.strokeStyle = 'rgba(70,0,8,' + (0.08 + 0.06 * Math.sin(r * 1.7)) + ')'; cg.lineWidth = 1; cg.beginPath(); cg.arc(256, 256, r, 0, Math.PI * 2); cg.stroke(); }
     [128, 160, 190, 222].forEach(r => { cg.strokeStyle = 'rgba(60,0,8,0.35)'; cg.lineWidth = 2.5; cg.beginPath(); cg.arc(256, 256, r, 0, Math.PI * 2); cg.stroke(); });
@@ -2113,12 +2109,10 @@ function angelSleeve() {   /* the white sleeve standing up, with the ruby record
   draw(null); const im = new Image(); im.onload = () => draw(im); im.src = '/images/album/label-a.jpg';
   const recMat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.18, metalness: 0.05, envMap: goldEnv(), envMapIntensity: 0.5 });
   const rec = new THREE.Mesh(new THREE.CylinderGeometry(RR, RR, 0.012, 96), [new THREE.MeshStandardMaterial({ color: 0x8a0014, roughness: 0.3 }), recMat, recMat]);
-  rec.rotation.set(Math.PI / 2, 0, 0.5); rec.position.set(S * 0.08, S / 2 + S * 0.36, -0.004);
-  if (typeof rubySheen === 'function' && typeof sheenDir === 'function') { const d = sheenDir(), sn = rubySheen(RR, RR * 44 / 128, new THREE.Vector3(d.x, -d.z, d.y)); sn.rotation.x = -Math.PI / 2; sn.position.y = 0.007; rec.add(sn); }
-  g.add(rec);
-  const foot = new THREE.Mesh(new THREE.BoxGeometry(S * 0.8, 0.07, 0.3), goldMat(goldFluteTex(), null, 0.25)); foot.position.y = 0.035; g.add(foot);
-  const lip = new THREE.Mesh(new THREE.BoxGeometry(S * 0.8, 0.12, 0.03), foot.material); lip.position.set(0, 0.09, 0.14); g.add(lip);
-  sl.position.z = -0.03; rec.position.z -= 0.03;
+  rec.rotation.set(Math.PI / 2, 0, 0.5); const spin = new THREE.Group(); spin.position.y = RR + 0.16; spin.rotation.x = -0.12; spin.add(rec); g.userData.spin = spin;
+  if (typeof rubySheen === 'function' && typeof sheenDir === 'function') { const d = sheenDir(); [1, -1].forEach(sd => { const sn = rubySheen(RR, RR * 44 / 128, new THREE.Vector3(d.x, -d.z, d.y)); sn.rotation.x = -sd * Math.PI / 2; sn.position.y = sd * 0.007; rec.add(sn); }); }
+  g.add(spin);
+  const cradle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.16, 24), goldMat(goldFluteTex(), null, 0.22)); cradle.position.y = 0.08; g.add(cradle);   /* a small gold post the record stands in */
   return g;
 }
 function pedestal(r, glow) {
@@ -2264,8 +2258,8 @@ function buildExtras(v, painted, st) {
       g.fillStyle = gr; g.fillRect(0, 0, W, H);
       g.strokeStyle = '#8a5a08'; g.lineWidth = 4; g.setLineDash([10, 7]); g.strokeRect(16, 16, W - 32, H - 32); g.setLineDash([]);
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#5a3604';
-      g.font = "62px " + FONT_S; g.fillText('ADMIT ONE', W / 2, H * 0.4);
-      g.font = "58px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText('any show', W / 2, H * 0.72);
+      let tpx = 46; g.font = tpx + "px " + FONT_S; while (tpx > 20 && g.measureText('ADMIT ONE').width > W - 90) { tpx -= 2; g.font = tpx + "px " + FONT_S; } g.fillText('ADMIT ONE', W / 2, H * 0.4);   /* v50b: smaller (was 62px) */
+      g.font = "46px 'KCPelletierTyped', 'Courier New', monospace"; g.fillText('any show', W / 2, H * 0.72);
       tkTex.needsUpdate = true;
     };
     drawTicket();
@@ -2275,10 +2269,12 @@ function buildExtras(v, painted, st) {
     const tkRoot = new THREE.Group(); tkRoot.position.y = 0.62; tkRoot.rotation.x = -0.22; tkRoot.scale.setScalar(1.05); tkRoot.add(ticket); tkS.stage.add(tkRoot);
     /* the shirt: a tee outline that fades through black, white, gray and blue, with "ANY MERCH" in whichever color shows */
     const sh = new THREE.Shape();
-    sh.moveTo(-0.22, 0.62); sh.quadraticCurveTo(0, 0.4, 0.22, 0.62);
-    [[0.58, 0.52], [0.98, 0.22], [0.8, -0.04], [0.56, 0.1], [0.56, -0.72], [-0.56, -0.72], [-0.56, 0.1], [-0.8, -0.04], [-0.98, 0.22], [-0.58, 0.52]].forEach(p => sh.lineTo(p[0], p[1]));
-    const shGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 });
-    shGeo.translate(0, 0, -0.03);
+    sh.moveTo(-0.22, 0.62); sh.quadraticCurveTo(0, 0.4, 0.22, 0.62);   /* v50b: soft curves at the shoulders, sleeves, armpits and hem corners, and thinner, like the home tee (was straight cuts) */
+    sh.quadraticCurveTo(0.4, 0.6, 0.58, 0.53); sh.quadraticCurveTo(0.8, 0.43, 0.97, 0.24); sh.quadraticCurveTo(0.93, 0.08, 0.8, -0.03); sh.quadraticCurveTo(0.66, 0.04, 0.57, 0.1);
+    sh.quadraticCurveTo(0.55, 0.02, 0.56, -0.1); sh.lineTo(0.56, -0.66); sh.quadraticCurveTo(0.56, -0.72, 0.5, -0.72); sh.lineTo(-0.5, -0.72); sh.quadraticCurveTo(-0.56, -0.72, -0.56, -0.66); sh.lineTo(-0.56, -0.1);
+    sh.quadraticCurveTo(-0.55, 0.02, -0.57, 0.1); sh.quadraticCurveTo(-0.66, 0.04, -0.8, -0.03); sh.quadraticCurveTo(-0.93, 0.08, -0.97, 0.24); sh.quadraticCurveTo(-0.8, 0.43, -0.58, 0.53); sh.quadraticCurveTo(-0.4, 0.6, -0.22, 0.62);
+    const shGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.03, curveSegments: 16, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 3 });
+    shGeo.translate(0, 0, -0.015);
     const shirtMat = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.85 });
     const shirt = new THREE.Mesh(shGeo, shirtMat);
     const txCv = document.createElement('canvas'); txCv.width = 260; txCv.height = 215;
@@ -2287,7 +2283,7 @@ function buildExtras(v, painted, st) {
     drawShirtText();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawShirtText);
     const txMat = new THREE.MeshBasicMaterial({ map: txTex, transparent: true, depthWrite: false, color: 0xffffff });
-    const tx = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 0.86), txMat); tx.position.set(0, -0.14, 0.056);
+    const tx = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 0.86), txMat); tx.position.set(0, -0.14, 0.034);
     const shRoot = new THREE.Group(); shRoot.position.y = 0.78; shRoot.scale.setScalar(0.72); shRoot.add(shirt); shRoot.add(tx); shS.stage.add(shRoot);
     const SHIRT_COLORS = [0x151515, 0xf2f2f2, 0x8c8c90, 0x2d5bd1].map(h => new THREE.Color(h)), SHIRT_MS = 2600, tmpC = new THREE.Color();
     backAnim = (t) => {
@@ -2413,12 +2409,12 @@ function buildScene(v, p) {
   const mainPed = pedestal(pr, painted);
   v.stage.add(mainPed);
   if (painted) v.glowMain.push(mainPed);
-  if (painted) {   /* v50: Angel edition: dramatic light, a little gleam on the painted busts, and the sleeve with the record peeking out in the back middle (it sways, it does not spin with the tray) */
+  if (painted) {   /* v50: Angel edition: dramatic light, a little gleam on the painted busts, and the ruby record on its own gold tray in the back middle (it turns on its own, not with the pieces tray) */
     angelLights(v.scene);
     v.stage.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial && !o.material.envMap) { o.material.envMap = goldEnv(); o.material.envMapIntensity = 0.25; o.material.needsUpdate = true; } });
-    if (!v.angelSleeve) { v.angelSleeve = angelSleeve(); v.scene.add(v.angelSleeve); }
-    v.angelSleeve.position.set(0, -0.15, -(pr + 0.25));
-    const of = v.onFrame; v.onFrame = t => { if (of) of(t); v.angelSleeve.rotation.y = REDUCE ? 0 : Math.sin(t / 2600) * 0.12; };
+    if (!v.angelVinyl) { v.angelVinyl = angelVinyl(); v.scene.add(v.angelVinyl); }
+    v.angelVinyl.position.set(0, -0.05, -(pr + 0.55));
+    const of = v.onFrame; v.onFrame = t => { if (of) of(t); v.angelVinyl.userData.spin.rotation.y = REDUCE ? 0.4 : t * 0.0005; };
   }
   v.radius = pr;
   v.fit();
