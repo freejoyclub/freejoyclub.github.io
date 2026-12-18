@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v34) -->
+<!-- STORE (v35) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -44,6 +44,7 @@ unicode-range: U+0020-0022, U+0024-0025, U+0027-0029, U+002C-003A, U+003D, U+003
 --btn-glow: rgba(255, 255, 255, 0.7);
 --btn-tan-start: #e8dcc4;
 --btn-tan-end: #d2b48c;
+--sb-bg: #43061F; --sb-ink: #ffffff; --sb-line: rgba(255,255,255,0.35);   /* v53: store buttons: maroon with white text, until a sleeve color is chosen */
 }
 
 html { scroll-behavior: smooth; }
@@ -224,6 +225,7 @@ animation: shineLoop 2s infinite linear;
 background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
 }
 
+.btn { background: var(--sb-bg); color: var(--sb-ink); border-color: var(--sb-line); --btn-glow: rgba(255,255,255,0.35); }   /* v53 */
 .btn.small { width: auto; font-size: 1.15rem; padding: 10px 22px; animation: none; }
 .btn.flat { animation: none; }
 .btn[aria-disabled="true"] { opacity: 0.55; }
@@ -383,7 +385,7 @@ user-select: none;
 .gpb-dice .sw.dice { width: 32px; height: 32px; border-radius: 9px; background-color: rgba(0,0,0,0.04); }
 .gpb-dice .sw.dice.sel { border-color: currentColor; box-shadow: 0 0 0 2px rgba(128,128,128,0.25); background-color: rgba(0,0,0,0.06); }
 .gpb-price { font-size: 1rem; white-space: nowrap; } .gpb-price b { font-size: 1.2rem; }
-.vbtn { display: block; width: 100%; margin-top: 14px; padding: 13px 18px; border: 1.5px solid var(--vb-line, transparent); border-radius: 999px; background: var(--vb-bg, #43061F); color: var(--vb-ink, #fff); font-family: 'ArchivoExpBlack', sans-serif; font-size: 1rem; letter-spacing: 0.3px; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.15s, filter 0.2s; }   /* v53: the vinyl page buttons wear the sleeve color */
+.vbtn { display: block; width: 100%; margin-top: 14px; padding: 13px 18px; border: 1.5px solid var(--sb-line); border-radius: 999px; background: var(--sb-bg); color: var(--sb-ink); font-family: 'ArchivoExpBlack', sans-serif; font-size: 1rem; letter-spacing: 0.3px; cursor: pointer; transition: background 0.25s, color 0.25s, transform 0.15s, filter 0.2s; }   /* v53: the vinyl page buttons wear the sleeve color */
 .vbtn:hover { filter: brightness(1.12); } .vbtn:active { transform: scale(0.98); }
 .gpb-add { margin-top: 12px; }
 .gpb.deal .gpb-top .t::before { content: 'Package deal'; display: block; font-size: 0.68rem; letter-spacing: 1.2px; text-transform: uppercase; color: #d23a4a; margin-bottom: 2px; }
@@ -1019,13 +1021,17 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 .sleeve-cta { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); padding: 8px 18px; border-radius: 999px; background: rgba(20,14,12,0.5); color: #fff; font: 600 0.95rem -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; letter-spacing: 0.4px; opacity: 0; transition: opacity 0.6s; pointer-events: none; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); white-space: nowrap; } .sleeve-cta.on { opacity: 1; }   /* v52: "tap to open" over the spinning sleeve after 3 seconds */
 .sleeve-tools { position: absolute; right: 4px; top: 4px; display: flex; gap: 6px; } .sleeve-tools[hidden] { display: none; }
 .sleeve-tools button { font: inherit; font-size: 0.9rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
-.sleeve-wrap.zoomfull { position: fixed; inset: 0; z-index: 60; background: #2a1411; }   /* v53: Zoom fills the whole screen; drag to look around, Zoom out to go back */
-dialog.whiteback .sleeve-wrap.zoomfull { background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; }
+dialog.zoomdlg { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: hidden; }   /* v53: the zoom gets its own full-screen layer, so nothing on the page can clip it */
+dialog.zoomdlg { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #fff; }
+dialog.zoomdlg::backdrop { background: rgba(0,0,0,0.6); animation: none; }
+.sleeve-wrap.zoomfull { position: absolute; inset: 0; z-index: 60; background: #2a1411; }   /* v53: Zoom fills the whole screen; drag to look around, Zoom out to go back */
+dialog.zoomdlg.light .sleeve-wrap.zoomfull { background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; }
 .sleeve-wrap.zoomfull canvas.sleeve3d { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; cursor: grab; touch-action: none; }
-.sleeve-wrap.zoomfull .sleeve-tools { position: fixed; top: 14px; right: 14px; }
-.sleeve-wrap.zoomfull .sleeve-tools button { font-size: 1rem; padding: 7px 16px; }
+.sleeve-wrap.zoomfull .sleeve-tools { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 18px); right: calc(env(safe-area-inset-right, 0px) + 18px); }
+.sleeve-wrap.zoomfull .sleeve-tools button { font-size: 1rem; padding: 8px 18px; }
+dialog.zoomdlg.light .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0,0.35); background: rgba(255,255,255,0.8); }
 .sleeve-wrap.zoomfull .sleeve-back, .sleeve-wrap.zoomfull .sleeve-label, .sleeve-wrap.zoomfull .sleeve-tag, .sleeve-wrap.zoomfull .sleeve-cta { display: none; }
-.sleeve-wrap.zoomfull .sleeve-hint { position: fixed; left: 50%; right: auto; bottom: 18px; transform: translateX(-50%); width: max-content; padding: 5px 14px; border-radius: 999px; background: rgba(20,14,12,0.55); color: #fff; opacity: 1; }
+.sleeve-wrap.zoomfull .sleeve-hint { position: absolute; left: 50%; right: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: translateX(-50%); width: max-content; padding: 5px 14px; border-radius: 999px; background: rgba(20,14,12,0.55); color: #fff; opacity: 1; }
 dialog.whiteback .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0,0.35); background: rgba(255,255,255,0.7); }   /* v52: Zoom and Flip on the chosen piece */
 .sleeve-hint { text-align: center; font-size: 0.72rem; opacity: 0; transition: opacity 0.4s; margin-top: 2px; letter-spacing: 0.5px; } .sleeve-hint.on { opacity: 0.55; }   /* v45 */
 .sleeve-hint.big { font-size: 1rem; font-weight: 600; letter-spacing: 0.6px; } .sleeve-hint.big.on { opacity: 0.85; }   /* v51: the closed sleeve's "tap to look inside" is bigger */
@@ -1493,9 +1499,11 @@ const CONFIG = {
   tipUrl: '',                      // the Venmo tip jar link (the guitar case under the table): empty shows a coming soon popup
   coverImage: '/images/album/front-red.jpg',   // v46: the final cover jpg (was a png of the board)   // the game art on the record covers (a small transparent copy of the board)
   posterImage: 'camcorder.jpg',    // the poster on the backdrop: a file in the bucket folder above
-  prices: { vinyl: 33, poster: 9, shirt: 30 },   // PLACEHOLDER prices in dollars: set the real ones here
+  prices: { vinyl: 38, poster: 9, shirt: 30 },   // PLACEHOLDER prices in dollars: set the real ones here
   shipItems: { vinyl: [6, 3], poster: [5, 2], shirt: [5, 2] },   // PLACEHOLDER continental US shipping: [first one, each additional]
   cartShip: [6, 2],   // PLACEHOLDER cart shipping, one shipment for everything: [first item, each additional item]
+  shipFlat: 4,                     // v53: continental US shipping, one flat price per order
+  freeShipOver: 40,                // v53: orders of this much or more ship free in the US
   shippingNote: 'Shipping is confirmed by reply before you pay.'
 };
 (function () {   /* page background picture: loads quietly, then fades in */
@@ -4167,13 +4175,9 @@ function sheetOptionsHTML(p) {
 }
 
 /* shipping choices on the order sheet: one is always picked, and it is added to the Venmo amount */
-const shipUS = p => {
-  if (p.item) { const sp = CONFIG.shipItems[p.kind]; return sp[0] + sp[1] * (qtyOf(p) - 1); }   /* store items: the first one, then a little more for each extra */
-  if (p.type === 'kit') return CONFIG.shipKit * qtyOf(p);   /* per 3-piece or full band kit */
-  return CONFIG.shipSingle + CONFIG.shipSingleMore * Math.ceil(Math.max(0, qtyOf(p) - 6) / 6);   /* singles: up to 6 pieces, then more for every extra 6 */
-};
+const shipUS = p => calc(p).total >= CONFIG.freeShipOver ? 0 : CONFIG.shipFlat;   /* v53: $4 flat in the US, free at $40 or more */
 const SHIP = [
-  { id: 'us', label: p => 'Continental US: ' + money(shipUS(p)), short: 'Continental US', cost: p => shipUS(p) },
+  { id: 'us', label: p => 'Continental US: ' + (shipUS(p) ? money(shipUS(p)) + ' (free at ' + money(CONFIG.freeShipOver) + '+)' : 'free'), short: 'Continental US', cost: p => shipUS(p) },
   { id: 'pickup', label: () => 'Local Milwaukee pickup: $0', short: 'Milwaukee pickup', cost: () => 0 },
   { id: 'other', label: () => 'Other (please inquire)', short: 'Other', cost: () => null }
 ];
@@ -4257,7 +4261,7 @@ function sleeveViewer() {
   const wrap = document.createElement('div'); wrap.className = 'sleeve-wrap';
   const canvas = document.createElement('canvas'); canvas.className = 'sleeve3d'; wrap.appendChild(canvas);
   const label = document.createElement('div'); label.className = 'sleeve-label'; wrap.appendChild(label);
-  const hint = document.createElement('div'); hint.className = 'sleeve-hint'; const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches; const HINTS = { closed: 'tap to look inside', focus: 'tap or drag to flip', zoom: 'drag to look around' };   /* v51: Grant's wording */   /* v46: a hint on the closed sleeve too */ wrap.appendChild(hint);
+  const hint = document.createElement('div'); hint.className = 'sleeve-hint'; const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches; const HINTS = { closed: 'tap to look inside', focus: 'tap or drag to flip', zoom: 'drag to look around, tap to zoom out' };   /* v51: Grant's wording */   /* v46: a hint on the closed sleeve too */ wrap.appendChild(hint);
   const tags = ['cover', 'insert', 'vinyl'].map(n => { const d = document.createElement('div'); d.className = 'sleeve-tag'; d.textContent = n; wrap.appendChild(d); return d; });   /* the little names under each piece */
   const cta = document.createElement('div'); cta.className = 'sleeve-cta'; cta.textContent = 'tap to open'; wrap.appendChild(cta);   /* v52 */
   const tools = document.createElement('div'); tools.className = 'sleeve-tools'; tools.hidden = true; tools.innerHTML = '<button type="button" data-st="zoom">Zoom</button><button type="button" data-st="flip">Flip</button>'; wrap.appendChild(tools);
@@ -4276,7 +4280,7 @@ function sleeveViewer() {
   const piece = (name, obj) => { const g = new THREE.Group(); g.add(obj); obj.userData.piece = name; scene.add(g); return { name, g, obj, p: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, v: { x: 0, y: 0, z: 0, s: 0, ry: 0 }, t: { x: 0, y: 0, z: 0, s: 1, ry: 0 }, spin: 0, sw: 0 }; };   /* v52: sw = the sway it has right now (eased, so it never jumps) */
   const jacket = piece('jacket', new THREE.Mesh(new THREE.BoxGeometry(2, 2, 0.05), [edge, edge, edge, edge, frontM, backM]));   /* (the edges and the spine take the sleeve color in show()) */
   const insert = piece('insert', new THREE.Mesh(new THREE.BoxGeometry(1.92, 1.92, 0.006), [edge, edge, edge, edge, new THREE.MeshStandardMaterial({ map: tex('insert-front'), color: 0xe8e8e8, roughness: 0.75 }), new THREE.MeshStandardMaterial({ map: tex('insert-back'), color: 0xe8e8e8, roughness: 0.75 })]));
-  const discTex = side => { const c = document.createElement('canvas'); c.width = c.height = 512; drawRubyDisc(c.getContext('2d'), 512, 512, null, 0.9); const t = new THREE.CanvasTexture(c); t.center.set(0.5, 0.5); t.rotation = LABEL_TURN; artImg(side, im => { drawRubyDisc(c.getContext('2d'), 512, 512, im, 0.9); t.needsUpdate = true; }); return t; };
+  const discTex = side => { const c = document.createElement('canvas'), N = 2048; c.width = c.height = N; drawRubyDisc(c.getContext('2d'), N, N, null, 0.9); const t = new THREE.CanvasTexture(c); t.anisotropy = 8; t.center.set(0.5, 0.5); t.rotation = LABEL_TURN; let hd = false; artImg(side, im => { if (!hd) { drawRubyDisc(c.getContext('2d'), N, N, im, 0.9); t.needsUpdate = true; } }); artImg(side + '-hd', im => { hd = true; drawRubyDisc(c.getContext('2d'), N, N, im, 0.9); t.needsUpdate = true; });   /* v53: drawn big, with the full-size label art, so it stays sharp in the zoom */ return t; };
   const recMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.016, 72), [new THREE.MeshStandardMaterial({ color: 0xa8001a, roughness: 0.25, transparent: true, opacity: 0.9 }), new THREE.MeshStandardMaterial({ map: discTex('label-a'), roughness: 0.15, metalness: 0.05, transparent: true }), new THREE.MeshStandardMaterial({ map: discTex('label-b'), roughness: 0.15, metalness: 0.05, transparent: true })]);
   recMesh.rotation.x = Math.PI / 2;   /* label A faces the front */
   [1, -1].forEach(sd => { const sn = rubySheen(0.96, 0.96 * 44 / 128, new THREE.Vector3(sheenDir().x, -sheenDir().z, sheenDir().y)); sn.rotation.x = -sd * Math.PI / 2; sn.position.y = sd * 0.0085; recMesh.add(sn); });   /* v46: the real-record shine, on both sides */
@@ -4289,7 +4293,8 @@ function sleeveViewer() {
   const nearestFace = ry => Math.round(ry / Math.PI) * Math.PI;   /* (0 = front, PI = back, ...) */
   function layout() {
     if (mode === 'closed') { setT(jacket, 0, 0, 0, 1.55); return; }
-    if (mode === 'open') { setT(jacket, -2.25, 0, 0, 1, nearestFace(jacket.t.ry)); setT(insert, 0, 0, 0, 1, nearestFace(insert.t.ry)); setT(record, 2.2, 0, 0, 1.02, nearestFace(record.t.ry)); return; }
+    const front = ry => Math.round(ry / (Math.PI * 2)) * Math.PI * 2;   /* v53: back to all three = every piece turns back to its front */
+    if (mode === 'open') { setT(jacket, -2.25, 0, 0, 1, front(jacket.t.ry)); setT(insert, 0, 0, 0, 1, front(insert.t.ry)); setT(record, 2.2, 0, 0, 1.02, front(record.t.ry)); return; }
     const others = PIECES.filter(p => p !== focus);   /* focus: the chosen piece comes forward and big, the other two step back to the lower corners */
     if (zoomed) { setT(focus, pan.x, pan.y, 0, focus === record ? 1.02 : 1); others.forEach((p, i) => setT(p, i ? 6 : -6, -3, -8, 0.01, nearestFace(p.t.ry))); return; }   /* v53: Zoom: the whole screen, the chosen piece much bigger than the screen, moved around by dragging */
     setT(focus, 0, 0.12, 0.6, 1.62);
@@ -4313,14 +4318,19 @@ function sleeveViewer() {
     setTimeout(() => { if (mode === 'open') { insert.t.z = 0; record.t.z = 0; } }, 1250);   /* once they are clear of each other, they all come level */
     backBtn.hidden = true; setLabel();
   }
+  let zdlg = null, home = null;
   function setZoom(on) {   /* v53 */
+    if (on && !zdlg) { zdlg = document.createElement('dialog'); zdlg.className = 'zoomdlg'; document.body.appendChild(zdlg); zdlg.addEventListener('cancel', e => { e.preventDefault(); setZoom(false); }); }
+    if (on && zdlg && !zdlg.open) { home = wrap.parentNode; zdlg.classList.toggle('light', dlg.classList.contains('whiteback')); zdlg.appendChild(wrap); try { zdlg.showModal(); } catch (e) { zdlg.setAttribute('open', ''); } }
+    if (!on && zdlg && zdlg.open) { if (home) home.appendChild(wrap); try { zdlg.close(); } catch (e) { zdlg.removeAttribute('open'); } }
     zoomed = on; pan.x = pan.y = 0; wrap.classList.toggle('zoomfull', on);
     if (focus) { focus.p.ry += focus.sw; focus.sw = 0; focus.t.ry = nearestFace(focus.p.ry); }
     fit(); layout(); setLabel();
   }
   const zoomLimits = () => {   /* how far the picture can be moved before its edge would come into view */
     const tv = Math.tan(camera.fov * Math.PI / 360), hh = camZ * tv, hw = hh * camera.aspect, s = focus ? focus.t.s : 1;
-    return { x: Math.max(0, s - hw), y: Math.max(0, s - hh), perPx: 2 * hh / (canvas.clientHeight || 1) };
+    const pad = 0.12 * Math.min(hw, hh);   /* the edges can come a little way in from the screen edge, so they are easy to see */
+    return { x: Math.max(0, s - hw + pad), y: Math.max(0, s - hh + pad), perPx: 2 * hh / (canvas.clientHeight || 1) };
   };
   dlg.addEventListener('cancel', e => { if (zoomed) { e.preventDefault(); setZoom(false); } });   /* Esc leaves the zoom first */
   function focusOn(p) { if (mode === 'closed') return expand(); if (focus !== p && zoomed) setZoom(false); [insert, record].forEach(q => { q.g.visible = true; }); if (focus && focus !== p) focus.t.ry = nearestFace(focus.p.ry); mode = 'focus'; focus = p; layout(); backBtn.hidden = false; setLabel(); }
@@ -4393,7 +4403,8 @@ function sleeveViewer() {
     canvas.style.cursor = mode === 'closed' ? (hover ? 'pointer' : 'default') : p ? (mode === 'focus' && p === focus ? 'grab' : 'pointer') : 'default';
   });
   const up = e => {
-    const d = drag; drag = null; canvas.classList.remove('grabbing'); if (!d || d.pan) return;
+    const d = drag; drag = null; canvas.classList.remove('grabbing'); if (!d) return;
+    if (d.pan) { if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) setZoom(false); return; }   /* v53: in the zoom, a tap (not a drag) zooms back out */
     const moved = Math.abs(e.clientX - d.x0) > 6;
     if (d.p) { const f = d.p; if (!moved) f.t.ry = nearestFace(f.p.ry) + Math.PI; else f.t.ry = nearestFace(f.p.ry); return; }   /* tap = flip it over; a drag settles on the nearest side */
     if (moved) return;
@@ -4407,12 +4418,14 @@ function sleeveViewer() {
   SLEEVE = {
     canvas: wrap,
     show(host, c, fresh) {   /* put the viewer in the sheet and dress the jacket in color c; fresh = the sheet was just opened, so start closed again */
+      if (zoomed && !fresh) return;   /* v53: (while the zoom layer is up, the viewer stays there) */
       if (wrap.parentNode !== host) { host.appendChild(wrap); fresh = true; }
       if (color !== c.id) {
         color = c.id; const art = ALBUM_ART[c.id] || ALBUM_ART.white; frontM.map = tex(art[0]); backM.map = tex(art[1]); frontM.needsUpdate = backM.needsUpdate = true;
         const sm = sleeveMats(c, 2 / 0.05, true); jacket.obj.material = [sm.edge, sm.spine, sm.edge, sm.edge, frontM, backM];   /* v45: the edges in the sleeve's color, titles on the spine */
       }
       if (fresh) {
+        if (zoomed) setZoom(false);
         mode = 'closed'; focus = null; zoomed = false; pan.x = pan.y = 0; wrap.classList.remove('zoomfull'); lastAct = 0; t0 = performance.now(); backBtn.hidden = true; spinA = 0; camZ = 0;
         PIECES.forEach(p => { Object.assign(p.p, { x: 0, y: 0, z: 0, s: 1.55, ry: 0 }); Object.assign(p.v, { x: 0, y: 0, z: 0, s: 0, ry: 0 }); });
         insert.g.visible = record.g.visible = false; layout(); setLabel();
@@ -4637,6 +4650,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.opt) {
     const [pid, k, val] = b.dataset.opt.split(':');
     S[pid][k] = k === 'size' ? val : Number(val);
+    if (pid === 'vinyl' && k === 'color') sleeveTheme(Number(val));   /* v53 */
     refreshCards();
   }
   else if (b.dataset.add) quickAdd(b.dataset.add);
@@ -4666,7 +4680,7 @@ function cartTotals() {
   const billC = CART.bill ? Math.min(200, subC - discC) : 0;
   const units = cartUnits();
   let ship = 0;
-  if (CART.ship === 'us') ship = units ? CONFIG.cartShip[0] + CONFIG.cartShip[1] * (units - 1) : 0;   /* one flat first-item price, then a little for each more (not stacked per item) */
+  if (CART.ship === 'us') ship = units && (subC - discC) / 100 < CONFIG.freeShipOver ? CONFIG.shipFlat : 0;   /* v53: $4 flat, free at $40 or more */   /* one flat first-item price, then a little for each more (not stacked per item) */
   else if (CART.ship === 'other') ship = null;
   return { sub: subC / 100, disc: discC / 100, bill: billC / 100, units, ship, total: (subC - discC - billC) / 100 + (ship || 0) };
 }
@@ -4768,7 +4782,7 @@ function cartRender() {
   $('#cartForm').style.display = has ? '' : 'none';
   if (!has) { $('#cartTotals').innerHTML = ''; return; }
   const t = cartTotals();
-  $('#cartShipOpts').innerHTML = [['us', 'Continental US: ' + money(CONFIG.cartShip[0] + CONFIG.cartShip[1] * Math.max(0, t.units - 1))], ['pickup', 'Local Milwaukee pickup: $0'], ['other', 'Other (please inquire)']]
+  $('#cartShipOpts').innerHTML = [['us', 'Continental US: ' + (t.ship === 0 && CART.ship === 'us' || (t.sub - t.disc) >= CONFIG.freeShipOver ? 'free' : money(CONFIG.shipFlat) + ' (free at ' + money(CONFIG.freeShipOver) + '+)')], ['pickup', 'Local Milwaukee pickup: $0'], ['other', 'Other (please inquire)']]
     .map(x => `<label><input type="checkbox" data-cl-ship="${x[0]}"${CART.ship === x[0] ? ' checked' : ''}>${x[1]}</label>`).join('');
   $('#cPromoIn').value = promo ? promo.code : $('#cPromoIn').value;
   let rows = `<div class="row"><span>${cartCount()} item${cartCount() === 1 ? '' : 's'}</span><span>${money(t.sub)}</span></div>`;
@@ -4867,7 +4881,7 @@ const dealCount = () => CART.lines.filter(l => l.deal).reduce((a, l) => a + l.qt
 function gpbHTML() {   /* v52: no 2D thumb and no open/close head: the 3D pieces in a row, Trio / Full band, die color, Add pieces, then "More details" */
   const reg = getP(GPB.kit).price;
   return `<div class="gpb${GPB.deal ? ' deal' : ''}" id="gpb">
-    <div class="gpb-top"><span class="t">Add game pieces<small>Play the board on the back cover</small></span><span class="gpb-price" id="gpbPrice"><s>${money(reg)}</s> <b>${money(DEAL[GPB.kit])}</b></span></div>
+    <div class="gpb-top"><span class="t">Add the game pieces<small>Play the game on the back cover</small></span><span class="gpb-price" id="gpbPrice"><s>${money(reg)}</s> <b>${money(DEAL[GPB.kit])}</b></span></div>
     <div class="viewer gpb-3d" id="gpb3d"></div>
     <div class="gpb-row"><div class="seg" role="group" aria-label="Which kit"><button type="button" data-gpb="kit:core-trio" class="${GPB.kit === 'core-trio' ? 'on' : ''}">Trio</button><button type="button" data-gpb="kit:full-band" class="${GPB.kit === 'full-band' ? 'on' : ''}">Full band</button></div>
     <div class="gpb-dice" id="gpbDice" role="group" aria-label="Die color"></div></div>
@@ -4940,7 +4954,7 @@ function bundleBits(v, st, x) {   /* v52: the plain die on the left and the marb
     heads.forEach(h => {
       let r = REDUCE ? 0 : Math.sin(t / 1400 + h.userData.ph) * 0.35;
       if (h.userData.spin) { const k = Math.min(1, (now - h.userData.spin) / (REDUCE ? 1 : 900)); r += TAU * ease(k); if (k >= 1) h.userData.spin = 0; }
-      h.rotation.y = r;
+      h.rotation.y = r + v.rotY;   /* v53: a drag across the row turns the pieces */
     });
     dieT.position.y = 0.29;
     if (roll) {
@@ -4990,12 +5004,14 @@ document.addEventListener('click', e => {
 });
 /* v53: Add vinyl to cart, by the vinyl. It turns into Go to cart, and the pieces below show the package deal. Both buttons wear the sleeve color. */
 const VB = { added: false };
-function vbtnPaint() {
-  if (!cur || cur.kind !== 'vinyl') return;
-  const c = ALBUM_COLORS[S[cur.id].color] || ALBUM_COLORS[0], white = c.id === 'white';
-  ['#vinylAdd', '#gpbAdd'].forEach(id => { const b = $(id); if (!b) return;
-    b.style.setProperty('--vb-bg', c.hex); b.style.setProperty('--vb-ink', white ? '#c8102e' : '#ffffff'); b.style.setProperty('--vb-line', white ? 'rgba(200,16,46,0.45)' : c.hex); });
+function vbtnPaint() {}   /* v53: the buttons now follow the store-wide sleeve color (sleeveTheme) */
+function sleeveTheme(i) {   /* v53: once a sleeve color is chosen, every button on the store page wears it (white = white with red text) */
+  const c = ALBUM_COLORS[i]; if (!c) return;
+  const r = document.documentElement.style, white = c.id === 'white';
+  r.setProperty('--sb-bg', c.hex); r.setProperty('--sb-ink', white ? '#c8102e' : '#ffffff'); r.setProperty('--sb-line', white ? 'rgba(200,16,46,0.5)' : 'rgba(255,255,255,0.35)');
+  try { sessionStorage.setItem('fjSleeve', String(i)); } catch (e) {}
 }
+try { const k = sessionStorage.getItem('fjSleeve'); if (k !== null) sleeveTheme(Number(k)); } catch (e) {}
 document.addEventListener('click', e => {
   const b = e.target.closest('#vinylAdd'); if (!b || !cur) return;
   if (VB.added) { closeSheet(); openCart(); return; }
