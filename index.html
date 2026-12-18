@@ -1036,7 +1036,7 @@ const CONFIG = {
   lookArc: 80,                     // how far you can look left and right, in degrees (the Dojo and Store rooms sit 10 degrees inside this)
   tableWood: '/images/wood-table.jpg',   // v42: the wood picture on the table top (empty = the old drawn grain)
   tvWood: '/images/wood-tv.jpg',         // v42: the dark wood picture on the TV cabinet; it repeats, so it should tile with no seam (empty = the old drawn grain)
-  vinylLabel: '/images/LabelAjpg.jpg',   // the round label picture on the ruby red record on the table (its square corners get cut off)
+  vinylLabel: '/images/album/label-a.jpg',   // v43: the final label A   // the round label picture on the ruby red record on the table (its square corners get cut off)
   introVideo: '/vids/fj-siz-small-1.mp4',   // the clip that plays on the TV in the opening close-up (muted, loops)
   vinylUrl: '',                    // where the record on the table sends you to buy it. Empty = the "Send me the album" email form opens instead.
   shippingNote: 'Shipping is confirmed by reply before you pay.'
@@ -2517,8 +2517,9 @@ function makeDesk(el) {
       cx.globalCompositeOperation = 'destination-in'; const gr = cx.createRadialGradient(128, 128, 40, 128, 128, 126); gr.addColorStop(0, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 256, 256);
       const pr = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(c), transparent: true, roughness: 0.9, depthWrite: false })); pr.rotation.x = -Math.PI / 2; pr.position.set(0, 0.075, -0.12); noHit(pr); tee.add(pr);
     }
-    /* the record: the cover (the game board picture) with the vinyl sliding out of it */
-    const cvTop = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 }); if (boardTop.map) { cvTop.map = boardTop.map; cvTop.color.setHex(0xe0e0e0); }
+    /* the record: the cover (v43: the real front cover) with the vinyl sliding out of it */
+    const cvTop = new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.55 });
+    new THREE.TextureLoader().load('/images/album/front-red.jpg', t => { t.anisotropy = 4; cvTop.map = t; cvTop.color.setHex(0xe0e0e0); cvTop.needsUpdate = true; }, undefined, () => { if (boardTop.map) { cvTop.map = boardTop.map; cvTop.color.setHex(0xe0e0e0); cvTop.needsUpdate = true; } });   /* v43: the real white front cover (the game board if it is missing) */
     const cvSide = std(0xf4f1ea, 0.6);
     const cover = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.03, 1.7), [cvSide, cvSide, cvTop, cvSide, cvSide, cvSide]); cover.position.set(0.75, 0.015, -0.5); cover.rotation.y = -0.1; g.add(cover);
     const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.035, 56), [vinSide, vCap, vHid]);   /* v37: the same record with the new label as on the desk (v42: ruby red) */ rec.position.set(1.45, 0.06, 0.45); g.add(rec);
