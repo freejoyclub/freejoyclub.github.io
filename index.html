@@ -4048,8 +4048,8 @@ function makeDesk(el) {
     const bx = 76, by = 394, bw = 360, bh = 66;
     g.fillStyle = infoBlink ? '#2bd45c' : '#ffe14a'; g.strokeStyle = '#1a0a05'; g.lineWidth = 5;
     g.beginPath(); g.moveTo(bx + 34, by); g.lineTo(bx + bw - 34, by); g.arc(bx + bw - 34, by + 34, 34, -Math.PI / 2, Math.PI / 2); g.lineTo(bx + 34, by + bh); g.arc(bx + 34, by + 34, 34, Math.PI / 2, Math.PI * 1.5); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = '#1a0a05'; g.textAlign = 'center'; g.font = '44px ' + INFO_FONT; g.fillText(big, W / 2, by + bh / 2 + 3, 290);
-    g.save(); g.translate(bx + 8, by - 14); g.rotate(-0.1); g.textAlign = 'left'; g.font = 'italic 30px ' + INFO_FONT; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = '#1a0a05'; g.strokeText('click to', 0, 0); g.fillStyle = '#ffffff'; g.fillText('click to', 0, 0); g.restore(); g.textAlign = 'center';
+    g.fillStyle = '#1a0a05'; g.textAlign = 'center'; fitText(g, big, 290, 44, INFO_FONT); g.fillText(big, W / 2, by + bh / 2 + 3);   /* v52: sized to fit, not squeezed */
+    g.save(); g.translate(bx + 8, by - 14); g.rotate(-0.1); g.textAlign = 'left'; fitText(g, 'click to', 150, 26, INFO_FONT); g.font = 'italic ' + g.font; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = '#1a0a05'; g.strokeText('click to', 0, 0); g.fillStyle = '#ffffff'; g.fillText('click to', 0, 0); g.restore(); g.textAlign = 'center';
   }
   function drawVinylAd() {   /* the second ad: the record on vinyl (a real spinning record floats in front of it) */
     const g = infoCv.getContext('2d'), W = INFO_PX;
@@ -4065,7 +4065,7 @@ function makeDesk(el) {
     fitText(g, 'THE ALBUM', 420, 60, INFO_HEAD); g.fillStyle = '#fff'; g.fillText('THE ALBUM', 0, 4);
     g.restore();
     fitText(g, 'ON VINYL', 440, 76, INFO_FONT); outlined('ON VINYL', W / 2, 186, '#f3e6c8');
-    g.font = "30px " + INFO_FONT; outlined('FEARJOY: THE GAME', W / 2, 242, '#ffe9a8');
+    fitText(g, 'FEARJOY: THE GAME', 380, 30, INFO_FONT); outlined('FEARJOY: THE GAME', W / 2, 242, '#ffe9a8');   /* v52: sized to fit (Archivo is wide) */
     g.save(); g.translate(236, 322); g.rotate(-0.12);   /* burst: just 12" (smaller than the price burst so it stays clear of the text above, the button below and the record on the right) */
     g.fillStyle = '#fff'; g.strokeStyle = '#7a1830'; g.lineWidth = 6; g.beginPath();
     for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, r = i % 2 ? 46 : 58; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
@@ -4107,7 +4107,7 @@ function makeDesk(el) {
     fitText(g, 'LIMITED EDITION', 420, 60, INFO_HEAD); g.fillStyle = '#fff'; g.fillText('LIMITED EDITION', 0, 4);
     g.restore();
     fitText(g, 'COLLECT THE BAND', 440, 62, INFO_FONT); outlined('COLLECT THE BAND', W / 2, 188, '#ffffff');
-    g.font = "30px " + INFO_FONT; outlined('3D PRINTED PLAYER PIECES', W / 2, 242, '#fff3b0');
+    fitText(g, '3D PRINTED PLAYER PIECES', 400, 30, INFO_FONT); outlined('3D PRINTED PLAYER PIECES', W / 2, 242, '#fff3b0');   /* v52: sized to fit */
     g.save(); g.translate(W / 2, 334); g.rotate(0.14);   /* price burst */
     g.fillStyle = '#fff'; g.strokeStyle = '#d4181f'; g.lineWidth = 6; g.beginPath();
     for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, r = i % 2 ? 62 : 80; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
@@ -4117,8 +4117,8 @@ function makeDesk(el) {
     const bx = 76, by = 394, bw = 360, bh = 66;   /* blinking order button */
     g.fillStyle = infoBlink ? '#2bd45c' : '#ffe14a'; g.strokeStyle = '#1a0a05'; g.lineWidth = 5;
     g.beginPath(); g.moveTo(bx + 34, by); g.lineTo(bx + bw - 34, by); g.arc(bx + bw - 34, by + 34, 34, -Math.PI / 2, Math.PI / 2); g.lineTo(bx + 34, by + bh); g.arc(bx + 34, by + 34, 34, Math.PI / 2, Math.PI * 1.5); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle = '#1a0a05'; g.textAlign = 'center'; g.font = '44px ' + INFO_FONT; g.fillText('ORDER NOW!', W / 2, by + bh / 2 + 3, 290);   /* the button reads: ORDER NOW! */
-    g.save(); g.translate(bx + 8, by - 14); g.rotate(-0.1); g.textAlign = 'left'; g.font = 'italic 30px ' + INFO_FONT; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = '#1a0a05'; g.strokeText('click to', 0, 0); g.fillStyle = '#ffffff'; g.fillText('click to', 0, 0); g.restore(); g.textAlign = 'center';   /* "click to" is a little note above the upper left of the button */
+    g.fillStyle = '#1a0a05'; g.textAlign = 'center'; fitText(g, 'ORDER NOW!', 290, 44, INFO_FONT); g.fillText('ORDER NOW!', W / 2, by + bh / 2 + 3);   /* v52: sized to fit, not squeezed */   /* the button reads: ORDER NOW! */
+    g.save(); g.translate(bx + 8, by - 14); g.rotate(-0.1); g.textAlign = 'left'; fitText(g, 'click to', 150, 26, INFO_FONT); g.font = 'italic ' + g.font; g.lineWidth = 7; g.lineJoin = 'round'; g.strokeStyle = '#1a0a05'; g.strokeText('click to', 0, 0); g.fillStyle = '#ffffff'; g.fillText('click to', 0, 0); g.restore(); g.textAlign = 'center';   /* "click to" is a little note above the upper left of the button */
     infoTex.needsUpdate = true;
   }
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("46px 'ArchivoExpBlack'"), document.fonts.load("60px 'KCOraleSans'"), document.fonts.load("18px 'KCPelletierTyped'")]).then(() => { if (info) drawInfo(); }).catch(() => {});
