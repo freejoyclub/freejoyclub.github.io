@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v30) -->
+<!-- STORE (v31) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -366,6 +366,26 @@ user-select: none;
 }
 .viewer.grabbing { cursor: grabbing; }
 .viewer canvas { width: 100%; height: 100%; display: block; }
+/* v51: the game pieces add-on on the vinyl page: a quiet row under the album that opens into a small 3D tray, Trio / Full band and the package price */
+.gpb { margin-top: 18px; border-top: 1px dashed rgba(29,22,18,0.22); padding-top: 12px; }
+.gpb-head { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 4px 0; cursor: pointer; color: inherit; font: inherit; text-align: left; }
+.gpb-head canvas { width: 84px; height: 56px; flex: none; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #fff, #e4ddd0); }
+.gpb-head .t { flex: 1; font-weight: 700; line-height: 1.2; } .gpb-head .t small { display: block; font-weight: 400; opacity: 0.65; font-size: 0.78rem; margin-top: 2px; }
+.gpb-head .from { white-space: nowrap; font-size: 0.9rem; } .gpb s { opacity: 0.5; font-weight: 400; }
+.gpb-head .chev { transition: transform 0.25s; opacity: 0.6; } .gpb.open .gpb-head .chev { transform: rotate(180deg); }
+.gpb-body { display: none; margin-top: 10px; } .gpb.open .gpb-body { display: block; }
+.gpb .viewer.gpb-3d { aspect-ratio: 16 / 9; border-radius: 14px; background: radial-gradient(circle at 50% 38%, #ffffff, #ddd5c6); }
+.gpb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.gpb .seg { display: inline-flex; border-radius: 999px; border: 1px solid rgba(29,22,18,0.3); overflow: hidden; }
+.gpb .seg button { border: 0; background: none; padding: 6px 14px; font: inherit; font-size: 0.88rem; cursor: pointer; color: inherit; }
+.gpb .seg button.on { background: #1d1612; color: #f6f3ec; }
+.gpb-price { font-size: 1rem; white-space: nowrap; } .gpb-price b { font-size: 1.2rem; }
+.gpb.deal .gpb-head .t::before { content: 'Package deal'; display: block; font-size: 0.68rem; letter-spacing: 1.2px; text-transform: uppercase; color: #d23a4a; margin-bottom: 2px; }
+.gpb-angel { margin-top: 14px; font-size: 0.85rem; }
+.gpb-angel summary { cursor: pointer; color: #8a5c0c; list-style: none; display: inline-flex; gap: 8px; align-items: center; } .gpb-angel summary::-webkit-details-marker { display: none; }
+.gpb-angel summary .d { font-weight: 800; letter-spacing: 2px; color: #b8860b; }
+.gpb-angel p { margin: 6px 0 8px; opacity: 0.8; }
+.sheet .cl-price s { opacity: 0.5; font-weight: 400; margin-right: 4px; }
 .viewer .hint {
 position: absolute;
 bottom: 8px;
@@ -984,6 +1004,7 @@ html.edge-on .edge:hover, html.edge-on .edge:focus-visible { opacity: 1; }
 .sleeve-back { position: absolute; left: 4px; top: 4px; font: inherit; font-size: 1rem; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); color: #fff; cursor: pointer; }
 .sleeve-back[hidden] { display: none; }
 .sleeve-hint { text-align: center; font-size: 0.72rem; opacity: 0; transition: opacity 0.4s; margin-top: 2px; letter-spacing: 0.5px; } .sleeve-hint.on { opacity: 0.55; }   /* v45 */
+.sleeve-hint.big { font-size: 1rem; font-weight: 600; letter-spacing: 0.6px; } .sleeve-hint.big.on { opacity: 0.85; }   /* v51: the closed sleeve's "tap to look inside" is bigger */
 .sleeve-tag { position: absolute; transform: translate(-50%, 4px); font-family: 'ArchivoExpBlack', 'KCOraleSans', sans-serif; font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0; transition: opacity 0.4s; pointer-events: none; white-space: nowrap; } .sleeve-tag.on { opacity: 0.8; }
 @media (min-width: 701px) { #orderDlg { width: min(92vw, 640px); } }   /* v44: a roomier product popup on computers (phones keep the full-width sheet) */
 .sheet .prev img { max-width: 100%; max-height: 240px; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
@@ -2733,7 +2754,8 @@ function buildScene(v, p) {
     v.stage.add(head);
   });
 
-  if (withExtras) buildExtras(v, painted, st);   /* die + coin now live on their own trays */
+  if (withExtras && p.bundleTray) bundleBits(v, st);   /* v51: the vinyl page add-on: die and coin on the same tray */
+  else if (withExtras) buildExtras(v, painted, st);   /* die + coin now live on their own trays */
 
   const pr = (n === 1 ? 1.1 : R + 0.85);
   v.tray = { pr, pts: ids.map((id, i) => { const a = (i / n) * Math.PI * 2; return [Math.sin(a) * R, Math.cos(a) * R]; }) };   /* where the tray and the pieces are, for the tap test */
@@ -4061,7 +4083,7 @@ function sheetOptionsHTML(p) {
   if (p.kind === 'vinyl') {
     return `<div class="prev"><canvas id="itemPrev" width="360" height="250"></canvas></div>
       <div class="swatches" role="group" aria-label="Sleeve color">${ALBUM_COLORS.map((c, i) => `<button type="button" class="sw color" data-opt="vinyl:color:${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')}</div>
-      <p class="note cname" id="itemNote"></p>${qtyHTML(p)}`;
+      <p class="note cname" id="itemNote"></p>${qtyHTML(p)}${gpbHTML()}`;   /* v51: + the game pieces add-on */
   }
   if (p.kind === 'shirt') {
     return `<div class="prev"><canvas id="itemPrev" width="360" height="250"></canvas></div><div class="optlabel">Color</div>
@@ -4176,7 +4198,7 @@ function sleeveViewer() {
   const wrap = document.createElement('div'); wrap.className = 'sleeve-wrap';
   const canvas = document.createElement('canvas'); canvas.className = 'sleeve3d'; wrap.appendChild(canvas);
   const label = document.createElement('div'); label.className = 'sleeve-label'; wrap.appendChild(label);
-  const hint = document.createElement('div'); hint.className = 'sleeve-hint'; const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches; const HINTS = { closed: (COARSE ? 'tap' : 'click') + ' to open', focus: 'tap or drag to flip' };   /* v46: a hint on the closed sleeve too */ wrap.appendChild(hint);
+  const hint = document.createElement('div'); hint.className = 'sleeve-hint'; const COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches; const HINTS = { closed: 'tap to look inside', focus: 'tap or drag to flip' };   /* v51: Grant's wording */   /* v46: a hint on the closed sleeve too */ wrap.appendChild(hint);
   const tags = ['cover', 'insert', 'vinyl'].map(n => { const d = document.createElement('div'); d.className = 'sleeve-tag'; d.textContent = n; wrap.appendChild(d); return d; });   /* the little names under each piece */
   const backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'sleeve-back'; backBtn.textContent = '\u2190 back'; backBtn.hidden = true; wrap.appendChild(backBtn);
   let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
@@ -4200,6 +4222,7 @@ function sleeveViewer() {
   const record = piece('record', recMesh);
   const PIECES = [jacket, insert, record], NAMES = { jacket: 'Album art', insert: 'Insert', record: 'Vinyl' };
   PIECES.forEach((p, i) => { p.ph = i * 2.1; });   /* each piece sways on its own beat */
+  let hover = null, hoverK = 0;   /* v51: the piece under the mouse grows a little and wiggles */
   let mode = 'closed', focus = null, openAt = 0, t0 = 0, last = 0, raf = 0, color = '', drag = null, spinA = 0, camZ = 0;   /* spinA: the closed sleeve's slow full turn; camZ: the camera eases in close for the lone sleeve and back out for all three */
   const setT = (pc, x, y, z, s, ry) => { const t = pc.t; t.x = x; t.y = y; t.z = z; t.s = s; if (ry != null) t.ry = ry; };
   const nearestFace = ry => Math.round(ry / Math.PI) * Math.PI;   /* (0 = front, PI = back, ...) */
@@ -4211,10 +4234,10 @@ function sleeveViewer() {
     others.forEach((p, i) => setT(p, i ? 2.75 : -2.75, -0.95, -2.2, 0.5, nearestFace(p.t.ry)));
   }
   function setLabel() {
-    hint.textContent = mode === 'closed' ? HINTS.closed : HINTS.focus; hint.classList.toggle('on', mode === 'focus' || mode === 'closed');
+    hint.textContent = mode === 'closed' ? HINTS.closed : HINTS.focus; hint.classList.toggle('on', mode === 'focus' || mode === 'closed'); hint.classList.toggle('big', mode === 'closed');
     if (mode !== 'focus') { label.textContent = ''; return; }
     const side = Math.cos(focus.p.ry) >= 0 ? 'front' : 'back';
-    label.textContent = NAMES[focus.name] + ' \u2013 ' + side;
+    label.textContent = NAMES[focus.name] + ' \u2013 ' + (focus.name === 'record' ? (side === 'front' ? 'A side' : 'B side') : side);   /* v51: the record says A side / B side */
   }
   function expand() {
     if (mode !== 'closed') return;
@@ -4237,16 +4260,21 @@ function sleeveViewer() {
   };
   const camFor = () => {   /* v46: how far back the camera sits: close in for the lone sleeve (so it fills the space), further for all three side by side */
     const tv = Math.tan(camera.fov * Math.PI / 360);
-    if (mode === 'closed') { const hw = 1.55 * 1.12; return Math.max(hw / tv, hw / (tv * camera.aspect)) + 0.25; }
+    if (mode === 'closed') { const hw = 1.55 * 1.34; return Math.max(hw / tv, hw / (tv * camera.aspect)) + 0.25; }
     const halfW = 3.45, halfH = 1.95;
     return Math.max(halfH / tv, halfW / (tv * camera.aspect)) + 0.3;
   };
   const place = now => { const z = camFor(); camZ = now || !camZ ? z : camZ + (z - camZ) * 0.08; camera.position.set(0, 0.1, camZ); camera.lookAt(0, 0, 0);
   };
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  const closedHit = e => {   /* v51: the closed sleeve can be tapped anywhere in the square it fills facing you, even while it is turned edge-on */
+    const r = canvas.getBoundingClientRect(), c = new THREE.Vector3(0, 0, 0).project(camera), k = new THREE.Vector3(jacket.p.s, jacket.p.s, 0).project(camera);
+    const cx = r.left + (c.x + 1) / 2 * r.width, cy = r.top + (1 - c.y) / 2 * r.height, hw = (k.x - c.x) / 2 * r.width, hh = (k.y - c.y) / 2 * r.height;
+    return Math.abs(e.clientX - cx) <= hw && Math.abs(e.clientY - cy) <= hh;
+  };
   const pickAt = e => { const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); const hit = ray.intersectObjects(PIECES.filter(p => p.g.visible).map(p => p.obj), false)[0]; return hit ? PIECES.find(p => p.obj === hit.object) : null; };
   const spring = (pc, dt) => {   /* a springy move toward the target: a little overshoot, then it settles (the "elastic" landing) */
-    const k = 0.09, d = 0.78;
+    const k = 0.085, d = 0.7;   /* v51: a little less bounce (was 0.09 / 0.78) */
     ['x', 'y', 'z', 's', 'ry'].forEach(q => { if (q === 'ry' && drag && drag.p === pc) return; const v = pc.v[q] + (pc.t[q] - pc.p[q]) * k * dt; pc.v[q] = v * Math.pow(d, dt); pc.p[q] += pc.v[q] * dt; });
   };
   const loop = t => {
@@ -4256,10 +4284,12 @@ function sleeveViewer() {
     const dt = Math.min(3, (t - (last || t)) / 16.67) || 1; last = t;
     if (mode === 'closed' && !REDUCE) spinA += dt * 0.012;   /* v46: the lone sleeve turns all the way round, slowly, until you open it */
     place(false);
+    hoverK += ((hover ? 1 : 0) - hoverK) * Math.min(1, 0.15 * dt);
     PIECES.forEach(pc => {
       spring(pc, dt);
       const sway = mode === 'closed' ? (pc === jacket ? spinA : 0) : (pc.g.visible && !(drag && drag.p === pc) ? Math.sin(t / 1300 + pc.ph) * 0.3 : 0);   /* v46: open, every piece sways clearly back and forth, the big one too (not while you are turning it); closed, the sleeve spins */
-      pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s)); pc.g.rotation.y = pc.p.ry + sway;
+      const hv = pc === hover && !(drag && drag.p === pc) ? hoverK : 0;
+      pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s) * (1 + 0.06 * hv)); pc.g.rotation.y = pc.p.ry + sway; pc.g.rotation.z = REDUCE ? 0 : Math.sin(t / 70) * 0.035 * hv * Math.max(0, Math.sin(t / 520));   /* v51: hover = a little bigger and a small wiggle */
     });
     if (mode === 'focus') setLabel();
     PIECES.forEach((pc, i) => {   /* the names sit just under each piece while all three are showing */
@@ -4273,18 +4303,20 @@ function sleeveViewer() {
   canvas.addEventListener('pointerdown', e => { const p = pickAt(e); drag = { x: e.clientX, x0: e.clientX, p: mode === 'focus' && p === focus ? focus : null, hit: p }; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} });
   canvas.addEventListener('pointermove', e => {
     if (drag) { if (drag.p) { const dx = e.clientX - drag.x; drag.p.p.ry += dx * 0.012; drag.p.t.ry = drag.p.p.ry; drag.p.v.ry = 0; canvas.classList.add('grabbing'); } drag.x = e.clientX; return; }
-    const p = pickAt(e); canvas.style.cursor = p ? (mode === 'focus' && p === focus ? 'grab' : 'pointer') : 'default';
+    const p = pickAt(e); hover = mode === 'closed' ? (closedHit(e) ? jacket : null) : (p && p.g.visible ? p : null);
+    canvas.style.cursor = mode === 'closed' ? (hover ? 'pointer' : 'default') : p ? (mode === 'focus' && p === focus ? 'grab' : 'pointer') : 'default';
   });
   const up = e => {
     const d = drag; drag = null; canvas.classList.remove('grabbing'); if (!d) return;
     const moved = Math.abs(e.clientX - d.x0) > 6;
     if (d.p) { const f = d.p; if (!moved) f.t.ry = nearestFace(f.p.ry) + Math.PI; else f.t.ry = nearestFace(f.p.ry); return; }   /* tap = flip it over; a drag settles on the nearest side */
     if (moved) return;
-    if (mode === 'closed') expand();
+    if (mode === 'closed') { if (closedHit(e)) expand(); }   /* v51: anywhere on the sleeve's square, even edge-on */
     else if (mode === 'open') { if (d.hit) focusOn(d.hit); }
     else if (d.hit && d.hit !== focus) focusOn(d.hit);   /* focus: tapping one of the small pieces switches straight to it */
     else overview();   /* ...and the empty space goes back to all three */
   };
+  canvas.addEventListener('pointerleave', () => { hover = null; });
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', () => { drag = null; canvas.classList.remove('grabbing'); });
   SLEEVE = {
     canvas: wrap,
@@ -4411,7 +4443,9 @@ function openSheet(pid, justThis) {
   const st = S[pid];
   if (cur.type === 'single' && st.pick.size === 0) { st.pick.set(st.view, 1); piecesChanged(pid); }   /* an empty order starts with one piece */
   $('#sheetTitle').innerHTML = symHTML(cur.type === 'deluxe' ? 'Angel Investor inquiry' : cur.name);   /* (store items open here too) */
+  GPB.open = false; GPB.deal = false; GPB.afterVinyl = false; $('#addCart').textContent = 'Add to cart';   /* v51 */
   $('#sheetOptions').innerHTML = sheetOptionsHTML(cur);
+  gpbSync();
   renderShip();
   promoShow();
   refreshCards();
@@ -4473,7 +4507,7 @@ document.addEventListener('click', e => {
    ===================================================================== */
 const CART = { lines: [], bill: false, ship: 'us' };
 const CART_KEY = 'fearjoyStoreCart';
-function cartSave() { try { sessionStorage.setItem(CART_KEY, JSON.stringify({ lines: CART.lines, bill: CART.bill })); } catch (e) {} }
+function cartSave() { dealSync(); try { sessionStorage.setItem(CART_KEY, JSON.stringify({ lines: CART.lines, bill: CART.bill })); } catch (e) {} }
 (function cartLoad() {   /* the cart survives a refresh (this tab only) */
   try {
     const d = JSON.parse(sessionStorage.getItem(CART_KEY) || 'null');
@@ -4538,11 +4572,12 @@ function gpHTML() {
   const c = gpColor(gpShown());
   return `<div class="gp"><div class="gp-top"><span class="gp-name">Game pieces<small>Tap the die to pick a color</small></span><button type="button" class="gp-die" data-cl-gpdie="1" aria-expanded="${GP.open}" aria-label="Die color: ${esc(c.name)}. Tap to choose"><img id="gpDieImg" alt="" src="${dieSwatchURL(c)}"></button></div>`
     + (GP.open ? '<div class="swatches" role="group" aria-label="Die color">' + GP.ids.map(id => { const k = gpColor(id); return `<button type="button" class="sw dice${id === GP.die ? ' on' : ''}" data-cl-gpc="${id}" style="background-image:url(${dieSwatchURL(k)})" aria-label="${esc(k.name)}" title="${esc(k.name)}"></button>`; }).join('') + '</div>' : '')
-    + `<div class="gp-btns"><button type="button" class="chip" data-cl-gp="core-trio">+ Trio ${money(getP('core-trio').price)}</button><button type="button" class="chip" data-cl-gp="full-band">+ Full band ${money(getP('full-band').price)}</button></div></div>`;
+    + `<div class="gp-btns">${['core-trio', 'full-band'].map(k => `<button type="button" class="chip" data-cl-gp="${k}">+ ${k === 'core-trio' ? 'Trio' : 'Full band'} ${vinylCount() > dealCount() ? '<s>' + money(getP(k).price) + '</s> ' + money(DEAL[k]) : money(getP(k).price)}</button>`).join('')}</div></div>`;   /* v51: package price while a vinyl in the cart has no pieces yet */
 }
 function gpAdd(kit) {
   const id = gpShown();
   ['core-trio', 'full-band'].forEach(k => setDie(k, id));
+  if (vinylCount() > dealCount()) { const l = defaultLine(kit); cartAdd(Object.assign(l, { key: l.key + ':deal', detail: l.detail + DEAL_NOTE, price: DEAL[kit], was: l.price, deal: kit }), true); toast('Added to cart at the package price'); return; }   /* v51 */
   cartAdd(defaultLine(kit), true); toast('Added to cart');
 }
 
@@ -4581,7 +4616,7 @@ function cartRender() {
       ${l.key.indexOf('poster') === 0 ? `<img class="cl-img" alt="" src="${esc(encodeURI(CONFIG.loreFolder + CONFIG.posterImage))}">` : `<canvas class="cl-img" width="360" height="250" data-clth="${i}"></canvas>`}
       <div class="cl-main"><span class="cl-name">${esc(l.label)}</span><span class="cl-detail">${esc(l.detail || '')}${l.shirt != null ? `<select data-cl-size="${i}" aria-label="Shirt size">${SIZE_OPTS.replace('value="' + l.size + '"', 'value="' + l.size + '" selected')}</select>` : ''}</span></div>
       <div class="stepper"><button type="button" data-cl-q="${i}:-1" aria-label="Fewer">-</button><span>${l.qty}</span><button type="button" data-cl-q="${i}:1" aria-label="More">+</button></div>
-      <span class="cl-price">${money(l.price * l.qty)}</span>
+      <span class="cl-price">${l.was ? '<s>' + money(l.was * l.qty) + '</s>' : ''}${money(l.price * l.qty)}</span>
       <button type="button" class="cl-x" data-cl-rm="${i}" aria-label="Remove">&times;</button></div>`).join('') + billRow + (has ? '' : '<p class="note">Add something and the $2 comes off.</p>') : '<p class="note">Your cart is empty. Tap anything on the table to order it, then choose Add to cart.</p>';
   $$('#cartLines canvas[data-clth]').forEach(cv => { const l = CART.lines[Number(cv.dataset.clth)]; if (l) cartThumb(cv, l); });
   const bi = $('#cartLines img[data-clbill]'); if (bi && viewers.desk && viewers.desk.billSrc) bi.src = viewers.desk.billSrc();
@@ -4668,10 +4703,92 @@ $('#addCart').addEventListener('click', () => {
   if (!cur) return;
   const l = lineFromProduct(cur);
   if (!l) { toast('Pick a piece first'); return; }
+  if (GPB.afterVinyl) { closeSheet(); return; }   /* v51: "No thanks, done" */
   cartAdd(l);
+  if (cur.kind === 'vinyl' && !CART.lines.some(x => x.key.indexOf('kit:') === 0) && $('#gpb')) {   /* v51: the vinyl is in; offer the pieces as a package deal before closing */
+    GPB.open = true; GPB.deal = true; GPB.afterVinyl = true; gpbSync();
+    $('#addCart').textContent = 'No thanks, done';
+    $('#gpb').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+    return;
+  }
   closeSheet();
 });
 
+
+/* v51: the game pieces add-on on the vinyl page. Trio or Full band at a package price with the vinyl (DEAL), a small 3D tray that only appears when opened,
+   and a quiet Angel Investor link. After the vinyl goes in the cart (and no pieces yet), the sheet stays open and offers the package deal. */
+const DEAL = { 'core-trio': 9, 'full-band': 12 };
+const DEAL_NOTE = ' (package deal with the vinyl)';
+const GPB = { open: false, kit: 'core-trio', deal: false, afterVinyl: false };
+const vinylCount = () => CART.lines.filter(l => l.key.indexOf('vinyl:') === 0).reduce((a, l) => a + l.qty, 0);
+const dealCount = () => CART.lines.filter(l => l.deal).reduce((a, l) => a + l.qty, 0);
+function gpbHTML() {
+  const reg = getP(GPB.kit).price;
+  return `<div class="gpb${GPB.open ? ' open' : ''}${GPB.deal ? ' deal' : ''}" id="gpb">
+    <button type="button" class="gpb-head" data-gpb="toggle" aria-expanded="${GPB.open}"><canvas id="gpbThumb" width="168" height="112"></canvas><span class="t">Add game pieces<small>Play the board on the back cover</small></span><span class="from">from <s>${money(getP('core-trio').price)}</s> <b>${money(DEAL['core-trio'])}</b></span><span class="chev">\u25BE</span></button>
+    <div class="gpb-body">
+      <div class="viewer gpb-3d" id="gpb3d"></div>
+      <div class="gpb-row"><div class="seg" role="group" aria-label="Which kit"><button type="button" data-gpb="kit:core-trio" class="${GPB.kit === 'core-trio' ? 'on' : ''}">Trio</button><button type="button" data-gpb="kit:full-band" class="${GPB.kit === 'full-band' ? 'on' : ''}">Full band</button></div>
+      <span class="gpb-price" id="gpbPrice"><s>${money(reg)}</s> <b>${money(DEAL[GPB.kit])}</b></span>
+      <button type="button" class="chip on" data-gpb="add" id="gpbAdd">Add game pieces</button></div>
+      <details class="gpb-angel"><summary><span class="d">$$$</span>Angel Investor Edition<span class="d">$$$</span></summary><p>The one-of-one, hand-painted set with a signed record and more. $444.</p><button type="button" class="chip" data-gpb="angel">Take a look</button></details>
+    </div></div>`;
+}
+function gpbSync() {
+  const el = $('#gpb'); if (!el) return;
+  el.classList.toggle('open', GPB.open); el.classList.toggle('deal', GPB.deal);
+  el.querySelector('.gpb-head').setAttribute('aria-expanded', GPB.open);
+  $$('#gpb [data-gpb^="kit:"]').forEach(b => b.classList.toggle('on', b.dataset.gpb === 'kit:' + GPB.kit));
+  $('#gpbPrice').innerHTML = `<s>${money(getP(GPB.kit).price)}</s> <b>${money(DEAL[GPB.kit])}</b>`;
+  $('#gpbAdd').textContent = vinylCount() > dealCount() ? 'Add game pieces' : 'Add vinyl + pieces';
+  const th = $('#gpbThumb'); if (th && !th.dataset.drawn) { th.dataset.drawn = 1; drawPiecesPrev(th.getContext('2d'), th.width, th.height, 'core-trio'); }
+  if (GPB.open) gpb3d();
+}
+function gpb3d() {
+  if (!HAVE_GL) return;
+  const el = $('#gpb3d'); if (!el) return;
+  const bp = Object.assign({}, getP(GPB.kit), { bundleTray: true });
+  let v = viewers.gpb;
+  if (v && v.el !== el) { try { v.renderer.dispose(); v.renderer.forceContextLoss(); } catch (x) {} delete viewers.gpb; v = null; }
+  if (!v) { v = makeViewer(el, bp); if (v) viewers.gpb = v; return; }
+  if (v.p.id !== bp.id) { v.p = bp; buildScene(v, bp); }
+}
+function bundleBits(v, st) {   /* the plain die and the marble coin from the pieces popup, on the same tray as the pieces */
+  const die = makeDie('#ffffff', '#111111'); recolorDie(die, st.die); die.scale.setScalar(1.25); die.position.set(-0.5, 0.29, -0.1); die.rotation.y = 0.5; v.stage.add(die);
+  const cg = new THREE.Group(); cg.position.set(0.55, 0.3 * 1.3 + 0.01, -0.3); v.stage.add(cg);
+  const coin = makeCoin(false); coin.scale.setScalar(1.3); coin.rotation.x = Math.PI / 2; cg.add(coin);
+  v.onFrame = t => { cg.rotation.y = REDUCE ? 0.5 : t * 0.0011; };
+}
+function gpbAdd() {
+  const kit = GPB.kit, p = getP(kit), st = S[kit];
+  let both = false;
+  if (vinylCount() <= dealCount() && cur && cur.kind === 'vinyl') { const vl = lineFromProduct(cur); if (vl) { cartAdd(vl, true); both = true; } }
+  const dn = (DIE_COLORS.find(x => x.id === st.die) || {}).name || '';
+  cartAdd({ key: 'kit:' + kit + ':' + st.die + ':deal', label: p.name, detail: 'Die color: ' + dn + DEAL_NOTE, price: DEAL[kit], was: p.price, qty: 1, deal: kit }, true);
+  toast(both ? 'Added to cart: vinyl + ' + p.name : 'Added to cart: ' + p.name + ' at the package price');
+  closeSheet();
+}
+function dealSync() {   /* the package price only counts once per vinyl in the cart; extra kits go back to the regular price */
+  let left = vinylCount();
+  CART.lines.slice().forEach(l => {
+    if (!l.deal) return;
+    const n = Math.min(l.qty, left), over = l.qty - n; left -= n;
+    if (over > 0) {
+      const key = l.key.replace(/:deal$/, ''), ex = CART.lines.find(x => x.key === key);
+      if (ex) ex.qty = Math.min(99, ex.qty + over); else CART.lines.push({ key, label: l.label, detail: l.detail.replace(DEAL_NOTE, ''), price: l.was, qty: over });
+      l.qty = n;
+    }
+  });
+  CART.lines = CART.lines.filter(l => l.qty >= 1);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-gpb]'); if (!b) return;
+  const a = b.dataset.gpb;
+  if (a === 'toggle') { GPB.open = !GPB.open; gpbSync(); }
+  else if (a.indexOf('kit:') === 0) { GPB.kit = a.slice(4); gpbSync(); }
+  else if (a === 'add') gpbAdd();
+  else if (a === 'angel') { closeSheet(); setTimeout(() => { openKits(); setTimeout(() => { const c = $('#p-deluxe'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' }); }, 60); }, 60); }
+});
 /* ---------- the two dollar bill: tap it on the table, it pops up, then flies into the cart ---------- */
 let billBusy = false;
 function takeBill(x, y, src) {
