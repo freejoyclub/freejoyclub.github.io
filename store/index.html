@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- STORE (v25) -->
+<!-- STORE (v26) -->
 <html lang="en" class="edge-on">
 <head>
 <meta charset="UTF-8" />
@@ -1485,9 +1485,9 @@ const PRODUCTS = [
   {
     id: 'deluxe', type: 'deluxe', name: 'Angel Investor Edition', price: 444, cta: 'Inquire', badge: 'One of one',
     pieces: ['jesse', 'marco', 'grant'],
-    blurb: 'The only one ever made. This hand-finished edition is the best way to support our fully-independent art.',
-    includes: ['Hand-painted resin pieces (Jesse, Marco, Grant)', 'Signed record: The Game on transparent ruby red vinyl', 'Dichroic glass die (color-shifting, iridescent)', 'Brass Fearjoy coin (made by Jesse)', 'Golden trays', 'Free entry to any future show'],
-    more: ['Fully unique, collectible, made by Jesse', 'Any piece of clothing from the merch store', 'Handwritten lyric sheet', "You'll be added to the album credits", 'Heads are high-quality resin, not plastic']
+    blurb: 'The only one ever made. Made by Jesse and hand-painted by Justin, it is the best way to support our fully-independent art.',
+    includes: ['Hand-painted resin pieces (Jesse, Marco, Grant)', 'Signed record: The Game on transparent ruby red vinyl', 'Dichroic glass die (color-shifting, iridescent)', 'Brass Fearjoy coin (made by Jesse)', 'Any piece of clothing from the merch store', 'Free entry to any future show'],
+    more: ['Fully unique and collectible', 'Handwritten lyric sheet', "You'll be added to the album credits", 'Heads are high-quality resin, not plastic']
   }
 ];
 
@@ -2238,12 +2238,7 @@ function coinFaceShiny(text, base, ink, fancy) {   /* fancy: a beaded border, fi
   c.width = c.height = 256;
   const g = c.getContext('2d');
   const draw = () => {
-  const rg = g.createRadialGradient(96, 90, 8, 128, 128, 160);
-  rg.addColorStop(0, shadeHex(base, 0.35)); rg.addColorStop(0.5, base); rg.addColorStop(1, shadeHex(base, -0.3));
-  g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
-  const st = g.createLinearGradient(40, 0, 216, 256);   /* polished streak */
-  st.addColorStop(0.28, 'rgba(255,255,255,0)'); st.addColorStop(0.42, 'rgba(255,250,235,0.32)'); st.addColorStop(0.55, 'rgba(255,255,255,0)');
-  g.fillStyle = st; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = base; g.fillRect(0, 0, 256, 256);   /* v45: plain metal (no painted highlight or streak): the real reflections do the shine */
   g.lineWidth = 7; g.strokeStyle = shadeHex(base, 0.45); g.beginPath(); g.arc(128, 128, 114, 0, Math.PI * 2); g.stroke();   /* raised rim */
   g.lineWidth = 3; g.strokeStyle = shadeHex(base, -0.45); g.beginPath(); g.arc(128, 128, 106, 0, Math.PI * 2); g.stroke();
   if (fancy) {
@@ -2782,7 +2777,8 @@ function makeStore(el) {
   tableTop.position.set(0, -0.08, TZ);
   tableTop.userData.tag = 'block';
   stage.add(tableTop); hits.push(tableTop);
-  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(s => box(0.22, -0.16 - FLOOR, 0.22, legWood, s[0] * (TW / 2 - 0.22), (FLOOR - 0.16) / 2, TZ + s[1] * (TD / 2 - 0.22)));
+  const tableLegWood = new THREE.MeshStandardMaterial({ color: 0x1a0f08, map: legGrain, roughness: 0.7 });   /* v45: the table legs are much darker */
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(s => box(0.22, -0.16 - FLOOR, 0.22, tableLegWood, s[0] * (TW / 2 - 0.22), (FLOOR - 0.16) / 2, TZ + s[1] * (TD / 2 - 0.22)));
   blob(TW + 1.6, TD + 1.3, 0, TZ, 0.75).position.y = FLOOR + 0.004;
 
   const floorM = noHit(new THREE.Mesh(new THREE.PlaneGeometry(28, 9.4), new THREE.MeshStandardMaterial({ color: 0x2a1815, roughness: 0.95, transparent: true, alphaMap: mkTex(512, 128, (g, w, h) => {
@@ -2898,7 +2894,8 @@ function makeStore(el) {
     let ph = 1.6, pw = ph * asp; if (pw > 1.4) { pw = 1.4; ph = pw / asp; }
     const bd = 0.11, wood2 = std(0x5e3a20, 0.6, 0.1);
     const pic = noHit(new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.3 }))); pic.position.z = 0.02; paintG.add(pic);
-    [[pw + bd * 2, bd, 0, (ph + bd) / 2], [pw + bd * 2, bd, 0, -(ph + bd) / 2], [bd, ph, -(pw + bd) / 2, 0], [bd, ph, (pw + bd) / 2, 0]].forEach(q => { const m = noHit(new THREE.Mesh(new THREE.BoxGeometry(q[0], q[1], 0.1), wood2)); m.position.set(q[2], q[3], 0.05); paintG.add(m); });
+    const frameWood = (w, h) => { const t = new THREE.TextureLoader().load('/images/wood-tv.jpg'); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; const vert = h > w; t.center.set(0.5, 0.5); if (vert) t.rotation = Math.PI / 2; t.repeat.set((vert ? h : w) / 2.2, (vert ? w : h) / 2.2); return new THREE.MeshStandardMaterial({ map: t, color: 0xc8a888, roughness: 0.6 }); };   /* v45: real wood on the Patreon frame, the grain running along each side */
+    [[pw + bd * 2, bd, 0, (ph + bd) / 2], [pw + bd * 2, bd, 0, -(ph + bd) / 2], [bd, ph, -(pw + bd) / 2, 0], [bd, ph, (pw + bd) / 2, 0]].forEach(q => { const m = noHit(new THREE.Mesh(new THREE.BoxGeometry(q[0], q[1], 0.1), frameWood(q[0], q[1]))); m.position.set(q[2], q[3], 0.05); paintG.add(m); });
     hitBox(pw + bd * 2 + 0.1, ph + bd * 2 + 0.1, 0.3, 0, 0, 0.05, 'painting', paintG);
     paintG.visible = true;
   };
