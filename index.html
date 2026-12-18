@@ -1013,7 +1013,7 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <button type="button" class="rk rk-grp rk-keep c-bg" data-sub="audio" aria-haspopup="true" aria-expanded="false">Audio<span class="rk-arrow">&#9656;</span></button>
 <div class="rack-sub" id="sub-album" role="menu">
 <button type="button" class="rk rk-back rk-keep">&#9666; Menu</button>
-<a class="rk c-store" href="/store/">Buy the Album</a>
+<a class="rk c-store" href="/store/?open=vinyl">Buy the Album</a>
 <button type="button" class="rk c-stream" data-open="soon">Stream the Album (soon)</button>
 <a class="rk c-album" href="/LP1/">Album Companion</a>
 </div>
@@ -2874,6 +2874,7 @@ function makeDesk(el) {
 
   /* ---- v32: the opening. The view zooms head-on into the TV, a video plays behind the CRT lines, "welcome to FEARJOY" fades in and out, then (phones and tablets) the TV asks: CLASSIC (drag to look) or VR (allow motion). VR asks for motion from that very tap. Nothing on the table can be tapped until this is over. ---- */
   const needChoice = !REDUCE && hasSensor && !sessDenied;
+  let INTRO_SEEN = false; try { INTRO_SEEN = localStorage.getItem('fjIntroSeen') === '1'; } catch (x) {}   /* (set once the VR / classic choice has been made) */
   function gateOn() { return !!intro.gate && !intro.back; }
   const INT = { k: 0, e: 0 };
   let gameCh = 0;   /* v33: while the TV is on the game channel (Jesse's bust floating over the board), the time it came on */   /* the opening camera: k = 0 desk view .. 1 TV close-up, e = the eased version */
@@ -2947,6 +2948,7 @@ function makeDesk(el) {
     let done = false;
     const go = ok => {
       if (done) return; done = true; intro.vr = !!ok;
+      try { localStorage.setItem('fjIntroSeen', '1'); } catch (x) {}
       if (IU.sel) IU.sel.classList.remove('on'); if (IU.box) IU.box.classList.add('out');
       intro.back = performance.now(); LK.dirty = true;
     };
@@ -4138,7 +4140,7 @@ function makeDesk(el) {
     hideSecretTV(); endLore();
     infoBlink = true; infoBlinkT = performance.now(); drawInfo();
     infoM.visible = true; adJesse.visible = infoKind === 'ad'; adRecG.visible = infoKind === 'vinyl'; defScreen(false); info = performance.now();
-    if (infoKind !== 'coin' && (!infoAuto || !adSndDone)) { Sound.oneUp(); adSndDone = true; }
+    /* deferred batch: no sound when the order ad pops up */
   }
   function hideInfoTV() { if (!info) return; info = 0; infoAuto = false; infoM.visible = false; adJesse.visible = false; adRecG.visible = false; defScreen(!menuOn && !secret && !lore); }
   function adNow(kind) {   /* a little static, then the ad / the record ad / INSERT COIN on the TV */
@@ -4506,6 +4508,7 @@ function makeDesk(el) {
   function introTick(now) {
     if (!intro.init) { intro.init = true; introVideoInit(); warmUp(); return; }   /* v35: the heavy one-off work (the clip, shaders, textures) is done first, before the clock and the zoom start, so nothing can stall the zoom */
     if (!intro.t0) { intro.t0 = now; intro.tl = now; }
+    if (!intro.back && INTRO_SEEN) { intro.chosen = true; intro.back = now; intro.zp = 0; }   /* deferred batch: a return visit skips the TV zoom and the welcome; the table just drops in */
     const sec = (now - intro.t0) / 1000;
     if (intro.tl && !intro.posterOk && ldImg.complete) { intro.posterOk = true; drawIntro(now); }
     if (!IV.shown) {   /* static on the screen while the camera zooms in, then straight to the clip once it plays (its first frame is loaded under the static) */
@@ -4654,7 +4657,7 @@ function makeDesk(el) {
       else setTimeout(() => flyOpen({   /* v45: no record link yet: the record and its cover fly up, the record slides in, the cover flips to its white back and that becomes the "Send me the album" form */
         face: '/images/album/back-white.jpg', label: CONFIG.vinylLabel, discImg: (() => { try { return vinylTex.image.toDataURL(); } catch (x) { return ''; } })(),
         cover: screenRectOf(board, v.camera, v.renderer.domElement), disc: screenRectOf(vinylG, v.camera, v.renderer.domElement), hide: [vinylG],
-        done: () => { mailDlg.classList.add('whiteback'); openMail(true); }
+        done: () => { location.href = '/store/?open=vinyl'; }   /* deferred batch: the record now opens the vinyl page on the store (was the email form) */
       }), REDUCE ? 0 : 250);
     }
     else if (tag === 'radio') openSoon('Streaming', 'Streaming links coming soon.');

@@ -398,6 +398,7 @@ user-select: none;
 .gpb-angel summary { cursor: pointer; color: #8a5c0c; list-style: none; display: inline-flex; gap: 8px; align-items: center; } .gpb-angel summary::-webkit-details-marker { display: none; }
 .gpb-angel summary .d { font-weight: 800; letter-spacing: 2px; color: #b8860b; }
 .gpb-angel p { margin: 6px 0 8px; opacity: 0.8; }
+.gpb-angel .chip { background: var(--sb-bg); color: var(--sb-ink); border-color: var(--sb-line); }   /* deferred batch: "Take a look" uses the store button color (was white on white) */
 .sheet .cl-price s { opacity: 0.5; font-weight: 400; margin-right: 4px; }
 .viewer .hint {
 position: absolute;
@@ -1352,7 +1353,7 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <button type="button" class="rk rk-grp rk-keep c-breathe" data-sub="bm" aria-haspopup="true" aria-expanded="false">Breathe / Move<span class="rk-arrow">&#9656;</span></button>
 <button type="button" class="rk rk-grp rk-keep c-contact" data-sub="touch" aria-haspopup="true" aria-expanded="false">Get in touch<span class="rk-arrow">&#9656;</span></button>
 <button type="button" class="rk rk-grp rk-keep c-bg" data-sub="audio" aria-haspopup="true" aria-expanded="false">Audio<span class="rk-arrow">&#9656;</span></button>
-<a class="rk c-home" href="https://freejoy.club" data-go="Go to Fearjoy's home page?">Home</a>
+<a class="rk c-home" href="/" data-go="Go to Fearjoy's home page?">Home</a>
 <button type="button" id="howBtn" hidden aria-hidden="true"></button>
 <div class="rack-sub" id="sub-album" role="menu">
 <button type="button" class="rk rk-back rk-keep">&#9666; Menu</button>
@@ -4187,7 +4188,7 @@ function sheetOptionsHTML(p) {
 }
 
 /* shipping choices on the order sheet: one is always picked, and it is added to the Venmo amount */
-const shipUS = p => calc(p).total >= CONFIG.freeShipOver ? 0 : CONFIG.shipFlat;   /* v53: $4 flat in the US, free at $40 or more */
+const shipUS = p => (promo && promo.ship) || calc(p).total >= CONFIG.freeShipOver ? 0 : CONFIG.shipFlat;   /* v53: $4 flat in the US, free at $40 or more */
 const SHIP = [
   { id: 'us', label: p => 'Continental US: ' + (shipUS(p) ? money(shipUS(p)) + ' (free at ' + money(CONFIG.freeShipOver) + '+)' : 'free'), short: 'Continental US', cost: p => shipUS(p) },
   { id: 'pickup', label: () => 'Local Milwaukee pickup: $0', short: 'Milwaukee pickup', cost: () => 0 },
@@ -4197,18 +4198,19 @@ let shipId = 'us';
 
 /* discount codes: PLAYER and a number is that many percent off (checked here in the page only) */
 let promo = null;
-const promoParse = str => { const m = /^PLAYER0*(\d{1,2})$/i.exec(String(str).trim()); const n = m ? Number(m[1]) : 0; return n >= 1 && n <= 30 ? { code: 'PLAYER' + n, pct: n } : null; };
+const promoParse = str => { if (/^FREESHIP$/i.test(String(str).trim())) return { code: 'FREESHIP', pct: 0, ship: true };   /* deferred batch: the game's free shipping drop */
+  const m = /^PLAYER0*(\d{1,2})$/i.exec(String(str).trim()); const n = m ? Number(m[1]) : 0; return n >= 1 && n <= 30 ? { code: 'PLAYER' + n, pct: n } : null; };
 try { const _q = new URLSearchParams(location.search).get('code'); if (_q) promo = promoParse(_q); } catch (e) {}
 function promoShow() {   /* fill the little dropdown from what was applied before */
   $('#promoIn').value = promo ? promo.code : '';
-  $('#promoMsg').textContent = promo ? promo.code + ' applied: ' + promo.pct + '% off.' : '';
+  $('#promoMsg').textContent = promo ? promo.code + ' applied: ' + (promo.ship ? 'free US shipping.' : promo.pct + '% off.') : '';
   $('#promoBox').open = !!promo;
 }
 function applyPromo() {
   const raw = $('#promoIn').value.trim();
   promo = promoParse(raw);
   if (cur) updateSheet();
-  $('#promoMsg').textContent = promo ? promo.code + ' applied: ' + promo.pct + '% off.' : (raw ? 'That code is not valid.' : '');
+  $('#promoMsg').textContent = promo ? promo.code + ' applied: ' + (promo.ship ? 'free US shipping.' : promo.pct + '% off.') : (raw ? 'That code is not valid.' : '');
   if (promo) $('#promoIn').value = promo.code;
 }
 $('#promoApply').addEventListener('click', applyPromo);
@@ -4392,7 +4394,7 @@ function sleeveViewer() {
       const swT = mode === 'closed' || zoomed ? 0 : (pc.g.visible && !(drag && drag.p === pc) && t - openAt > 1300 ? Math.sin(t / 1300 + pc.ph) * 0.3 : 0);   /* v46: open, every piece sways clearly back and forth, the big one too (not while you are turning it); closed, the sleeve spins */
       pc.sw += (swT - pc.sw) * Math.min(1, 0.05 * dt);   /* v52: the sway eases in and out, so nothing ever jumps from where it is */
       const sway = mode === 'closed' ? (pc === jacket ? spinA : 0) : pc.sw;
-      const hv = pc === hover && !(drag && drag.p === pc) && !zoomed ? hoverK : 0;
+      pc.hk = (pc.hk || 0) + ((pc === hover && !(drag && drag.p === pc) && !zoomed ? 1 : 0) - (pc.hk || 0)) * Math.min(1, 0.12 * dt); const hv = pc.hk;   /* deferred batch: each piece eases in AND out of its hover (no snap when the mouse leaves) */
       pc.g.position.set(pc.p.x, pc.p.y, pc.p.z); pc.g.scale.setScalar(Math.max(0.01, pc.p.s) * (1 + 0.03 * hv)); pc.g.rotation.y = pc.p.ry + sway; pc.g.rotation.z = REDUCE ? 0 : Math.sin(t / 260) * 0.018 * hv;   /* v51: hover = a little bigger and a small wiggle (v52: gentler and smooth) */
     });
     if (mode === 'focus') setLabel();
@@ -4616,6 +4618,7 @@ function updateSheet() {
   $('#copyDM').style.display = p.type === 'deluxe' ? 'none' : '';
   $('#addCart').style.display = p.type === 'deluxe' || p.kind === 'vinyl' ? 'none' : '';   /* v53: the vinyl page has its own two buttons */
   const vb = $('#vinylAdd'); if (vb && !VB.added) vb.textContent = 'Add vinyl to cart \u00b7 ' + money(c.sub);
+  const gb = $('#gpbAdd'); if (gb && p.kind === 'vinyl' && !GPB.added && vinylCount() <= dealCount()) gb.textContent = 'Add vinyl + pieces \u00b7 ' + money(c.sub + DEAL[GPB.kit]);   /* deferred batch: keeps the pieces button price in step with the vinyl quantity */
   $('#sheetPrice').innerHTML = p.type === 'deluxe' || p.kind === 'vinyl' ? '' : (c.qty > 1 ? '<span>' + esc(c.qty + ' x ' + money(p.price)) + '</span>' : '<span>Price</span>') + '<b>' + symHTML(money(c.sub)) + '</b>';
 }
 
@@ -4706,7 +4709,7 @@ function cartTotals() {
   const billC = CART.bill ? Math.min(200, subC - discC) : 0;
   const units = cartUnits();
   let ship = 0;
-  if (CART.ship === 'us') ship = units && (subC - discC) / 100 < CONFIG.freeShipOver ? CONFIG.shipFlat : 0;   /* v53: $4 flat, free at $40 or more */   /* one flat first-item price, then a little for each more (not stacked per item) */
+  if (CART.ship === 'us') ship = units && !(promo && promo.ship) && (subC - discC) / 100 < CONFIG.freeShipOver ? CONFIG.shipFlat : 0;   /* v53: $4 flat, free at $40 or more */   /* one flat first-item price, then a little for each more (not stacked per item) */
   else if (CART.ship === 'other') ship = null;
   return { sub: subC / 100, disc: discC / 100, bill: billC / 100, units, ship, total: (subC - discC - billC) / 100 + (ship || 0) };
 }
@@ -4808,7 +4811,7 @@ function cartRender() {
   $('#cartForm').style.display = has ? '' : 'none';
   if (!has) { $('#cartTotals').innerHTML = ''; return; }
   const t = cartTotals();
-  $('#cartShipOpts').innerHTML = [['us', 'Continental US: ' + (t.ship === 0 && CART.ship === 'us' || (t.sub - t.disc) >= CONFIG.freeShipOver ? 'free' : money(CONFIG.shipFlat) + ' (free at ' + money(CONFIG.freeShipOver) + '+)')], ['pickup', 'Local Milwaukee pickup: $0'], ['other', 'Other (please inquire)']]
+  $('#cartShipOpts').innerHTML = [['us', 'Continental US: ' + (t.ship === 0 && CART.ship === 'us' || (promo && promo.ship) || (t.sub - t.disc) >= CONFIG.freeShipOver ? 'free' : money(CONFIG.shipFlat) + ' (free at ' + money(CONFIG.freeShipOver) + '+)')], ['pickup', 'Local Milwaukee pickup: $0'], ['other', 'Other (please inquire)']]
     .map(x => `<label><input type="checkbox" data-cl-ship="${x[0]}"${CART.ship === x[0] ? ' checked' : ''}>${x[1]}</label>`).join('');
   $('#cPromoIn').value = promo ? promo.code : $('#cPromoIn').value;
   let rows = `<div class="row"><span>${cartCount()} item${cartCount() === 1 ? '' : 's'}</span><span>${money(t.sub)}</span></div>`;
@@ -4866,10 +4869,10 @@ cartDlg.addEventListener('change', e => {
 function cartPromo() {
   const raw = $('#cPromoIn').value.trim();
   promo = promoParse(raw);
-  $('#cPromoMsg').textContent = promo ? promo.code + ' applied: ' + promo.pct + '% off.' : (raw ? 'That code is not valid.' : '');
+  $('#cPromoMsg').textContent = promo ? promo.code + ' applied: ' + (promo.ship ? 'free US shipping.' : promo.pct + '% off.') : (raw ? 'That code is not valid.' : '');
   if (promo) $('#cPromoIn').value = promo.code;
   cartRender();
-  $('#cPromoMsg').textContent = promo ? promo.code + ' applied: ' + promo.pct + '% off.' : (raw ? 'That code is not valid.' : '');
+  $('#cPromoMsg').textContent = promo ? promo.code + ' applied: ' + (promo.ship ? 'free US shipping.' : promo.pct + '% off.') : (raw ? 'That code is not valid.' : '');
 }
 $('#cPromoApply').addEventListener('click', cartPromo);
 $('#cPromoIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); cartPromo(); } });
@@ -4926,7 +4929,7 @@ function gpbSync() {
   $('#gpbDice').innerHTML = (p.colors || []).map(cid => DIE_COLORS.find(x => x.id === cid)).map(c =>
     `<button type="button" class="sw dice${c.id === st.die ? ' sel' : ''}" data-gpb="die:${c.id}" style="background-image:url(${dieSwatchURL(c)})" aria-label="${c.name}" title="${c.name}"></button>`).join('');
   $('#gpbInc').innerHTML = (p.includes || []).map(x => '<li>' + x + '</li>').join('');
-  const ga = $('#gpbAdd'); ga.classList.toggle('go', !!GPB.added); ga.textContent = GPB.added ? 'Go to cart' : vinylCount() > dealCount() ? 'Add pieces \u00b7 ' + money(DEAL[GPB.kit]) : 'Add vinyl + pieces';
+  const ga = $('#gpbAdd'); ga.classList.toggle('go', !!GPB.added); ga.textContent = GPB.added ? 'Go to cart' : vinylCount() > dealCount() ? 'Add pieces \u00b7 ' + money(DEAL[GPB.kit]) : 'Add vinyl + pieces \u00b7 ' + money(((cur && cur.kind === 'vinyl' && lineFromProduct(cur)) || { price: CONFIG.prices.vinyl, qty: 1 }).price * ((cur && cur.kind === 'vinyl' && lineFromProduct(cur)) || { qty: 1 }).qty + DEAL[GPB.kit]);   /* deferred batch: the price shows on this button too */
   vbtnPaint();
   gpb3d();
 }
@@ -5401,7 +5404,8 @@ $('#gameX').addEventListener('click', () => { gameAsk.hidden = !gameAsk.hidden; 
 $('#gameStay').addEventListener('click', () => { gameAsk.hidden = true; });
 $('#gameLeave').addEventListener('click', closeGame);
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && !gameOv.hidden) { e.preventDefault(); gameAsk.hidden = !gameAsk.hidden; } });
-window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.fearjoy === 'close-game') closeGame(); });   /* the game can ask to close itself */
+window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.fearjoy === 'close-game') closeGame(); });
+try { if (new URLSearchParams(location.search).get('open') === 'vinyl') { history.replaceState(null, '', location.pathname); setTimeout(() => { dlg.classList.add('whiteback'); openSheet('vinyl'); }, 200); } } catch (e) {}   /* deferred batch: the home record sends people here (/store/?open=vinyl) and the vinyl page opens straight away */   /* the game can ask to close itself */
 $$('[data-open]').forEach(b => b.addEventListener('click', () => {
   const w = b.dataset.open;
   if (w === 'vinyl' || w === 'poster' || w === 'shirt') { openSheet(w); setRackMenu(false); }

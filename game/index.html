@@ -1213,8 +1213,8 @@
                 <button class="nav-menu-btn btn-newband" onclick="confirmHardReset();closeNavMenu()"><span class="nav-icon">💀</span> New Band</button>
                 <button class="nav-menu-btn btn-home" onclick="confirmGoHome()"><span class="nav-icon">🏠</span> Fearjoy - Home</button>
                 <button class="nav-menu-btn embed-only" onclick="backToDesk()"><span class="nav-icon">🖥️</span> Back to the Studio</button>
-                <button class="nav-menu-btn btn-store" onclick="goOut('https://freejoy.club')"><span class="nav-icon">👕</span> Store</button>
-                <button class="nav-menu-btn btn-album" onclick="goOut('https://freejoy.club')"><span class="nav-icon">▶️</span> Play the Album</button>
+                <button class="nav-menu-btn btn-store" onclick="goOut('https://freejoy.club/store/')"><span class="nav-icon">👕</span> Store</button>
+                <button class="nav-menu-btn btn-album" onclick="goOut('https://freejoy.club/store/?open=vinyl')"><span class="nav-icon">▶️</span> Play the Album</button>
                 <div class="nav-menu-btn" style="border-color:rgba(255,255,255,0.12);color:rgba(255,255,255,0.55);cursor:default;overflow:hidden;position:relative;display:flex;align-items:center;gap:6px;padding-left:8px;padding-right:0;"><button id="bgmusic-playpause" onclick="toggleBgMusic()" style="flex-shrink:0;background:transparent;border:1px solid rgba(255,255,255,0.25);color:rgba(255,255,255,0.7);border-radius:4px;width:24px;height:24px;cursor:pointer;font-size:0.6rem;padding:0;line-height:1;">⏸</button><div style="overflow:hidden;flex-grow:1;"><span style="display:inline-block;white-space:nowrap;animation:nowPlayingScroll 10s linear infinite;">🎶 Now Playing: Unreleased Fearjoy Jam&nbsp;&nbsp;•&nbsp;&nbsp;🎶 Now Playing: Unreleased Fearjoy Jam&nbsp;&nbsp;•&nbsp;&nbsp;</span></div></div>
                 <div style="font-family:'Courier New',monospace;font-size:0.5rem;letter-spacing:1px;color:rgba(255,255,255,0.25);text-align:center;padding:6px 4px 2px;text-transform:uppercase;white-space:normal;line-height:1.5;">© 2026. Music/Game/<br>Sound Design by Fearjoy</div>
             </div>
@@ -1416,6 +1416,7 @@
         {type:'link',label:'20% off merch',url:'https://freejoy.club',code:'PLAYER20',codeHint:'tap to copy'},
         {type:'link',label:'25% off merch',url:'https://freejoy.club',code:'PLAYER25',codeHint:'tap to copy'},
         {type:'link',label:'30% off merch — MAX DISCOUNT!',url:'https://freejoy.club',code:'PLAYER30',codeHint:'tap to copy',isMax:true},
+        {type:'link',label:'Free US shipping',url:'https://freejoy.club',code:'FREESHIP',codeHint:'tap to copy',ship:true},   /* deferred batch: free shipping joins the drops */
     ];
     let highestDiscountPct=0;
 
@@ -2687,7 +2688,7 @@
             if(!anyoneHasDiscount&&p.pos>29){
                 return MERCH_DISCOUNTS[Math.floor(Math.random()*MERCH_DISCOUNTS.length)];
             }
-            if(Math.random()<0.85)pool.push(MERCH_DISCOUNTS[Math.floor(Math.random()*MERCH_DISCOUNTS.length)]);
+            if(Math.random()<0.9){const d=MERCH_DISCOUNTS[Math.floor(Math.random()*MERCH_DISCOUNTS.length)];pool.push(d,d,d);}   /* deferred batch: a drop is about 3x as likely as before */
         }
         if(!pool.length)return null;
         const item=pool[Math.floor(Math.random()*pool.length)];
@@ -2754,7 +2755,7 @@
     // MERCH MODAL — central popup for discount drops
     // ══════════════════════════════════════════════
     function showMerchModal(item,playerIdx){
-        const pct=parseInt((item.code||'').replace(/\D/g,''))||20;
+        const ship=!!item.ship;const pct=ship?0:(parseInt((item.code||'').replace(/\D/g,''))||20);
         const isMax=!!item.isMax;
         const modal=document.getElementById('overlay-event');
         modal.onclick=(e)=>{e.stopPropagation();};
@@ -2762,7 +2763,7 @@
         const _pmb=document.getElementById('popup-mute-btn');if(_pmb)_pmb.style.display='none';
         popupEl.style.borderColor='var(--mystery-glow)';
         popupEl.style.boxShadow=`0 0 30px var(--mystery-glow)`;
-        document.getElementById('event-title').innerText='🎫 Merch Discount Drop';
+        document.getElementById('event-title').innerText=ship?'🎫 Free Shipping Drop':'🎫 Merch Discount Drop';
         const tu=document.getElementById('timer-ui');if(tu){tu.style.display='none';tu.innerText='';}
         const ab=document.getElementById('action-bar');if(ab)ab.classList.remove('timer-mode','maya-stack');
         const nm=document.getElementById('timer-nevermind');if(nm)nm.style.display='none';
@@ -2772,7 +2773,7 @@
         desc.innerHTML='';
         const body=document.createElement('div');
         body.style.cssText='text-align:center;';
-        body.innerHTML=`<div style="font-size:clamp(1rem,2.2vw,1.3rem);margin-bottom:6px;">${pct}% off Fearjoy merch (in real life!)</div>`+
+        body.innerHTML=`<div style="font-size:clamp(1rem,2.2vw,1.3rem);margin-bottom:6px;">${ship?'Free US shipping on Fearjoy merch':pct+'% off Fearjoy merch'} (in real life!)</div>`+
             (isMax?`<div style="font-size:0.78rem;color:rgba(255,255,255,0.5);letter-spacing:1px;margin-bottom:10px;">(Max discount — best we offer!)</div>`:'<div style="height:6px;"></div>');
         const pBtn=document.getElementById('event-btn-primary');
         const sBtn=document.getElementById('event-btn-secondary');
@@ -4957,9 +4958,9 @@ function showStatusPopup(t,d,b1,c1,b2,c2,playerNameHtml=''){
         const linkStack=`
             <div style="display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:20px;">
                 <a href="https://freejoy.club/game/swimmin.mp3" download="swimmin.mp3" class="win-link-btn win-cta" style="--btn-color:var(--blue-glow);background:var(--blue-glow);color:black;font-size:1.1rem;padding:14px 28px;border-color:var(--blue-glow);animation:rollPulse 2s ease-in-out infinite;">🌊 Download: Swimmin' — Secret Track</a>
-                <a href="https://freejoy.club" target="${IS_EMBED?'_top':'_blank'}" class="win-link-btn win-cta" style="--btn-color:var(--joy-glow);color:var(--joy-glow);font-size:1.1rem;padding:14px 28px;">▶ PLAY THE ALBUM</a>
-                <a href="https://freejoy.club/store${highestDiscountPct>0?'?code=PLAYER'+highestDiscountPct:''}" target="${IS_EMBED?'_top':'_blank'}" class="win-link-btn" style="--btn-color:#ff00ff;color:#ff00ff;">${storeLbl}</a>
-                <a href="https://freejoy.club" target="${IS_EMBED?'_top':'_blank'}" class="win-link-btn" style="--btn-color:#ffffff;color:#ffffff;">Fearjoy - Home</a>
+                <a href="https://freejoy.club/store/?open=vinyl" target="${IS_EMBED?'_top':'_blank'}" class="win-link-btn win-cta" style="--btn-color:var(--joy-glow);color:var(--joy-glow);font-size:1.1rem;padding:14px 28px;">▶ PLAY THE ALBUM</a>
+                <a href="https://freejoy.club/store/${highestDiscountPct>0?'?code=PLAYER'+highestDiscountPct:''}" target="${IS_EMBED?'_top':'_blank'}" class="win-link-btn" style="--btn-color:#ff00ff;color:#ff00ff;">${storeLbl}</a>
+                <a href="https://freejoy.club/" target="${IS_EMBED?'_top':'_blank'}" class="win-link-btn" style="--btn-color:#ffffff;color:#ffffff;">Fearjoy - Home</a>
         <div style="display:flex;gap:10px;width:min(400px,90%);margin-top:5px;">
                     <button id="hard-reset-win" class="win-link-btn" style="--btn-color:var(--fear-glow);color:var(--fear-glow);flex:1;cursor:pointer;">NEW BAND</button>
                     <button id="soft-reset-win" class="win-link-btn" style="--btn-color:#ffa500;color:#ffa500;flex:1;cursor:pointer;">ANOTHER TOUR</button>
