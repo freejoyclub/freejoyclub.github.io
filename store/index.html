@@ -1045,6 +1045,10 @@ dialog.whiteback .sleeve-tools button { color: #1d1612; border-color: rgba(0,0,0
 @media (min-width: 701px) { #orderDlg { width: min(92vw, 640px); } }   /* v44: a roomier product popup on computers (phones keep the full-width sheet) */
 .sheet .prev img { max-width: 100%; max-height: 240px; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
 .sw.color { width: 40px; height: 40px; }
+.sheet .qtybox { display: flex; flex-direction: column; align-items: center; width: max-content; gap: 12px; margin-top: 14px; } .sheet .qtybox .optlabel { margin: 0; text-align: center; }
+.sheet .qtybox .stepper button { background: var(--sb-bg); color: var(--sb-ink); border-color: var(--sb-line); }   /* - + wear the sleeve color like the cart buttons */
+.sheet .swatches { position: relative; z-index: 2; }   /* the closed jacket's canvas hung over the top of the swatches and ate the taps */
+.sheet .sw-label { margin: 6px 0 6px; } #itemNote .cline { font-size: 1rem; }
 .vbtn.vmini { width: auto; margin: 0 0 0 auto; align-self: center; padding: 10px 22px; font-size: 1rem; white-space: nowrap; }   /* v55: + cart beside the sleeve colors */
 @media (max-width: 520px) { .sheet .swatches .sw.color { width: 34px; height: 34px; } .sheet .swatches { gap: 6px; } .vbtn.vmini { padding: 8px 14px; font-size: 0.9rem; } }
 .sheet .note.cname { margin: 4px 0 0; }
@@ -1477,7 +1481,7 @@ window.addEventListener('load', toTop);
 window.addEventListener('pageshow', e => { if (e.persisted) toTop(); });
 (function () {
 'use strict';
-let FJ_PAUSED = FJ_EMBED;   /* true while the game is open on the TV: all the 3D views stop drawing so the game stays smooth */
+let FJ_PAUSED = false;   /* true while the game is open on the TV: all the 3D views stop drawing so the game stays smooth */
 
 /* =====================================================================
    EASY EDIT AREA
@@ -4044,7 +4048,8 @@ function frame(t) {
   for (const id in viewers) {
     const v = viewers[id];
     if (!v || !v.visible) continue;
-    if (popupOpen && id === 'desk') continue;
+    if ((popupOpen || FJ_EMBED) && id === 'desk') continue;
+    if (FJ_EMBED && id.indexOf('title') === 0) continue;   /* embedded in home: only the popup's own 3D views draw */
     if (!v.fixed) {
       if (v.dragging && t - v.lastMoveT > 1500) { v.dragging = false; v.el.classList.remove('grabbing'); }   /* safety: never stay stuck in "dragging" */
       if (!v.dragging) {
@@ -4161,13 +4166,14 @@ function setDie(pid, colorId) {
 const dlg = $('#orderDlg');
 let cur = null;
 
-const qtyHTML = p => `<div class="optlabel" style="margin-top:12px">How many</div>
-      <div class="stepper"><button type="button" data-qty="${p.id}:-1" aria-label="Fewer">-</button><span id="qtyNum">${S[p.id].qty}</span><button type="button" data-qty="${p.id}:1" aria-label="More">+</button></div>`;
+const qtyHTML = p => `<div class="qtybox"><div class="optlabel">How many</div>
+      <div class="stepper"><button type="button" data-qty="${p.id}:-1" aria-label="Fewer">-</button><span id="qtyNum">${S[p.id].qty}</span><button type="button" data-qty="${p.id}:1" aria-label="More">+</button></div></div>`;
 function sheetOptionsHTML(p) {
   const st = S[p.id];
   if (p.kind === 'vinyl') {
     return `<div class="prev"><canvas id="itemPrev" width="360" height="250"></canvas></div>
-      <div class="swatches" role="group" aria-label="Sleeve color">${ALBUM_COLORS.map((c, i) => `<button type="button" class="sw color" data-opt="vinyl:color:${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')}<button type="button" class="vbtn vmini" data-vmini>+ cart</button></div>
+      <div class="optlabel sw-label">Sleeve color</div>
+      <div class="swatches" role="group" aria-label="Sleeve color">${ALBUM_COLORS.map((c, i) => `<button type="button" class="sw color" data-opt="vinyl:color:${i}" style="background:${c.hex}" aria-label="${c.name}" title="${c.name}"></button>`).join('')}<button type="button" class="vbtn vmini" data-vmini>Buy now</button></div>
       <p class="note cname" id="itemNote"></p>${qtyHTML(p)}<button type="button" class="vbtn" id="vinylAdd">Add vinyl to cart</button>${gpbHTML()}`;   /* v53: its own Add vinyl button, right by the vinyl */   /* v51: + the game pieces add-on */
   }
   if (p.kind === 'shirt') {   /* v52: the crewneck comes in one color, so no color swatches */
@@ -4571,8 +4577,8 @@ function updateSheet() {
         + '<li>Transparent ruby red 12" vinyl.</li>'
         + '<li>Playable board game on the back cover, hand-drawn by the band.</li>'
         + '<li><details class="vd-ins"><summary>Includes 2-sided insert</summary><ul><li>Insert front: How to play The Game + album credits</li><li>Insert back: Tracklist + The Game rules<ul><li>(get started in 1 minute; no need to read them all!)</li></ul></li><li>1+ players, about 5 minutes per player, ages 5+</li></ul></details></li>'
-        + '<li><a href="#gpb" class="vd-down" data-vd-down>Add game pieces below for the full experience <span aria-hidden="true">\u2193</span></a></li></ul></div>';
-      nt.querySelector('.cline').textContent = 'Sleeve color: ' + ALBUM_COLORS[st.color].name;
+        + '</ul></div>';
+      nt.querySelector('.cline').textContent = ALBUM_COLORS[st.color].name;
     }
   }
   const qn = $('#qtyNum'); if (qn) qn.textContent = st.qty;
@@ -5051,6 +5057,7 @@ document.addEventListener('click', e => {
   if (VB.added) { closeSheet(); openCart(); return; }
   const l = lineFromProduct(cur); if (!l) return;
   cartAdd(l);
+  if (b.hasAttribute('data-vmini')) { VB.added = true; closeSheet(); openCart(); return; }   /* Buy now: add it and go straight to the cart */
   VB.added = true; ['#vinylAdd', '[data-vmini]'].forEach(q => { const x = $(q); if (x) { x.textContent = 'Go to cart'; x.classList.add('go'); } });
   if (!CART.lines.some(x => x.key.indexOf('kit:') === 0)) { GPB.deal = true; gpbSync(); }
 });
@@ -5409,6 +5416,7 @@ $('#gameStay').addEventListener('click', () => { gameAsk.hidden = true; });
 $('#gameLeave').addEventListener('click', closeGame);
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && !gameOv.hidden) { e.preventDefault(); gameAsk.hidden = !gameAsk.hidden; } });
 window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.fearjoy === 'close-game') closeGame(); });
+try { if (new URLSearchParams(location.search).get('open') === 'cart') { history.replaceState(null, '', location.pathname); setTimeout(() => { openCart(); if (FJ_EMBED) parent.postMessage({ fearjoy: 'vinyl-open' }, location.origin); }, 200); } } catch (e) {}
 try { if (new URLSearchParams(location.search).get('open') === 'vinyl') { history.replaceState(null, '', location.pathname); setTimeout(() => { dlg.classList.add('whiteback'); openSheet('vinyl'); if (FJ_EMBED) parent.postMessage({ fearjoy: 'vinyl-open' }, location.origin); }, 200); } } catch (e) {}
 if (FJ_EMBED) document.addEventListener('close', () => setTimeout(() => { if (!document.querySelector('dialog[open]')) parent.postMessage({ fearjoy: 'close-vinyl' }, location.origin); }, 80), true);   /* every popup closed: home takes its table back */   /* deferred batch: the home record sends people here (/store/?open=vinyl) and the vinyl page opens straight away */   /* the game can ask to close itself */
 $$('[data-open]').forEach(b => b.addEventListener('click', () => {

@@ -788,13 +788,13 @@ html.edge-on #motionBtn.has { display: inline-flex; align-items: center; gap: 6p
 #lookHint { position: absolute; left: 50%; bottom: 13%; z-index: 5; transform: translate(-50%, 8px); pointer-events: none; opacity: 0; transition: opacity 0.7s, transform 0.7s; display: flex; flex-direction: column; align-items: center; gap: 4px; color: #fff; font: 14px/1 'ArchivoExpBlack', 'KCStrikerSans', 'Arial Black', sans-serif; letter-spacing: 0.12em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.5)); }
 #lookHint.on { opacity: 0.92; transform: translate(-50%, 0); }
 #lookHint svg { width: 86px; height: 58px; color: #ffe9b0; }
-.lkChev { position: absolute; top: 40%; width: 16px; height: 62px; margin-top: -31px; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 0.6s; color: #fff; }
-.lkChev.l { left: 3px; }
-.lkChev.r { right: 3px; transform: scaleX(-1); }
-.lkChev.show { opacity: 1; }
-.lkChev svg { display: block; width: 100%; height: 100%; opacity: 0.2; transition: opacity 0.6s, filter 0.6s; }
+.lkChev { position: absolute; top: 40%; width: 44px; height: 92px; margin-top: -46px; padding: 14px 12px; box-sizing: border-box; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 0.6s; color: #fff; touch-action: none; -webkit-user-select: none; user-select: none; }
+.lkChev.l { left: 0; }
+.lkChev.r { right: 0; transform: scaleX(-1); }
+.lkChev.show { opacity: 1; pointer-events: auto; cursor: pointer; }   /* tap or hold a chevron to turn */
+.lkChev svg { display: block; width: 100%; height: 100%; opacity: 0.38; transition: opacity 0.6s, filter 0.6s; }
 .lkChev.hot svg { opacity: calc(0.25 + 0.75 * var(--hot)); filter: drop-shadow(0 0 calc(4px + 10px * var(--hot)) rgba(255, 233, 176, 0.95)); transition: none; }   /* mouse at the edge: brighter the closer it is */
-.lkEdge { position: absolute; top: 0; bottom: 0; width: 110px; pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.25s; }
+.lkEdge { position: absolute; top: 0; bottom: 0; width: max(130px, 16%); pointer-events: none; z-index: 4; opacity: 0; transition: opacity 0.25s; }
 .lkEdge.l { left: 0; background: linear-gradient(to right, rgba(255, 233, 176, 0.32), rgba(255, 233, 176, 0.08) 45%, transparent); }
 .lkEdge.r { right: 0; background: linear-gradient(to left, rgba(255, 233, 176, 0.32), rgba(255, 233, 176, 0.08) 45%, transparent); }
 .lkChev.glow svg { opacity: 0.7; filter: drop-shadow(0 0 7px rgba(255, 233, 176, 0.95)); }
@@ -847,6 +847,7 @@ dialog.whiteback[open] > * { animation: fjIn 0.32s ease both; } @keyframes fjIn 
   -webkit-mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); mask: radial-gradient(circle, transparent 0 47%, #000 50%, #000 97%, transparent 100%); }
 /* the page on the white back of the record: fills the screen, dark text on white */
 dialog.whiteback { width: min(calc(100vw - 48px), calc(100vh - 48px)) !important; width: min(calc(100vw - 48px), calc(100dvh - 48px)) !important; height: calc(100vh - 48px); height: calc(100dvh - 48px); max-width: none !important; max-height: none !important; margin: auto !important; border-radius: 0 !important; inset: 0; background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; color: #1d1612; box-shadow: none; overflow-y: auto; }
+#homeCart { position: fixed; top: 14px; right: 14px; z-index: 80; display: none; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px; border: 1px solid; font: 800 0.95rem 'ArchivoExpBlack', system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }
 #vinylOv { position: fixed; inset: 0; z-index: 9000; display: none; background: rgba(0,0,0,0.6); } #vinylOv.ready { background: transparent; }
 #vinylOv iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
 #vinylOv .vo-card { position: absolute; inset: 0; margin: auto; width: min(calc(100vw - 48px), calc(100dvh - 48px)); height: calc(100dvh - 48px); background-color: #f6f3ec; background-image: var(--grain); background-size: 220px 220px; } #vinylOv.ready .vo-card { display: none; }   /* (the white back holds the spot until the vinyl page is up) */
@@ -2671,7 +2672,13 @@ function makeDesk(el) {
     if (d && d.on) { LK.vel = REDUCE ? 0 : Math.max(-3, Math.min(3, d.v)); el.style.cursor = 'default'; }
   }
   const lkHint = document.createElement('div'); lkHint.id = 'lookHint'; lkHint.innerHTML = ICON_GRAB + '<span>drag to look around</span>'; el.appendChild(lkHint);
-  const lkChev = ['l', 'r'].map(sd => { const d = document.createElement('div'); d.className = 'lkChev ' + sd; d.innerHTML = '<svg viewBox="0 0 20 80" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4L4 40l12 36"/></svg>'; el.appendChild(d); return d; });
+  const lkChev = ['l', 'r'].map(sd => { const d = document.createElement('div'); d.className = 'lkChev ' + sd; d.innerHTML = '<svg viewBox="0 0 20 80" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4L4 40l12 36"/></svg>'; el.appendChild(d); return d; });
+  lkChev.forEach((d, i) => {   /* tap or hold a chevron (mouse or finger): the view turns that way while it is held */
+    const stop = () => { if (LK.chevHold) { const held = performance.now() - LK.act; LK.keys = 0; LK.chevHold = false; LK.act = performance.now(); if (held < 300) LK.vel = (i === 0 ? 1 : -1) * 0.9; } };   /* (a quick tap still gives a good nudge) */
+    d.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); LK.chevHold = true; LK.keys = i === 0 ? 1 : -1; LK.act = performance.now(); try { d.setPointerCapture(e.pointerId); } catch (x) {} });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => d.addEventListener(ev, stop));
+    d.addEventListener('click', e => e.stopPropagation());
+  });
   const lkEdge = ['l', 'r'].map(sd => { const d = document.createElement('div'); d.className = 'lkEdge ' + sd; el.appendChild(d); return d; });   /* mouse-edge look: a soft glow on the screen edge */
   let lkHotK = -1;
   function edgeFx(hx) {   /* hx: -1..1 from the far left to the far right; past 0.72 the view turns, and the glow and chevron brighten toward the edge */
@@ -5316,17 +5323,32 @@ kitsDlg.addEventListener('click', e => { if (e.target === kitsDlg || e.target.cl
 /* ---------- the game on the TV ---------- */
 const gameOv = $('#gameOverlay'), gameFrame = $('#gameFrame'), gameAsk = $('#gameAsk');
 /* ---------- the vinyl page, inside home: the store's own vinyl popup in a see-through frame over the table ---------- */
-function openVinylHere() {
+function openVinylHere(what) {
   let ov = document.getElementById('vinylOv');
   if (!ov) { ov = document.createElement('div'); ov.id = 'vinylOv'; ov.innerHTML = '<div class="vo-card"></div><iframe title="The Game on vinyl" allow="autoplay; clipboard-write"></iframe>'; document.body.appendChild(ov); }
   ov.classList.remove('ready'); ov.style.display = 'block';
-  ov.querySelector('iframe').src = '/store/?open=vinyl&embed=1';
+  ov.querySelector('iframe').src = '/store/?open=' + (what === 'cart' ? 'cart' : 'vinyl') + '&embed=1';
 }
 function closeVinylHere() {
   const ov = document.getElementById('vinylOv'); if (!ov) return;
   ov.style.display = 'none'; ov.querySelector('iframe').src = 'about:blank';
   if (window.__vinylBack) window.__vinylBack();   /* the record goes back on the table */
+  homeCart();
 }
+const SLEEVE_HEX = ['#FFFFFF', '#43061F', '#004437', '#13737A', '#D5B38E'];   /* white, maroon, forest, teal, tan (store ALBUM_COLORS order) */
+function homeCart() {   /* a cart button on home, in the chosen sleeve color, once something is in the store cart (same tab) */
+  let n = 0, ci = 1;
+  try { const c = JSON.parse(sessionStorage.getItem('fearjoyStoreCart') || 'null'); if (c && c.lines) c.lines.forEach(l => { n += l.qty || 1; }); } catch (x) {}
+  try { const k = sessionStorage.getItem('fjSleeve'); if (k !== null) ci = Number(k); } catch (x) {}
+  let b = document.getElementById('homeCart');
+  if (!n) { if (b) b.style.display = 'none'; return; }
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'homeCart'; b.setAttribute('aria-label', 'Open cart'); b.addEventListener('click', () => openVinylHere('cart')); document.body.appendChild(b); }
+  const white = ci === 0;
+  b.style.background = SLEEVE_HEX[ci] || SLEEVE_HEX[1]; b.style.color = white ? '#c8102e' : '#fff'; b.style.borderColor = white ? 'rgba(200,16,46,0.5)' : 'rgba(255,255,255,0.35)';
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></svg><span>' + n + '</span>';
+  b.style.display = 'flex';
+}
+homeCart();
 window.addEventListener('message', e => {
   if (e.origin !== location.origin || !e.data) return;
   if (e.data.fearjoy === 'vinyl-open') { const ov = document.getElementById('vinylOv'); if (ov) ov.classList.add('ready'); }
