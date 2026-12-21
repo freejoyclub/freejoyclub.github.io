@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ruby Clementi — Yoga Instructor</title>
-  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" type="image/png" href="favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -51,39 +51,49 @@
       gap: 1.5rem;
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-7px); }
-    }
-
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0); }
       50%       { transform: translateY(-4px); }
     }
 
-    /* ── Photo ── */
+    /* ── Photo: round, with a slow candle-like glow behind it ── */
     .photo-wrap {
+      position: relative;
       width: 170px;
       height: 170px;
-      border-radius: 28px;
-      overflow: hidden;
-      border: 2px solid var(--gold);
       flex-shrink: 0;
       opacity: 0;
-      animation: fadeIn 0.65s ease forwards 0.05s, float 5s ease-in-out infinite 0.8s;
+      animation: fadeIn 0.65s ease forwards 0.05s;
     }
 
-    .photo-wrap:hover {
-      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
-      transform: scale(1.04);
+    .photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -26px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, var(--gold) 74%, rgba(196,168,130,0.35) 84%, rgba(196,168,130,0) 100%);
+      opacity: 0.6;
+      animation: candle 9s ease-in-out infinite;
     }
 
     .photo-wrap img {
+      position: relative;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 10%;
+      border-radius: 50%;
       display: block;
+    }
+
+    /* Uneven steps so it reads as a flicker, not a pulse */
+    @keyframes candle {
+      0%, 100% { opacity: 0.58; transform: scale(1); }
+      18%      { opacity: 0.74; transform: scale(1.012); }
+      31%      { opacity: 0.62; transform: scale(1.002); }
+      47%      { opacity: 0.8;  transform: scale(1.018); }
+      60%      { opacity: 0.66; transform: scale(1.006); }
+      72%      { opacity: 0.72; transform: scale(1.01); }
+      86%      { opacity: 0.54; transform: scale(0.998); }
     }
 
     /* ── Header text ── */
@@ -127,19 +137,33 @@
       opacity: 0.5;
     }
 
+    /* ── Logo, on a cream glow so the red reads on the dark page ── */
+    .logo {
+      display: grid;
+      place-items: center;
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(closest-side, #e8d9c4 50%, rgba(232,217,196,0.6) 68%, rgba(232,217,196,0.18) 84%, rgba(232,217,196,0) 100%);
+      animation: fadeUp 0.65s ease both 0.25s;
+    }
+
+    .logo img { width: 58%; height: auto; display: block; }
+
+    .logo-small { width: 104px; height: 104px; margin: 0.75rem 0 0; }
+
     /* ── Contact button — click to copy ── */
     .btn-contact {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.7rem 2.2rem;
+      padding: 1rem 3rem;
       border: 1px solid var(--forest);
-      border-radius: 100px;
       color: var(--forest);
       font-family: 'Jost', sans-serif;
       font-weight: 400;
-      font-size: 0.8rem;
+      font-size: 0.95rem;
       letter-spacing: 0.14em;
+      text-decoration: none;
       text-transform: uppercase;
       cursor: pointer;
       background: transparent;
@@ -164,14 +188,13 @@
       font-size: 0.7rem;
       letter-spacing: 0.1em;
       padding: 0.3rem 0.8rem;
-      border-radius: 100px;
       white-space: nowrap;
       pointer-events: none;
     }
 
     .copy-confirm.show {
       display: block;
-      animation: fadeUp 0.2s ease both;
+      animation: fadeIn 0.2s ease both;
     }
 
     /* ── Bio ── */
@@ -185,6 +208,279 @@
       max-width: 100%;
     }
 
+    /* ── Weekly classes ── */
+    .schedule {
+      width: min(1080px, 92vw);
+      margin-top: 0.5rem;
+      animation: fadeUp 0.65s ease both 0.32s;
+    }
+
+    .schedule h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      line-height: 1.2;
+      color: var(--warm-wht);
+      text-align: center;
+    }
+
+    .schedule-note {
+      margin: 0.35rem auto 1.75rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .week {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid rgba(200,180,155,0.25);
+    }
+
+    .day {
+      padding: 1rem 0.5rem 1rem;
+      border-left: 1px solid rgba(200,180,155,0.25);
+    }
+
+    .day:first-child { border-left: 0; }
+
+    .day h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--gold);
+      margin: 0 0 0.75rem 0.7rem;
+    }
+
+    .day ul { list-style: none; }
+    .day li + li { margin-top: 0.5rem; }
+
+    .event {
+      display: block;
+      padding: 0.7rem;
+      background: rgba(232,217,196,0.07);
+      color: var(--tan);
+      text-decoration: none;
+      transition: background-color 0.25s;
+    }
+
+    .event:hover, .event:focus-visible { background: rgba(196,168,130,0.24); }
+
+    .time, .style { display: block; line-height: 1.4; }
+    .time  { font-size: 1rem; font-weight: 500; color: var(--warm-wht); }
+    .style { font-size: 0.95rem; font-weight: 400; }
+
+    /* Location fades to "Click to book" on hover */
+    .swap { display: grid; font-size: 0.875rem; line-height: 1.4; }
+    .swap > span { grid-area: 1 / 1; transition: opacity 0.25s; }
+    .place { color: #b9a48e; }
+    .book  { color: var(--warm-wht); opacity: 0; }
+
+    @media (hover: hover) {
+      .event:hover .place { opacity: 0; }
+      .event:hover .book  { opacity: 1; }
+    }
+
+    .event:focus-visible .place { opacity: 0; }
+    .event:focus-visible .book  { opacity: 1; }
+
+    /* ── Map popup: floats by the studio on hover, centered when clicked ── */
+    #map {
+      width: min(440px, 92vw);
+      padding: 0.75rem;
+      border: 1px solid var(--gold);
+      background: var(--bg1);
+      color: var(--tan);
+    }
+
+    #map:modal { margin: auto; }
+    #map.hovering { position: fixed; margin: 0; z-index: 20; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+    #map::backdrop { background: rgba(0,0,0,0.65); }
+
+    .map-view {
+      position: relative;
+      height: 260px;
+      display: grid;
+      place-items: center;
+      background: var(--bg2);
+      font-size: 0.95rem;
+    }
+
+    .map-view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .map-info { margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.4; }
+    .map-info strong { display: block; font-weight: 500; color: var(--warm-wht); }
+
+    #map .leave-actions { margin-top: 0.8rem; }
+    #map-close { flex: 0 0 5.5rem; }
+    #map.hovering #map-close { display: none; }
+    #map-go:hover, #map-close:hover { color: var(--warm-wht); border-color: var(--warm-wht); }
+
+    /* ── "Go to site?" confirmation ── */
+    #leave {
+      margin: auto;
+      width: min(400px, 88vw);
+      padding: 1.75rem;
+      border: 1px solid var(--gold);
+      background: var(--bg1);
+      color: var(--tan);
+      text-align: center;
+    }
+
+    #leave::backdrop { background: rgba(0,0,0,0.65); }
+
+    #leave h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      color: var(--warm-wht);
+    }
+
+    #leave p { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.5; }
+
+    .leave-actions { display: flex; gap: 0.75rem; margin-top: 1.4rem; }
+
+    .leave-actions > * {
+      flex: 1;
+      min-height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold);
+      background: none;
+      color: var(--tan);
+      font: 400 1rem 'Jost', sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    #leave-go { background: var(--gold); color: var(--bg1); font-weight: 500; }
+    #leave-go:hover { background: var(--tan); }
+    #leave-cancel:hover { color: var(--warm-wht); border-color: var(--warm-wht); }
+
+    /* ── Studio key ── */
+    .studios {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .studio {
+      padding: 0.9rem;
+      background: rgba(232,217,196,0.07);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+    .studio h3 { font-size: 0.95rem; font-weight: 500; color: var(--warm-wht); }
+
+    .studio a, .bio a {
+      color: var(--gold);
+      text-underline-offset: 3px;
+    }
+
+    .studio a { display: inline-block; padding: 0.4rem 0; margin-right: 0.9rem; }
+    .studio .address {
+      display: block;
+      margin: 0 0 0.35rem;
+      padding: 0.2rem 0;
+      line-height: 1.4;
+      color: #b9a48e;
+      text-decoration-color: rgba(185,164,142,0.45);
+    }
+
+    .studio a:hover, .bio a:hover { color: var(--warm-wht); }
+
+    /* ── Photo gallery: center photo up front, neighbors smaller on each side ── */
+    .gallery {
+      --w: min(350px, 56vw);   /* width of the center photo */
+      --spread: 92%;           /* how far out the side photos sit */
+      position: relative;
+      width: min(1000px, 100vw);
+      height: calc(var(--w) * 1.5);
+      margin: 1.75rem 0 1rem;
+      touch-action: pan-y;
+    }
+
+    /* The mask fades the outer edges into the page */
+    .slides {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 26%, #000 74%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 26%, #000 74%, transparent);
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: calc(50% - var(--w) / 2);
+      width: var(--w);
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      opacity: 0;
+      transform: scale(0.6);   /* waiting behind the center photo */
+      transition: transform 1.3s ease-in-out, opacity 1.3s ease-in-out;
+    }
+
+    .slide.left, .slide.right { z-index: 2; opacity: 0.6; }
+    .slide.left  { transform: translateX(calc(var(--spread) * -1)) scale(0.8); }
+    .slide.right { transform: translateX(var(--spread)) scale(0.8); }
+    .slide.on    { z-index: 3; opacity: 1; transform: none; }
+
+    .gallery button {
+      position: absolute;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--warm-wht);
+      opacity: 0.65;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .gallery button:hover, .gallery button:focus-visible { opacity: 1; }
+    .gallery button:focus-visible { outline-offset: -4px; }
+
+    /* Chevrons: the whole side area is tappable */
+    #prev, #next { top: 0; bottom: 0; width: calc(50% - var(--w) / 2); }
+    #prev { left: 0; }
+    #next { right: 0; }
+
+    #pause { left: calc(50% - 22px); bottom: 6px; width: 44px; height: 44px; }
+
+    .gallery svg {
+      width: 26px;
+      height: 26px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 0 3px rgba(0,0,0,0.7));
+    }
+
+    #pause svg { width: 20px; height: 20px; }
+    #pause .icon-play, #pause.paused .icon-pause { display: none; }
+    #pause.paused .icon-play { display: block; }
+
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    /* ── RYT 200 badge: small cream circle with a soft edge ── */
+    .badge {
+      width: 144px;
+      height: 144px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(closest-side, #e8d9c4 80%, rgba(232,217,196,0) 100%);
+    }
+
+    .badge img { width: 104px; height: 104px; display: block; }
+
     /* ── Footer ── */
     footer {
       width: 100%;
@@ -196,15 +492,6 @@
       gap: 0.65rem;
       margin-top: auto;
       border-top: 1px solid rgba(200,180,155,0.2);
-    }
-
-    .footer-label {
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tan-muted);
-      font-style: italic;
-      text-align: center;
     }
 
     .footer-links {
@@ -222,6 +509,8 @@
       text-transform: uppercase;
       transition: color 0.2s, transform 0.2s;
       display: inline-block;
+      position: relative;
+      padding: 0.6rem 0;
     }
 
     .footer-links a:hover {
@@ -237,13 +526,6 @@
       color: var(--warm-wht);
     }
 
-    .footer-divider {
-      width: 24px;
-      height: 1px;
-      background: rgba(200,180,155,0.2);
-      margin: 0.4rem 0;
-    }
-
     /* ── Animations ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
@@ -251,7 +533,6 @@
     }
 
     /* photo-wrap and header-group animations defined inline above */
-    .divider      { animation: fadeUp 0.65s ease both; animation-delay: 0.25s; }
     .btn-contact  { animation: fadeUp 0.65s ease both; animation-delay: 0.32s; }
     .bio          { animation: fadeUp 0.65s ease both; animation-delay: 0.42s; }
     footer        { animation: fadeUp 0.65s ease both; animation-delay: 0.52s; }
@@ -259,6 +540,26 @@
     @media (max-width: 420px) {
       h1 { font-size: 2rem; }
       main { padding: 3rem 1.2rem 1.5rem; }
+    }
+
+    /* Tablet and phone: days stack, day name on the left */
+    @media (max-width: 820px) {
+      .week { display: block; }
+      .day {
+        display: grid;
+        grid-template-columns: 6.6rem minmax(0, 1fr);
+        padding: 1.1rem 0;
+        border-left: 0;
+        border-top: 1px solid rgba(200,180,155,0.25);
+      }
+      .day:first-child { border-top: 0; }
+      .day h3 { font-size: 1.25rem; margin: 0.6rem 0 0; }
+      .studios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide { transition: none; }
+      .photo-wrap::before { animation: none; }
     }
   </style>
 </head>
@@ -277,31 +578,223 @@
 
     <div class="divider"></div>
 
-    <button class="btn-contact" onclick="copyEmail(this)">
-      Get in touch
+    <section class="schedule" aria-labelledby="classes">
+      <h2 id="classes">Weekly Classes</h2>
+      <p class="schedule-note">Choose a class to book, or use the studio's app for the most up-to-date schedule.</p>
+
+      <div class="week">
+        <div class="day">
+          <h3>Monday</h3>
+          <ul>
+            <li>
+              <a class="event" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time">
+                <span class="time">9:15 – 10:00 am</span>
+                <span class="style">Heated Power Flow</span>
+                <span class="swap"><span class="place">Life Time, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event" href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness">
+                <span class="time">12:00 – 1:00 pm</span>
+                <span class="style">Heated Power Flow</span>
+                <span class="swap"><span class="place">VASA, New Berlin</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="day">
+          <h3>Wednesday</h3>
+          <ul>
+            <li>
+              <a class="event" href="https://www.anahatayogawi.com/schedule" target="_blank" rel="noopener" data-site="Anahata Yoga">
+                <span class="time">9:00 – 10:00 am</span>
+                <span class="style">Heated Power Flow</span>
+                <span class="swap"><span class="place">Anahata, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time">
+                <span class="time">5:45 – 6:45 pm</span>
+                <span class="style">Heated Power Flow</span>
+                <span class="swap"><span class="place">Life Time, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time">
+                <span class="time">7:00 – 7:45 pm</span>
+                <span class="style">Deep Stretch</span>
+                <span class="swap"><span class="place">Life Time, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="day">
+          <h3>Thursday</h3>
+          <ul>
+            <li>
+              <a class="event" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time">
+                <span class="time">9:45 – 10:45 am</span>
+                <span class="style">Heated Power Flow</span>
+                <span class="swap"><span class="place">Life Time, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event" href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness">
+                <span class="time">5:30 – 6:30 pm</span>
+                <span class="style">Heated Power Flow</span>
+                <span class="swap"><span class="place">VASA, New Berlin</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="day">
+          <h3>Friday</h3>
+          <ul>
+            <li>
+              <a class="event" href="https://www.anahatayogawi.com/schedule" target="_blank" rel="noopener" data-site="Anahata Yoga">
+                <span class="time">9:00 am</span>
+                <span class="style">Heated Slow Flow</span>
+                <span class="swap"><span class="place">Anahata, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event" href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness">
+                <span class="time">12:00 – 1:00 pm</span>
+                <span class="style">Heated Power Flow</span>
+                <span class="swap"><span class="place">VASA, New Berlin</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="day">
+          <h3>Saturday</h3>
+          <ul>
+            <li>
+              <a class="event" href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga">
+                <span class="time">12:30 pm</span>
+                <span class="style">Puppies &amp; Yoga</span>
+                <span class="swap"><span class="place">Milwaukee, 75 min</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event" href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga">
+                <span class="time">2:15 pm</span>
+                <span class="style">Puppies &amp; Yoga</span>
+                <span class="swap"><span class="place">Milwaukee, 75 min</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="event" href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga">
+                <span class="time">4:00 pm</span>
+                <span class="style">Puppies &amp; Yoga</span>
+                <span class="swap"><span class="place">Milwaukee, 75 min</span><span class="book" aria-hidden="true">Click to book</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="studios">
+        <div class="studio">
+          <h3>Life Time</h3>
+          <a class="address" href="https://www.google.com/maps/search/?api=1&amp;query=Life+Time%2C+17585+Golf+Pkwy%2C+Brookfield%2C+WI+53045" target="_blank" rel="noopener">17585 Golf Pkwy<br />Brookfield, WI</a>
+          <p>Vinyasa, heated to 85 or 90°F.</p>
+          <a href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time">Schedule</a>
+          <a href="https://www.lifetime.life/digital-app.html" target="_blank" rel="noopener" data-site="Life Time app">App</a>
+        </div>
+        <div class="studio">
+          <h3>VASA Fitness</h3>
+          <a class="address" href="https://www.google.com/maps/search/?api=1&amp;query=VASA+Fitness%2C+13995+W+National+Ave%2C+New+Berlin%2C+WI+53151" target="_blank" rel="noopener">13995 W National Ave<br />New Berlin, WI</a>
+          <p>Vinyasa, heated to 85°F.</p>
+          <a href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness">Schedule</a>
+          <a href="https://apps.apple.com/us/app/id1486665906" target="_blank" rel="noopener" data-site="VASA app">iPhone app</a>
+        </div>
+        <div class="studio">
+          <h3>Anahata Yoga</h3>
+          <a class="address" href="https://www.google.com/maps/search/?api=1&amp;query=Anahata+Yoga%2C+275+Regency+Ct+%23101%2C+Brookfield%2C+WI+53045" target="_blank" rel="noopener">275 Regency Ct #101<br />Brookfield, WI</a>
+          <p>Heated power flow and slow flow.</p>
+          <a href="https://www.anahatayogawi.com/schedule" target="_blank" rel="noopener" data-site="Anahata Yoga">Schedule</a>
+        </div>
+        <div class="studio">
+          <h3>Puppies &amp; Yoga MKE</h3>
+          <a class="address" href="https://www.google.com/maps/search/?api=1&amp;query=311+E+Wisconsin+Ave%2C+Milwaukee%2C+WI+53202" target="_blank" rel="noopener">311 E Wisconsin Ave<br />Milwaukee, WI</a>
+          <p>45 min yoga, then 30 min puppy playtime.</p>
+          <a href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga">Book</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="logo">
+      <img src="logo.png" alt="Ruby Flows" />
+    </div>
+
+    <a class="btn-contact" href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">
+      Email Ruby
       <span class="copy-confirm">Email copied!</span>
-    </button>
+    </a>
+
+    <section class="gallery" aria-label="Yoga photos">
+      <!-- To add a photo: drop it in /photos and copy one of these lines -->
+      <div class="slides">
+        <img class="slide" src="photos/yoga-1.jpg" alt="Ruby playing crystal singing bowls beside a gong" style="object-position: 50% 50%" />
+        <img class="slide" src="photos/yoga-2.jpg" alt="Ruby in a standing bow pose under a wooden pavilion" style="object-position: 50% 100%" />
+        <img class="slide" src="photos/yoga-3.jpg" alt="Ruby in a side stretch at the water's edge under the moon" style="object-position: 50% 74%" />
+        <img class="slide" src="photos/yoga-4.jpg" alt="Ruby balancing in a standing leg extension overlooking the lake" style="object-position: 50% 86%" />
+      </div>
+      <button type="button" id="prev" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg>
+      </button>
+      <button type="button" id="next" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg>
+      </button>
+      <button type="button" id="pause" aria-label="Pause gallery">
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16" /></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+      </button>
+    </section>
 
     <p class="bio">
-      Ruby embarked on the path of yoga in 2017 in an effort to ease her depression and health issues. It worked! Since then, the practice has been an ally and sacred ritual to ground her to the present moment. Her mission is to share the tools of yoga to promote holistic healing on and off the mat. She encourages functional movement, strength training, play, breathwork, meditation, myofascial release, and creative expression.
+      Ruby first found yoga in 2017 while navigating depression and health challenges, and the practice became a path toward healing. After years as an elementary school teacher, she earned her yoga teacher certification in Peru in 2023. Her teaching encourages strength, play, mobility, myofascial release, and creative expression. Find her around Milwaukee teaching classes with baby animals, sound healing, breathwork, and meditation. She loves being in nature on and off the mat. Join her for mindful movement practices that seek to harmonize the body, mind, and spirit.
       <br /><br />
-      While working as an elementary school teacher, Ruby had a dream to continue teaching, but from her mat instead of the classroom. The dream came true when she went to Peru and got certified in 2023, specializing in vinyasa yoga. She loves traveling, gardening, art, outdoor activities, reading, writing, and spending time with her dog. Join her for mindful movement practices that seek to harmonize the body, mind, and spirit.
+      Social: <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">@ruby.flows</a>
     </p>
+
+    <div class="badge">
+      <img src="ryt-200.png" alt="Registered Yoga Teacher, RYT 200" />
+    </div>
 
   </main>
 
   <footer>
     <nav class="footer-links social-links">
-      <a href="https://app.yogaalliance.org/teacherpublicprofile?id=003Kf00001cVD1gIAG" target="_blank" rel="noopener">Yoga Alliance</a>
       <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">Email<span class="copy-confirm">Email copied!</span></a>
     </nav>
-    <div class="footer-divider"></div>
-    <p class="footer-label">Free, no signup — quick classes from my teachers:</p>
-    <nav class="footer-links">
-      <a href="/breathe">Breathe</a>
-      <a href="/move">Move</a>
-    </nav>
+    <div class="logo logo-small">
+      <img src="logo.png" alt="Ruby Flows" />
+    </div>
   </footer>
+
+  <dialog id="map" aria-label="Studio location">
+    <div class="map-view">
+      <span>Loading map</span>
+      <iframe id="map-frame" title="Map of the studio location"></iframe>
+    </div>
+    <p class="map-info"><strong id="map-name"></strong><span id="map-address"></span></p>
+    <div class="leave-actions">
+      <button type="button" id="map-close" autofocus>Close</button>
+      <a id="map-go" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </dialog>
+
+  <dialog id="leave" aria-labelledby="leave-title">
+    <h2 id="leave-title"></h2>
+    <p id="leave-detail"></p>
+    <div class="leave-actions">
+      <button type="button" id="leave-cancel">Stay here</button>
+      <a id="leave-go" href="#" target="_blank" rel="noopener">Go to site</a>
+    </div>
+  </dialog>
 
   <script>
     function copyEmail(btn) {
@@ -311,6 +804,152 @@
         setTimeout(() => tip.classList.remove('show'), 2000);
       });
     }
+
+    // Ask before opening a studio's site or app page
+    const leave = document.getElementById('leave');
+    const leaveGo = document.getElementById('leave-go');
+
+    document.querySelectorAll('a[data-site]').forEach(link => {
+      link.addEventListener('click', e => {
+        if (!leave.showModal) return; // very old browsers: just follow the link
+        e.preventDefault();
+        const time = link.querySelector('.time');
+        const day = link.closest('.day');
+        document.getElementById('leave-title').textContent = `Go to the ${link.dataset.site} site?`;
+        document.getElementById('leave-detail').textContent = time
+          ? `${link.querySelector('.style').textContent}, ${day.querySelector('h3').textContent} ${time.textContent}`
+          : 'This opens in a new tab.';
+        leaveGo.href = link.href;
+        leave.showModal();
+      });
+    });
+
+    leaveGo.addEventListener('click', () => leave.close());
+    document.getElementById('leave-cancel').addEventListener('click', () => leave.close());
+    leave.addEventListener('click', e => { if (e.target === leave) leave.close(); }); // click outside the box
+
+    // Studio maps: hover a studio for a quick look, or click its address
+    const mapBox = document.getElementById('map');
+    const mapFrame = document.getElementById('map-frame');
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let mapTimer = null;
+
+    function fillMap(studio) {
+      const link = studio.querySelector('.address');
+      if (mapBox.dataset.showing === link.href) return; // already loaded
+      mapBox.dataset.showing = link.href;
+      const place = new URL(link.href).searchParams.get('query');
+      const zoom = innerWidth < 500 ? 9 : 10; // wide enough to show Milwaukee
+      mapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(place)}&z=${zoom}&output=embed`;
+      document.getElementById('map-name').textContent = studio.querySelector('h3').textContent;
+      document.getElementById('map-address').textContent = link.innerText.replace(/\s*\n\s*/, ', ');
+      document.getElementById('map-go').href = link.href;
+    }
+
+    function closeMap() {
+      clearTimeout(mapTimer);
+      if (mapBox.open) mapBox.close();
+      mapBox.classList.remove('hovering');
+      mapBox.style.left = mapBox.style.top = '';
+    }
+
+    function hoverMap(studio) {
+      if (mapBox.matches(':modal') || leave.open) return;
+      fillMap(studio);
+      mapBox.classList.add('hovering');
+      mapBox.setAttribute('open', ''); // shows it without moving keyboard focus
+      const card = studio.getBoundingClientRect();
+      const box = mapBox.getBoundingClientRect();
+      const left = card.left + card.width / 2 - box.width / 2;
+      const above = card.top - box.height;
+      mapBox.style.left = Math.max(12, Math.min(left, innerWidth - box.width - 12)) + 'px';
+      mapBox.style.top = (above > 8 ? above : Math.min(card.bottom, innerHeight - box.height - 8)) + 'px';
+    }
+
+    function leaveMapSoon() {
+      clearTimeout(mapTimer);
+      mapTimer = setTimeout(() => { if (!mapBox.matches(':modal')) closeMap(); }, 300);
+    }
+
+    document.querySelectorAll('.studio').forEach(studio => {
+      if (canHover) {
+        studio.addEventListener('mouseenter', () => {
+          clearTimeout(mapTimer);
+          mapTimer = setTimeout(() => hoverMap(studio), 300);
+        });
+        studio.addEventListener('mouseleave', leaveMapSoon);
+      }
+      studio.querySelector('.address').addEventListener('click', e => {
+        if (!mapBox.showModal) return; // very old browsers: open Google Maps
+        e.preventDefault();
+        closeMap();
+        fillMap(studio);
+        mapBox.showModal();
+      });
+      // Booking links open their own box, so put the map away first
+      studio.querySelectorAll('a[data-site]').forEach(a => a.addEventListener('click', closeMap));
+    });
+
+    mapBox.addEventListener('mouseenter', () => clearTimeout(mapTimer));
+    mapBox.addEventListener('mouseleave', leaveMapSoon);
+    mapBox.addEventListener('click', e => { if (e.target === mapBox && mapBox.matches(':modal')) closeMap(); });
+    document.getElementById('map-close').addEventListener('click', closeMap);
+    addEventListener('scroll', () => { if (mapBox.classList.contains('hovering')) closeMap(); }, { passive: true });
+
+    // Photo gallery: rotates to the next photo every 5 seconds
+    const gallery = document.querySelector('.gallery');
+    const slides = [...document.querySelectorAll('.slide')];
+    const pauseBtn = document.getElementById('pause');
+    let current = 0;
+    let timer = null;
+
+    function show(n) {
+      const total = slides.length;
+      current = (n + total) % total;
+      slides.forEach((slide, i) => {
+        const spot = (i - current + total) % total; // 0 = center, 1 = right, last = left
+        slide.classList.toggle('on', spot === 0);
+        slide.classList.toggle('right', spot === 1);
+        slide.classList.toggle('left', spot === total - 1);
+        slide.setAttribute('aria-hidden', spot !== 0);
+      });
+    }
+
+    function play() {
+      clearInterval(timer);
+      timer = setInterval(() => show(current + 1), 5000);
+      pauseBtn.classList.remove('paused');
+      pauseBtn.setAttribute('aria-label', 'Pause gallery');
+    }
+
+    function pause() {
+      clearInterval(timer);
+      timer = null;
+      pauseBtn.classList.add('paused');
+      pauseBtn.setAttribute('aria-label', 'Play gallery');
+    }
+
+    function step(by) {
+      show(current + by);
+      if (timer) play(); // restart the 5 seconds
+    }
+
+    document.getElementById('prev').addEventListener('click', () => step(-1));
+    document.getElementById('next').addEventListener('click', () => step(1));
+    pauseBtn.addEventListener('click', () => timer ? pause() : play());
+
+    // Swipe on phones
+    let startX = 0;
+    gallery.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    gallery.addEventListener('touchend', e => {
+      const moved = e.changedTouches[0].clientX - startX;
+      if (Math.abs(moved) > 40) step(moved < 0 ? 1 : -1);
+    });
+
+    show(0);
+
+    // Visitors who turn off motion on their device get a still gallery
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause(); else play();
   </script>
 
 </body>
