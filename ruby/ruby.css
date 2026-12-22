@@ -120,11 +120,12 @@ h1 {
   color: var(--tan-muted);
 }
 
-/* ── Divider: white lotus above the schedule ── */
+/* ── Divider: thin line above the schedule ── */
 .divider {
-  width: 84px;
-  height: auto;
-  display: block;
+  width: clamp(160px, 16.4vw, 210px); /* about as wide as "Weekly Classes" */
+  height: 1px;
+  border: 0;
+  background: var(--rose);
   animation: fadeUp 0.65s ease both 0.25s;
 }
 
@@ -194,7 +195,7 @@ h1 {
 /* ── Weekly classes ── */
 .schedule {
   width: min(1080px, 100vw - 144px); /* leaves room for the menu */
-  margin-top: 0.5rem;
+  margin-top: 0;
   animation: fadeUp 0.65s ease both 0.32s;
 }
 
@@ -553,7 +554,11 @@ header { display: contents; }
   top: 0;
   z-index: 10;
   width: 100%;
-  height: 0; /* floats in the side margin; becomes a slim bar on small screens */
+  height: 64px;
+  background-color: var(--bg3);
+  animation: bgCycle 20s ease-in-out infinite; /* same color shift as the page */
+  display: grid;
+  place-items: center;
 }
 
 .skip {
@@ -568,12 +573,23 @@ header { display: contents; }
 
 .skip:focus { top: 12px; }
 
-/* Bio and Class Schedule: a full bar, with the logo as a home link */
-body:not(.home) .menu-bar { height: 64px; background: var(--bg3); display: grid; place-items: center; }
+/* Page content fades out as it scrolls under the bar */
+.menu-bar::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: inherit;
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+  pointer-events: none;
+}
 
-html:has(body:not(.home)) { scroll-padding-top: 72px; }
+html { scroll-padding-top: 80px; }
 body:not(.home) main { padding-top: 1rem; }
-.home .home-link:has(.divider) { margin: -0.7rem 0 -1.1rem; }
+.home main { padding-top: 36px; } /* room for the glow around the photo */
 
 .top-logo img { width: 74px; height: auto; display: block; }
 .top-logo { display: block; }
@@ -588,7 +604,7 @@ body:not(.home) main { padding-top: 1rem; }
   place-content: center;
   gap: 7px;
   border: 0;
-  background: var(--bg3);
+  background: none;
   cursor: pointer;
 }
 
@@ -812,13 +828,11 @@ footer        { animation: fadeUp 0.65s ease both; animation-delay: 0.52s; }
 
 /* Tablet and phone: days stack, day name on the left */
 @media (max-width: 960px) {
-  /* No side margin to spare here, so the menu sits in a slim bar */
-  html { scroll-padding-top: 64px; }
-  .menu-bar, body:not(.home) .menu-bar { height: 56px; background: var(--bg3); }
+  html { scroll-padding-top: 72px; }
+  .menu-bar { height: 56px; }
   .top-logo img { width: 64px; }
   .menu-btn { top: 4px; right: 8px; }
   .menu { top: 56px; right: 0; }
-  .home main { padding-top: 0.75rem; }
   .wide, .schedule { width: 92vw; }
   .gallery { width: 100vw; }
   .week { display: block; }
