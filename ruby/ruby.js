@@ -245,7 +245,7 @@ if (document.querySelector('.gallery')) {
 }
 
 
-// Home schedule: click a class to open its details, with the Book button inside
+// Schedules: click a class to open its details, with the Book button inside
 let openClass = null;
 const week = document.querySelector('.week');
 const wideWeek = matchMedia('(min-width: 961px)');
@@ -265,7 +265,7 @@ document.querySelectorAll('button.event').forEach(btn => {
     closeClass();
     if (wasOpen) return;
     const box = document.getElementById(btn.getAttribute('aria-controls'));
-    if (wideWeek.matches) week.append(box); // full width, below the week
+    if (week && wideWeek.matches) week.append(box); // full width, below the week
     box.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
     openClass = btn;
@@ -325,12 +325,3 @@ if (classes.length) {
   clear.addEventListener('click', () => { boxes.forEach(b => { b.checked = true; }); applyFilters(); toggle.focus(); });
   applyFilters(); // some browsers remember ticks after a refresh
 }
-
-// Details drop-downs on the Class Schedule page
-document.querySelectorAll('.class .details-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const box = document.getElementById(btn.getAttribute('aria-controls'));
-    box.hidden = !box.hidden;
-    btn.setAttribute('aria-expanded', !box.hidden);
-  });
-});

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="ruby.css?v=6" />
+  <link rel="stylesheet" href="ruby.css?v=8" />
 </head>
 <body>
 
@@ -68,49 +68,53 @@
         <h2>Monday</h2>
         <div>
           <article class="class" data-class data-heat="heated" data-place="life-time">
-            <div class="class-when">
-              <span class="time">9:15 am</span>
-              <span class="mins">45 min <span class="heat" role="img" aria-label="Heat: 90-95°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span>
-            </div>
-            <div>
-              <h3>Power Flow</h3>
-              <p class="where"><a href="#life-time">Life Time</a>, Brookfield</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time" data-detail="Power Flow, Monday 9:15 am">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-1" aria-label="Details for Power Flow, Monday 9:15 am">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-1" hidden>
-              <p>A strong, breath-led vinyasa flow in a heated room.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-1">
+              <span class="when"><span class="time">9:15 am</span><span class="mins">45 min <span class="heat" role="img" aria-label="Heat: 90-95°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span></span>
+              <span class="style">Power Flow</span>
+              <span class="swap"><span class="place">Life Time, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-1" tabindex="-1" hidden>
+              <div>
+                <h4>Power Flow</h4>
+                <p class="event-when">Monday, 9:15 am, 45 min <span class="heat" role="img" aria-label="Heat: 90-95°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></p>
+                <p>A strong, breath-led vinyasa flow in a heated room.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> 90-95°F</li>
+                <li><strong>Where:</strong> <a href="#life-time">Life Time, 17585 Golf Pkwy, Brookfield, WI</a></li>
                 <li><strong>Find it as:</strong> FLOW Vinyasa</li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Access:</strong> Included with Life Time membership</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time" data-detail="Power Flow, Monday 9:15 am">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
           <article class="class" data-class data-heat="heated" data-place="vasa">
-            <div class="class-when">
-              <span class="time">12:00 pm</span>
-              <span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span>
-            </div>
-            <div>
-              <h3>Flow</h3>
-              <p class="where"><a href="#vasa">VASA Fitness</a>, New Berlin</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness" data-detail="Flow, Monday 12:00 pm">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-2" aria-label="Details for Flow, Monday 12:00 pm">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-2" hidden>
-              <p>A breath-led vinyasa flow in a heated room.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-2">
+              <span class="when"><span class="time">12:00 pm</span><span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span></span>
+              <span class="style">Flow</span>
+              <span class="swap"><span class="place">VASA, New Berlin</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-2" tabindex="-1" hidden>
+              <div>
+                <h4>Flow</h4>
+                <p class="event-when">Monday, 12:00 pm, 60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></p>
+                <p>A breath-led vinyasa flow in a heated room.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> 85°F</li>
+                <li><strong>Where:</strong> <a href="#vasa">VASA Fitness, 13995 W National Ave, New Berlin, WI</a></li>
                 <li><strong>Find it as:</strong> FLOW, in Studio Flow</li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Access:</strong> VASA Studio membership</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness" data-detail="Flow, Monday 12:00 pm">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
         </div>
@@ -119,69 +123,75 @@
         <h2>Wednesday</h2>
         <div>
           <article class="class" data-class data-heat="heated" data-place="anahata">
-            <div class="class-when">
-              <span class="time">9:00 am</span>
-              <span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span>
-            </div>
-            <div>
-              <h3>Flow</h3>
-              <p class="where"><a href="#anahata">Anahata Yoga</a>, Brookfield</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://www.anahatayogawi.com/schedule" target="_blank" rel="noopener" data-site="Anahata Yoga" data-detail="Flow, Wednesday 9:00 am">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-3" aria-label="Details for Flow, Wednesday 9:00 am">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-3" hidden>
-              <p>A breath-led vinyasa flow in a heated room.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-3">
+              <span class="when"><span class="time">9:00 am</span><span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span></span>
+              <span class="style">Flow</span>
+              <span class="swap"><span class="place">Anahata, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-3" tabindex="-1" hidden>
+              <div>
+                <h4>Flow</h4>
+                <p class="event-when">Wednesday, 9:00 am, 60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></p>
+                <p>A breath-led vinyasa flow in a heated room.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> 85°F</li>
+                <li><strong>Where:</strong> <a href="#anahata">Anahata Yoga, 275 Regency Ct #101, Brookfield, WI</a></li>
                 <li><strong>Mats:</strong> Not included</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://www.anahatayogawi.com/schedule" target="_blank" rel="noopener" data-site="Anahata Yoga" data-detail="Flow, Wednesday 9:00 am">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
           <article class="class" data-class data-heat="heated" data-place="life-time">
-            <div class="class-when">
-              <span class="time">5:45 pm</span>
-              <span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 90-95°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span>
-            </div>
-            <div>
-              <h3>Power Flow</h3>
-              <p class="where"><a href="#life-time">Life Time</a>, Brookfield</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time" data-detail="Power Flow, Wednesday 5:45 pm">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-4" aria-label="Details for Power Flow, Wednesday 5:45 pm">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-4" hidden>
-              <p>A strong, breath-led vinyasa flow in a heated room.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-4">
+              <span class="when"><span class="time">5:45 pm</span><span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 90-95°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span></span>
+              <span class="style">Power Flow</span>
+              <span class="swap"><span class="place">Life Time, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-4" tabindex="-1" hidden>
+              <div>
+                <h4>Power Flow</h4>
+                <p class="event-when">Wednesday, 5:45 pm, 60 min <span class="heat" role="img" aria-label="Heat: 90-95°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></p>
+                <p>A strong, breath-led vinyasa flow in a heated room.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> 90-95°F</li>
+                <li><strong>Where:</strong> <a href="#life-time">Life Time, 17585 Golf Pkwy, Brookfield, WI</a></li>
                 <li><strong>Find it as:</strong> FLOW Vinyasa</li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Access:</strong> Included with Life Time membership</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time" data-detail="Power Flow, Wednesday 5:45 pm">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
           <article class="class" data-class data-heat="unheated" data-place="life-time">
-            <div class="class-when">
-              <span class="time">7:00 pm</span>
-              <span class="mins">45 min <span class="sr">Unheated</span></span>
-            </div>
-            <div>
-              <h3>Surrender</h3>
-              <p class="where"><a href="#life-time">Life Time</a>, Brookfield</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time" data-detail="Surrender, Wednesday 7:00 pm">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-5" aria-label="Details for Surrender, Wednesday 7:00 pm">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-5" hidden>
-              <p>A slow class of longer-held, deep stretches.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-5">
+              <span class="when"><span class="time">7:00 pm</span><span class="mins">45 min <span class="sr">Unheated</span></span></span>
+              <span class="style">Surrender</span>
+              <span class="swap"><span class="place">Life Time, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-5" tabindex="-1" hidden>
+              <div>
+                <h4>Surrender</h4>
+                <p class="event-when">Wednesday, 7:00 pm, 45 min <span class="sr">Unheated</span></p>
+                <p>A slow class of longer-held, deep stretches.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> Unheated</li>
+                <li><strong>Where:</strong> <a href="#life-time">Life Time, 17585 Golf Pkwy, Brookfield, WI</a></li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Access:</strong> Included with Life Time membership</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time" data-detail="Surrender, Wednesday 7:00 pm">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
         </div>
@@ -190,49 +200,53 @@
         <h2>Thursday</h2>
         <div>
           <article class="class" data-class data-heat="heated" data-place="life-time">
-            <div class="class-when">
-              <span class="time">9:45 am</span>
-              <span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span>
-            </div>
-            <div>
-              <h3>Flow</h3>
-              <p class="where"><a href="#life-time">Life Time</a>, Brookfield</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time" data-detail="Flow, Thursday 9:45 am">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-6" aria-label="Details for Flow, Thursday 9:45 am">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-6" hidden>
-              <p>A breath-led vinyasa flow in a heated room.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-6">
+              <span class="when"><span class="time">9:45 am</span><span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span></span>
+              <span class="style">Flow</span>
+              <span class="swap"><span class="place">Life Time, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-6" tabindex="-1" hidden>
+              <div>
+                <h4>Flow</h4>
+                <p class="event-when">Thursday, 9:45 am, 60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></p>
+                <p>A breath-led vinyasa flow in a heated room.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> 85°F</li>
+                <li><strong>Where:</strong> <a href="#life-time">Life Time, 17585 Golf Pkwy, Brookfield, WI</a></li>
                 <li><strong>Find it as:</strong> SOL Guided Vinyasa</li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Access:</strong> Included with Life Time membership</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://www.lifetime.life/locations/wi/brookfield/schedules.html?interests=classes%7CYoga" target="_blank" rel="noopener" data-site="Life Time" data-detail="Flow, Thursday 9:45 am">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
           <article class="class" data-class data-heat="heated" data-place="vasa">
-            <div class="class-when">
-              <span class="time">5:30 pm</span>
-              <span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span>
-            </div>
-            <div>
-              <h3>Flow</h3>
-              <p class="where"><a href="#vasa">VASA Fitness</a>, New Berlin</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness" data-detail="Flow, Thursday 5:30 pm">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-7" aria-label="Details for Flow, Thursday 5:30 pm">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-7" hidden>
-              <p>A breath-led vinyasa flow in a heated room.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-7">
+              <span class="when"><span class="time">5:30 pm</span><span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span></span>
+              <span class="style">Flow</span>
+              <span class="swap"><span class="place">VASA, New Berlin</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-7" tabindex="-1" hidden>
+              <div>
+                <h4>Flow</h4>
+                <p class="event-when">Thursday, 5:30 pm, 60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></p>
+                <p>A breath-led vinyasa flow in a heated room.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> 85°F</li>
+                <li><strong>Where:</strong> <a href="#vasa">VASA Fitness, 13995 W National Ave, New Berlin, WI</a></li>
                 <li><strong>Find it as:</strong> FLOW, in Studio Flow</li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Access:</strong> VASA Studio membership</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness" data-detail="Flow, Thursday 5:30 pm">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
         </div>
@@ -241,47 +255,51 @@
         <h2>Friday</h2>
         <div>
           <article class="class" data-class data-heat="heated" data-place="anahata">
-            <div class="class-when">
-              <span class="time">9:00 am</span>
-              <span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 90-95°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span>
-            </div>
-            <div>
-              <h3>Slow Flow</h3>
-              <p class="where"><a href="#anahata">Anahata Yoga</a>, Brookfield</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://www.anahatayogawi.com/schedule" target="_blank" rel="noopener" data-site="Anahata Yoga" data-detail="Slow Flow, Friday 9:00 am">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-8" aria-label="Details for Slow Flow, Friday 9:00 am">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-8" hidden>
-              <p>The same breath-led movement at an easier pace, in a heated room.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-8">
+              <span class="when"><span class="time">9:00 am</span><span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 90-95°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span></span>
+              <span class="style">Slow Flow</span>
+              <span class="swap"><span class="place">Anahata, Brookfield</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-8" tabindex="-1" hidden>
+              <div>
+                <h4>Slow Flow</h4>
+                <p class="event-when">Friday, 9:00 am, 60 min <span class="heat" role="img" aria-label="Heat: 90-95°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></p>
+                <p>The same breath-led movement at an easier pace, in a heated room.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> 90-95°F</li>
+                <li><strong>Where:</strong> <a href="#anahata">Anahata Yoga, 275 Regency Ct #101, Brookfield, WI</a></li>
                 <li><strong>Mats:</strong> Not included</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://www.anahatayogawi.com/schedule" target="_blank" rel="noopener" data-site="Anahata Yoga" data-detail="Slow Flow, Friday 9:00 am">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
           <article class="class" data-class data-heat="heated" data-place="vasa">
-            <div class="class-when">
-              <span class="time">12:00 pm</span>
-              <span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span>
-            </div>
-            <div>
-              <h3>Flow</h3>
-              <p class="where"><a href="#vasa">VASA Fitness</a>, New Berlin</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness" data-detail="Flow, Friday 12:00 pm">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-9" aria-label="Details for Flow, Friday 12:00 pm">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-9" hidden>
-              <p>A breath-led vinyasa flow in a heated room.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-9">
+              <span class="when"><span class="time">12:00 pm</span><span class="mins">60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></span></span>
+              <span class="style">Flow</span>
+              <span class="swap"><span class="place">VASA, New Berlin</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-9" tabindex="-1" hidden>
+              <div>
+                <h4>Flow</h4>
+                <p class="event-when">Friday, 12:00 pm, 60 min <span class="heat" role="img" aria-label="Heat: 85°F"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 2c.6 3.6-1.2 5.4-2.9 7.3C7.9 11.2 6 13 6 16a6.3 6.3 0 0 0 12.6 0c0-3.3-1.7-5.6-3.2-7.5-.3 1.4-.9 2.3-1.9 3 .3-3.2.9-6.7-1-9.5z" /></svg></span></p>
+                <p>A breath-led vinyasa flow in a heated room.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> 85°F</li>
+                <li><strong>Where:</strong> <a href="#vasa">VASA Fitness, 13995 W National Ave, New Berlin, WI</a></li>
                 <li><strong>Find it as:</strong> FLOW, in Studio Flow</li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Access:</strong> VASA Studio membership</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://vasafitness.com/locations/wi/new-berlin" target="_blank" rel="noopener" data-site="VASA Fitness" data-detail="Flow, Friday 12:00 pm">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
         </div>
@@ -290,72 +308,78 @@
         <h2>Saturday</h2>
         <div>
           <article class="class" data-class data-heat="unheated" data-place="puppies">
-            <div class="class-when">
-              <span class="time">12:30 pm</span>
-              <span class="mins">75 min <span class="sr">Unheated</span></span>
-            </div>
-            <div>
-              <h3>Puppies &amp; Yoga</h3>
-              <p class="where"><a href="#puppies">Puppies &amp; Yoga MKE</a>, Milwaukee</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga" data-detail="Puppies &amp; Yoga, Saturday 12:30 pm">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-10" aria-label="Details for Puppies &amp; Yoga, Saturday 12:30 pm">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-10" hidden>
-              <p>45 minutes of yoga, then 30 minutes of puppy playtime. No experience needed.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-10">
+              <span class="when"><span class="time">12:30 pm</span><span class="mins">75 min <span class="sr">Unheated</span></span></span>
+              <span class="style">Puppies &amp; Yoga</span>
+              <span class="swap"><span class="place">Milwaukee</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-10" tabindex="-1" hidden>
+              <div>
+                <h4>Puppies &amp; Yoga</h4>
+                <p class="event-when">Saturday, 12:30 pm, 75 min <span class="sr">Unheated</span></p>
+                <p>45 minutes of yoga, then 30 minutes of puppy playtime. No experience needed.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> Unheated</li>
+                <li><strong>Where:</strong> <a href="#puppies">Puppies &amp; Yoga MKE, The Box Event Venue, 311 E Wisconsin Ave, Milwaukee, WI</a></li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Arrive:</strong> 15 minutes early</li>
                 <li><strong>Ages:</strong> 10 and up</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga" data-detail="Puppies &amp; Yoga, Saturday 12:30 pm">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
           <article class="class" data-class data-heat="unheated" data-place="puppies">
-            <div class="class-when">
-              <span class="time">2:15 pm</span>
-              <span class="mins">75 min <span class="sr">Unheated</span></span>
-            </div>
-            <div>
-              <h3>Puppies &amp; Yoga</h3>
-              <p class="where"><a href="#puppies">Puppies &amp; Yoga MKE</a>, Milwaukee</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga" data-detail="Puppies &amp; Yoga, Saturday 2:15 pm">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-11" aria-label="Details for Puppies &amp; Yoga, Saturday 2:15 pm">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-11" hidden>
-              <p>45 minutes of yoga, then 30 minutes of puppy playtime. No experience needed.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-11">
+              <span class="when"><span class="time">2:15 pm</span><span class="mins">75 min <span class="sr">Unheated</span></span></span>
+              <span class="style">Puppies &amp; Yoga</span>
+              <span class="swap"><span class="place">Milwaukee</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-11" tabindex="-1" hidden>
+              <div>
+                <h4>Puppies &amp; Yoga</h4>
+                <p class="event-when">Saturday, 2:15 pm, 75 min <span class="sr">Unheated</span></p>
+                <p>45 minutes of yoga, then 30 minutes of puppy playtime. No experience needed.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> Unheated</li>
+                <li><strong>Where:</strong> <a href="#puppies">Puppies &amp; Yoga MKE, The Box Event Venue, 311 E Wisconsin Ave, Milwaukee, WI</a></li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Arrive:</strong> 15 minutes early</li>
                 <li><strong>Ages:</strong> 10 and up</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga" data-detail="Puppies &amp; Yoga, Saturday 2:15 pm">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
           <article class="class" data-class data-heat="unheated" data-place="puppies">
-            <div class="class-when">
-              <span class="time">4:00 pm</span>
-              <span class="mins">75 min <span class="sr">Unheated</span></span>
-            </div>
-            <div>
-              <h3>Puppies &amp; Yoga</h3>
-              <p class="where"><a href="#puppies">Puppies &amp; Yoga MKE</a>, Milwaukee</p>
-            </div>
-            <div class="class-actions">
-              <a class="book-btn" href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga" data-detail="Puppies &amp; Yoga, Saturday 4:00 pm">Book</a>
-              <button type="button" class="details-btn" aria-expanded="false" aria-controls="details-12" aria-label="Details for Puppies &amp; Yoga, Saturday 4:00 pm">Details <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8" /></svg></button>
-            </div>
-            <div class="class-details" id="details-12" hidden>
-              <p>45 minutes of yoga, then 30 minutes of puppy playtime. No experience needed.</p>
+            <button type="button" class="event" aria-expanded="false" aria-controls="class-12">
+              <span class="when"><span class="time">4:00 pm</span><span class="mins">75 min <span class="sr">Unheated</span></span></span>
+              <span class="style">Puppies &amp; Yoga</span>
+              <span class="swap"><span class="place">Milwaukee</span><span class="book" aria-hidden="true">Click to book</span></span>
+            </button>
+            <div class="event-details" id="class-12" tabindex="-1" hidden>
+              <div>
+                <h4>Puppies &amp; Yoga</h4>
+                <p class="event-when">Saturday, 4:00 pm, 75 min <span class="sr">Unheated</span></p>
+                <p>45 minutes of yoga, then 30 minutes of puppy playtime. No experience needed.</p>
+              </div>
               <ul>
                 <li><strong>Heat:</strong> Unheated</li>
+                <li><strong>Where:</strong> <a href="#puppies">Puppies &amp; Yoga MKE, The Box Event Venue, 311 E Wisconsin Ave, Milwaukee, WI</a></li>
                 <li><strong>Mats:</strong> Included</li>
                 <li><strong>Arrive:</strong> 15 minutes early</li>
                 <li><strong>Ages:</strong> 10 and up</li>
               </ul>
+              <div class="event-actions">
+                <a class="book-btn" href="https://puppies-yoga.com/products/milwaukee" target="_blank" rel="noopener" data-site="Puppies &amp; Yoga" data-detail="Puppies &amp; Yoga, Saturday 4:00 pm">Book</a>
+                <button type="button" class="details-btn event-close">Close</button>
+              </div>
             </div>
           </article>
         </div>
@@ -427,8 +451,8 @@
       <strong>The Dojo</strong>
       <span>Free, no signup - quick online<br />classes from my teachers</span>
     </a>
-    <a class="logo logo-small home-link" href="index.html" aria-label="Ruby Flows home">
-      <img src="logo.png" alt="" />
+    <a class="footer-logo home-link" href="index.html" aria-label="Ruby Flows home">
+      <img src="logo-white.png" width="420" height="426" alt="" />
     </a>
   </footer>
 
@@ -441,7 +465,7 @@
     </div>
   </dialog>
 
-  <script src="ruby.js?v=6"></script>
+  <script src="ruby.js?v=8"></script>
 
 </body>
 </html>
