@@ -129,12 +129,12 @@
       color: var(--tan-muted);
     }
 
-    /* ── Divider ── */
+    /* ── Divider: white lotus above the schedule ── */
     .divider {
-      width: 40px;
-      height: 1px;
-      background: var(--gold);
-      opacity: 0.5;
+      width: 84px;
+      height: auto;
+      display: block;
+      animation: fadeUp 0.65s ease both 0.25s;
     }
 
     /* ── Logo, on a cream glow so the red reads on the dark page ── */
@@ -420,16 +420,13 @@
       width: var(--w);
       height: 100%;
       object-fit: cover;
-      z-index: 1;
-      opacity: 0;
-      transform: scale(0.6);   /* waiting behind the center photo */
-      transition: transform 1.3s ease-in-out, opacity 1.3s ease-in-out;
+      opacity: 0;              /* the script places and sizes each photo */
+      will-change: transform, opacity;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    .slide.left, .slide.right { z-index: 2; opacity: 0.6; }
-    .slide.left  { transform: translateX(calc(var(--spread) * -1)) scale(0.8); }
-    .slide.right { transform: translateX(var(--spread)) scale(0.8); }
-    .slide.on    { z-index: 3; opacity: 1; transform: none; }
+    .slide:first-child { opacity: 1; }
 
     .gallery button {
       position: absolute;
@@ -492,6 +489,16 @@
       gap: 0.65rem;
       margin-top: auto;
       border-top: 1px solid rgba(200,180,155,0.2);
+    }
+
+    .footer-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tan-muted);
+      font-style: italic;
+      text-align: center;
+      margin-top: 0.5rem;
     }
 
     .footer-links {
@@ -558,7 +565,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .slide { transition: none; }
       .photo-wrap::before { animation: none; }
     }
   </style>
@@ -576,7 +582,7 @@
       <p class="subtitle">RYT-200 Certified Yoga Instructor</p>
     </div>
 
-    <div class="divider"></div>
+    <img class="divider" src="lotus-white.png" width="407" height="264" alt="" />
 
     <section class="schedule" aria-labelledby="classes">
       <h2 id="classes">Weekly Classes</h2>
@@ -733,6 +739,8 @@
       <span class="copy-confirm">Email copied!</span>
     </a>
 
+    <a class="btn-contact" href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Ruby's Instagram</a>
+
     <section class="gallery" aria-label="Yoga photos">
       <!-- To add a photo: drop it in /photos and copy one of these lines -->
       <div class="slides">
@@ -769,6 +777,10 @@
     <nav class="footer-links social-links">
       <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Instagram</a>
       <a href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">Email<span class="copy-confirm">Email copied!</span></a>
+    </nav>
+    <p class="footer-label">Free, no signup - quick classes from my teachers:</p>
+    <nav class="footer-links">
+      <a href="/dojo">Dojo</a>
     </nav>
     <div class="logo logo-small">
       <img src="logo.png" alt="Ruby Flows" />
@@ -896,28 +908,59 @@
     document.getElementById('map-close').addEventListener('click', closeMap);
     addEventListener('scroll', () => { if (mapBox.classList.contains('hovering')) closeMap(); }, { passive: true });
 
-    // Photo gallery: rotates to the next photo every 5 seconds
+    // Photo gallery: rotates every 5 seconds, and follows your finger when swiped
     const gallery = document.querySelector('.gallery');
     const slides = [...document.querySelectorAll('.slide')];
     const pauseBtn = document.getElementById('pause');
-    let current = 0;
+    const total = slides.length;
+    const stillMode = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const AUTO_SPEED = 1300; // slow glide, in milliseconds
+    const FAST_SPEED = 280;  // chevrons and swipes
+    let position = 0;  // which photo is centered; 1.5 means halfway between two
+    let target = 0;    // where it is heading
     let timer = null;
+    let frame = null;
 
-    function show(n) {
-      const total = slides.length;
-      current = (n + total) % total;
+    // Place every photo for the current position
+    function draw() {
       slides.forEach((slide, i) => {
-        const spot = (i - current + total) % total; // 0 = center, 1 = right, last = left
-        slide.classList.toggle('on', spot === 0);
-        slide.classList.toggle('right', spot === 1);
-        slide.classList.toggle('left', spot === total - 1);
-        slide.setAttribute('aria-hidden', spot !== 0);
+        let away = ((i - position) % total + total) % total; // steps from center
+        if (away > total / 2) away -= total;                 // left side is negative
+        const far = Math.min(Math.abs(away), 2);
+        const near = Math.min(far, 1);   // 0 = center, 1 = side
+        const back = Math.max(far - 1, 0); // 0 = side, 1 = hidden behind
+        const shift = Math.sign(away) * (near - back);
+        slide.style.transform = `translateX(calc(var(--spread) * ${shift})) scale(${1 - 0.2 * near - 0.2 * back})`;
+        slide.style.opacity = 1 - 0.4 * near - 0.6 * back;
+        slide.style.zIndex = far < 0.5 ? 3 : far < 1.5 ? 2 : 1;
+        slide.setAttribute('aria-hidden', far >= 0.5);
       });
     }
 
-    function play() {
+    // Move to a photo. A new move takes over from the last one, so they never pile up
+    function glideTo(n, speed) {
+      cancelAnimationFrame(frame);
+      target = n;
+      const from = position;
+      const start = performance.now();
+      const auto = speed === AUTO_SPEED;
+      const tick = now => {
+        const t = stillMode ? 1 : Math.min(Math.max((now - start) / speed, 0), 1);
+        const eased = auto ? (1 - Math.cos(Math.PI * t)) / 2 : 1 - (1 - t) ** 3;
+        position = from + (n - from) * eased;
+        draw();
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    }
+
+    function startTimer() {
       clearInterval(timer);
-      timer = setInterval(() => show(current + 1), 5000);
+      timer = setInterval(() => glideTo(target + 1, AUTO_SPEED), 5000);
+    }
+
+    function play() {
+      startTimer();
       pauseBtn.classList.remove('paused');
       pauseBtn.setAttribute('aria-label', 'Pause gallery');
     }
@@ -930,26 +973,70 @@
     }
 
     function step(by) {
-      show(current + by);
-      if (timer) play(); // restart the 5 seconds
+      glideTo(target + by, FAST_SPEED);
+      if (timer) startTimer(); // restart the 5 seconds
     }
 
     document.getElementById('prev').addEventListener('click', () => step(-1));
     document.getElementById('next').addEventListener('click', () => step(1));
     pauseBtn.addEventListener('click', () => timer ? pause() : play());
 
-    // Swipe on phones
-    let startX = 0;
-    gallery.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-    gallery.addEventListener('touchend', e => {
-      const moved = e.changedTouches[0].clientX - startX;
-      if (Math.abs(moved) > 40) step(moved < 0 ? 1 : -1);
+    // Swipe: photos track the finger, then settle in the direction and speed of the flick
+    let drag = null;
+    let swiped = false;
+
+    gallery.addEventListener('pointerdown', e => {
+      swiped = false;
+      if (e.pointerType === 'mouse' || !e.isPrimary) return;
+      drag = { id: e.pointerId, x: e.clientX, from: position, lastX: e.clientX, lastTime: e.timeStamp, velocity: 0 };
     });
 
-    show(0);
+    gallery.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const moved = e.clientX - drag.x;
+      if (!swiped && Math.abs(moved) < 8) return; // still just a tap
+      if (!swiped) {
+        swiped = true;
+        cancelAnimationFrame(frame);
+        drag.from = position;
+        clearInterval(timer); // hold the auto-rotate while swiping
+      }
+      const photo = slides[0].offsetWidth * 0.92; // finger distance for one photo
+      const gap = e.timeStamp - drag.lastTime;
+      if (gap > 0) drag.velocity = 0.6 * (e.clientX - drag.lastX) / gap / photo + 0.4 * drag.velocity;
+      drag.lastX = e.clientX;
+      drag.lastTime = e.timeStamp;
+      position = drag.from - moved / photo;
+      draw();
+    });
+
+    function endDrag(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      const { from, velocity, lastTime } = drag;
+      drag = null;
+      if (!swiped) return;
+      const flick = e.timeStamp - lastTime < 80 ? velocity : 0; // finger stopped first: no flick
+      let stop = Math.round(position - flick * 150);
+      const start = Math.round(from);
+      if (stop === start && Math.abs(flick * 150) > 0.05) stop = start - Math.sign(flick); // a short quick flick still counts
+      const reach = Math.max(1, Math.round(Math.abs(position - from))); // one photo per swipe, more only if dragged further
+      stop = Math.min(Math.max(stop, start - reach), start + reach);
+      glideTo(stop, FAST_SPEED);
+      if (timer) startTimer();
+    }
+
+    gallery.addEventListener('pointerup', endDrag);
+    gallery.addEventListener('pointercancel', endDrag);
+
+    // A swipe that starts on a chevron shouldn't also press it
+    gallery.addEventListener('click', e => {
+      if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; }
+    }, true);
+
+    draw();
 
     // Visitors who turn off motion on their device get a still gallery
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause(); else play();
+    if (stillMode) pause(); else play();
   </script>
 
 </body>
