@@ -193,7 +193,7 @@ h1 {
 
 /* ── Weekly classes ── */
 .schedule {
-  width: min(1080px, 92vw);
+  width: min(1080px, 100vw - 144px); /* leaves room for the menu */
   margin-top: 0.5rem;
   animation: fadeUp 0.65s ease both 0.32s;
 }
@@ -385,7 +385,7 @@ h1 {
   --w: min(350px, 56vw);   /* width of the center photo */
   --spread: 92%;           /* how far out the side photos sit */
   position: relative;
-  width: min(1000px, 100vw);
+  width: min(1000px, 100vw - 144px);
   height: calc(var(--w) * 1.5);
   margin: 1.75rem 0 1rem;
   touch-action: pan-y;
@@ -437,7 +437,8 @@ h1 {
 #prev { left: 0; }
 #next { right: 0; }
 
-#pause { left: calc(50% - 22px); bottom: 6px; width: 44px; height: 44px; }
+/* Invisible button over the center photo: click to enlarge */
+#open-photo { top: 0; bottom: 0; left: calc(50% - var(--w) / 2); width: var(--w); cursor: zoom-in; }
 
 .gallery svg {
   width: 26px;
@@ -448,9 +449,41 @@ h1 {
   filter: drop-shadow(0 0 3px rgba(0,0,0,0.7));
 }
 
-#pause svg { width: 20px; height: 20px; }
-#pause .icon-play, #pause.paused .icon-pause { display: none; }
-#pause.paused .icon-play { display: block; }
+/* ── Enlarged photo ── */
+#photo {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  background: none;
+  cursor: zoom-out;
+}
+
+#photo::backdrop { background: rgba(20,4,8,0.92); }
+#photo img { display: block; max-width: 94vw; max-height: 92vh; max-height: 92dvh; }
+
+#photo-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: rgba(38,8,16,0.7);
+  color: var(--warm-wht);
+  cursor: pointer;
+}
+
+#photo-close:focus-visible { outline-offset: -4px; }
+#photo-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 
 a:focus-visible, button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
 
@@ -480,7 +513,9 @@ footer {
 
 .footer-links {
   display: flex;
-  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 2rem;
 }
 
 .footer-links a {
@@ -510,18 +545,34 @@ footer {
   color: var(--warm-wht);
 }
 
-/* ── Top bar and menu ── */
-.top {
-  position: relative;
+/* ── Menu: stays on screen while scrolling ── */
+header { display: contents; }
+
+.menu-bar {
+  position: sticky;
+  top: 0;
   z-index: 10;
   width: 100%;
-  height: 76px;
-  display: grid;
-  place-items: center;
+  height: 0; /* floats in the side margin; becomes a slim bar on small screens */
 }
 
-.home .top { height: 0; }
-body:not(.home) main { padding-top: 0.25rem; }
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 20;
+  padding: 0.8rem 1.1rem;
+  background: var(--rose);
+  color: var(--bg1);
+}
+
+.skip:focus { top: 12px; }
+
+/* Bio and Class Schedule: a full bar, with the logo as a home link */
+body:not(.home) .menu-bar { height: 64px; background: var(--bg3); display: grid; place-items: center; }
+
+html:has(body:not(.home)) { scroll-padding-top: 72px; }
+body:not(.home) main { padding-top: 1rem; }
 .home .home-link:has(.divider) { margin: -0.7rem 0 -1.1rem; }
 
 .top-logo img { width: 74px; height: auto; display: block; }
@@ -529,15 +580,15 @@ body:not(.home) main { padding-top: 0.25rem; }
 
 .menu-btn {
   position: absolute;
-  top: 18px;
-  right: max(16px, calc(50% - 540px));
+  top: 8px;
+  right: max(12px, calc(50% - 612px)); /* just outside the content */
   width: 48px;
   height: 48px;
   display: grid;
   place-content: center;
   gap: 7px;
   border: 0;
-  background: none;
+  background: var(--bg3);
   cursor: pointer;
 }
 
@@ -548,8 +599,8 @@ body:not(.home) main { padding-top: 0.25rem; }
 
 .menu {
   position: absolute;
-  top: 70px;
-  right: max(16px, calc(50% - 540px));
+  top: 64px;
+  right: max(12px, calc(50% - 612px));
   width: 230px;
   background: var(--bg1);
   box-shadow: 0 10px 40px rgba(0,0,0,0.45);
@@ -569,29 +620,6 @@ body:not(.home) main { padding-top: 0.25rem; }
 .menu a:hover { background: rgba(255,214,204,0.08); color: var(--warm-wht); }
 .menu a[aria-current] { color: var(--rose); }
 
-/* ── Buttons to the other pages, at the bottom of each page ── */
-.pages {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  width: 100%;
-  margin: 1.5rem 0 1rem;
-}
-
-.pages a {
-  flex: 0 1 12rem;
-  padding: 0.95rem 1rem;
-  background: rgba(255,214,204,0.08);
-  color: var(--tan);
-  font-size: 1rem;
-  text-align: center;
-  text-decoration: none;
-  transition: background-color 0.25s, color 0.25s;
-}
-
-.pages a:hover { background: rgba(223,167,147,0.26); color: var(--warm-wht); }
-
 /* ── Bio drop-down on Home ── */
 .bio-drop { width: 100%; }
 .bio-drop summary { margin: 0 auto; list-style: none; }
@@ -602,7 +630,7 @@ body:not(.home) main { padding-top: 0.25rem; }
 .bio-inner .bio { animation: fadeIn 0.4s ease both; }
 
 /* ── Class Schedule page ── */
-.wide { width: min(1080px, 92vw); }
+.wide { width: min(1080px, 100vw - 144px); }
 
 .wide h2 {
   font-family: 'Cormorant Garamond', serif;
@@ -784,6 +812,15 @@ footer        { animation: fadeUp 0.65s ease both; animation-delay: 0.52s; }
 
 /* Tablet and phone: days stack, day name on the left */
 @media (max-width: 960px) {
+  /* No side margin to spare here, so the menu sits in a slim bar */
+  html { scroll-padding-top: 64px; }
+  .menu-bar, body:not(.home) .menu-bar { height: 56px; background: var(--bg3); }
+  .top-logo img { width: 64px; }
+  .menu-btn { top: 4px; right: 8px; }
+  .menu { top: 56px; right: 0; }
+  .home main { padding-top: 0.75rem; }
+  .wide, .schedule { width: 92vw; }
+  .gallery { width: 100vw; }
   .week { display: block; }
   .day {
     display: grid;
@@ -820,4 +857,5 @@ footer        { animation: fadeUp 0.65s ease both; animation-delay: 0.52s; }
 @media (prefers-reduced-motion: reduce) {
   .photo-wrap::before { animation: none; }
   html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

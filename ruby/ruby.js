@@ -10,7 +10,7 @@ function setMenu(open) {
 }
 
 menuBtn.addEventListener('click', () => setMenu(menu.hidden));
-document.addEventListener('click', e => { if (!e.target.closest('.top')) setMenu(false); });
+document.addEventListener('click', e => { if (!e.target.closest('.menu-bar')) setMenu(false); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); }
 });
@@ -116,7 +116,8 @@ if (document.getElementById('map')) {
 if (document.querySelector('.gallery')) {
   const gallery = document.querySelector('.gallery');
   const slides = [...document.querySelectorAll('.slide')];
-  const pauseBtn = document.getElementById('pause');
+  const openPhoto = document.getElementById('open-photo');
+  const photoBox = document.getElementById('photo');
   const total = slides.length;
   const stillMode = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const AUTO_SPEED = 1300; // slow glide, in milliseconds
@@ -164,17 +165,9 @@ if (document.querySelector('.gallery')) {
     timer = setInterval(() => glideTo(target + 1, AUTO_SPEED), 5000);
   }
 
-  function play() {
-    startTimer();
-    pauseBtn.classList.remove('paused');
-    pauseBtn.setAttribute('aria-label', 'Pause gallery');
-  }
-
   function pause() {
     clearInterval(timer);
     timer = null;
-    pauseBtn.classList.add('paused');
-    pauseBtn.setAttribute('aria-label', 'Play gallery');
   }
 
   function step(by) {
@@ -184,7 +177,20 @@ if (document.querySelector('.gallery')) {
 
   document.getElementById('prev').addEventListener('click', () => step(-1));
   document.getElementById('next').addEventListener('click', () => step(1));
-  pauseBtn.addEventListener('click', () => timer ? pause() : play());
+
+  // Click the center photo to enlarge it. The gallery stays paused afterwards
+  openPhoto.addEventListener('click', () => {
+    pause();
+    const n = Math.round(position);
+    glideTo(n, FAST_SPEED);
+    const slide = slides[(n % total + total) % total];
+    if (!photoBox.showModal) return; // very old browsers: just pause
+    const big = photoBox.querySelector('img');
+    big.src = slide.src;
+    big.alt = slide.alt;
+    photoBox.showModal();
+  });
+  photoBox.addEventListener('click', () => photoBox.close());
 
   // Swipe: photos track the finger, then settle in the direction and speed of the flick
   let drag = null;
@@ -241,7 +247,7 @@ if (document.querySelector('.gallery')) {
   draw();
 
   // Visitors who turn off motion on their device get a still gallery
-  if (stillMode) pause(); else play();
+  if (!stillMode) startTimer();
 }
 
 

@@ -9,11 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="ruby.css?v=8" />
+  <link rel="stylesheet" href="ruby.css?v=11" />
 </head>
 <body>
 
-  <header class="top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header>
+    <div class="menu-bar">
     <a class="home-link top-logo" href="index.html" aria-label="Ruby Flows home"><img src="lotus-white.png" width="420" height="272" alt="" /></a>
     <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Main menu" hidden>
@@ -21,9 +24,10 @@
       <a href="bio.html" aria-current="page">Bio &amp; Photos</a>
       <a href="classes.html">Class Schedule</a>
     </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="content">
 
     <div class="header-group">
       <h1>Ruby Clementi</h1>
@@ -44,10 +48,7 @@
       <button type="button" id="next" aria-label="Next photo">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg>
       </button>
-      <button type="button" id="pause" aria-label="Pause gallery">
-        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16" /></svg>
-        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
-      </button>
+      <button type="button" id="open-photo" aria-label="Enlarge photo"></button>
     </section>
 
     <p class="bio">
@@ -60,22 +61,12 @@
       <img src="ryt-200.png" alt="Registered Yoga Teacher, RYT 200" />
     </div>
 
-    <a class="btn-contact" href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">
-      Email Ruby
-      <span class="copy-confirm">Email copied!</span>
-    </a>
-
-    <a class="btn-contact" href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Ruby's Instagram</a>
-    <nav class="pages" aria-label="Other pages">
-      <a href="index.html">Home</a>
-      <a href="classes.html">Class Schedule</a>
-    </nav>
-
-
   </main>
 
   <footer>
-    <nav class="footer-links social-links">
+    <nav class="footer-links social-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="classes.html">Class Schedule</a>
       <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Instagram</a>
       <a href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">Email<span class="copy-confirm">Email copied!</span></a>
     </nav>
@@ -88,6 +79,11 @@
     </a>
   </footer>
 
+  <dialog id="photo" aria-label="Enlarged photo">
+    <button type="button" id="photo-close" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
+    <img alt="" />
+  </dialog>
+
   <dialog id="leave" aria-labelledby="leave-title">
     <h2 id="leave-title"></h2>
     <p id="leave-detail"></p>
@@ -97,7 +93,7 @@
     </div>
   </dialog>
 
-  <script src="ruby.js?v=8"></script>
+  <script src="ruby.js?v=11"></script>
 
 </body>
 </html>

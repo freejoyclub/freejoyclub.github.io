@@ -9,20 +9,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="ruby.css?v=8" />
+  <link rel="stylesheet" href="ruby.css?v=11" />
 </head>
 <body class="home">
 
-  <header class="top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header>
+    <div class="menu-bar">
     <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav class="menu" id="menu" aria-label="Main menu" hidden>
       <a href="index.html" aria-current="page">Home</a>
       <a href="bio.html">Bio &amp; Photos</a>
       <a href="classes.html">Class Schedule</a>
     </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="content">
 
     <div class="photo-wrap">
       <img src="headshot.jpg" alt="Ruby Clementi" />
@@ -445,8 +449,6 @@
       </div>
     </details>
 
-
-
   </main>
 
   <footer>
@@ -480,7 +482,7 @@
     </div>
   </dialog>
 
-  <script src="ruby.js?v=8"></script>
+  <script src="ruby.js?v=11"></script>
 
 </body>
 </html>
