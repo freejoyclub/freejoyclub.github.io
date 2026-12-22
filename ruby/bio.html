@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio - Ruby Clementi</title>
+  <meta name="description" content="Meet Ruby Clementi, a RYT-200 yoga instructor teaching around Milwaukee." />
+  <link rel="icon" type="image/png" href="favicon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="ruby.css?v=6" />
+</head>
+<body>
+
+  <header class="top">
+    <a class="home-link top-logo" href="index.html" aria-label="Ruby Flows home"><img src="lotus-white.png" width="420" height="272" alt="" /></a>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Main menu" hidden>
+      <a href="index.html">Home</a>
+      <a href="bio.html" aria-current="page">Bio &amp; Photos</a>
+      <a href="classes.html">Class Schedule</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="header-group">
+      <h1>Ruby Clementi</h1>
+      <p class="subtitle">RYT-200 Certified Yoga Instructor</p>
+    </div>
+
+    <section class="gallery" aria-label="Yoga photos">
+      <!-- To add a photo: drop it in /photos and copy one of these lines -->
+      <div class="slides">
+        <img class="slide" src="photos/yoga-1.jpg" alt="Ruby playing crystal singing bowls beside a gong" style="object-position: 50% 50%" />
+        <img class="slide" src="photos/yoga-2.jpg" alt="Ruby in a standing bow pose under a wooden pavilion" style="object-position: 50% 100%" />
+        <img class="slide" src="photos/yoga-3.jpg" alt="Ruby in a side stretch at the water's edge under the moon" style="object-position: 50% 74%" />
+        <img class="slide" src="photos/yoga-4.jpg" alt="Ruby balancing in a standing leg extension overlooking the lake" style="object-position: 50% 86%" />
+      </div>
+      <button type="button" id="prev" aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg>
+      </button>
+      <button type="button" id="next" aria-label="Next photo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg>
+      </button>
+      <button type="button" id="pause" aria-label="Pause gallery">
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M16 4v16" /></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg>
+      </button>
+    </section>
+
+    <p class="bio">
+      Ruby first found yoga in 2017 while navigating depression and health challenges, and the practice became a path toward healing. After years as an elementary school teacher, she earned her yoga teacher certification in Peru in 2023. Her teaching encourages strength, play, mobility, myofascial release, and creative expression. Find her around Milwaukee teaching classes with baby animals, sound healing, breathwork, and meditation. She loves being in nature on and off the mat. Join her for mindful movement practices that seek to harmonize the body, mind, and spirit.
+      <br /><br />
+      Social: <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">@ruby.flows</a>
+    </p>
+
+    <div class="badge">
+      <img src="ryt-200.png" alt="Registered Yoga Teacher, RYT 200" />
+    </div>
+
+    <a class="btn-contact" href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">
+      Email Ruby
+      <span class="copy-confirm">Email copied!</span>
+    </a>
+
+    <a class="btn-contact" href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Ruby's Instagram</a>
+    <nav class="pages" aria-label="Other pages">
+      <a href="index.html">Home</a>
+      <a href="classes.html">Class Schedule</a>
+    </nav>
+
+
+  </main>
+
+  <footer>
+    <nav class="footer-links social-links">
+      <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">Email<span class="copy-confirm">Email copied!</span></a>
+    </nav>
+    <a class="dojo" href="/dojo">
+      <strong>The Dojo</strong>
+      <span>Free, no signup - quick online<br />classes from my teachers</span>
+    </a>
+    <a class="logo logo-small home-link" href="index.html" aria-label="Ruby Flows home">
+      <img src="logo.png" alt="" />
+    </a>
+  </footer>
+
+  <dialog id="leave" aria-labelledby="leave-title">
+    <h2 id="leave-title"></h2>
+    <p id="leave-detail"></p>
+    <div class="leave-actions">
+      <button type="button" id="leave-cancel">Stay here</button>
+      <a id="leave-go" href="#" target="_blank" rel="noopener">Go to site</a>
+    </div>
+  </dialog>
+
+  <script src="ruby.js?v=6"></script>
+
+</body>
+</html>
