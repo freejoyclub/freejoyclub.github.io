@@ -15,13 +15,61 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); }
 });
 
-function copyEmail(btn) {
-  navigator.clipboard.writeText('rubyfclementi@gmail.com').then(() => {
-    const tip = btn.querySelector('.copy-confirm');
-    tip.classList.add('show');
-    setTimeout(() => tip.classList.remove('show'), 2000);
+// Copy buttons. If the browser blocks copying, the text is highlighted instead
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  const label = btn.textContent;
+  let reset;
+  btn.addEventListener('click', async () => {
+    const source = document.getElementById(btn.dataset.copy);
+    let done = 'Copied';
+    try {
+      await navigator.clipboard.writeText(source.textContent.trim());
+    } catch {
+      getSelection().selectAllChildren(source);
+      done = 'Selected';
+    }
+    btn.textContent = done;
+    btn.setAttribute('aria-live', 'polite');
+    clearTimeout(reset);
+    reset = setTimeout(() => { btn.textContent = label; }, 2500);
   });
+});
+
+// Contact popup: copy the address, open the email app, or go to Instagram
+const contact = document.getElementById('contact');
+
+document.querySelectorAll('[data-contact]').forEach(link => {
+  link.addEventListener('click', e => {
+    if (!contact.showModal) return; // very old browsers: just open the email app
+    e.preventDefault();
+    document.getElementById('contact-title').textContent = link.dataset.contact;
+    document.getElementById('contact-go').href = link.href;
+    document.getElementById('contact-social').hidden = 'emailOnly' in link.dataset;
+    contact.showModal();
+  });
+});
+
+document.getElementById('contact-close').addEventListener('click', () => contact.close());
+contact.addEventListener('click', e => {
+  const box = contact.getBoundingClientRect();
+  if (e.clientX && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) contact.close();
+});
+
+// Home: the photo drifts slower than the page, and the calendar slides up over it
+const heroPhoto = document.querySelector('.hero-photo');
+
+if (heroPhoto && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let queued = false;
+  const drift = () => {
+    queued = false;
+    heroPhoto.style.transform = `translate3d(0, ${Math.min(Math.max(scrollY, 0), 1200) * 0.35}px, 0)`;
+  };
+  addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(drift); }
+  }, { passive: true });
+  drift();
 }
+
 
 // Ask before opening a studio's site or app page
 const leave = document.getElementById('leave');

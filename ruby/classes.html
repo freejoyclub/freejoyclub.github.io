@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="ruby.css?v=13" />
+  <link rel="stylesheet" href="ruby.css?v=14" />
 </head>
 <body>
 
@@ -23,6 +23,7 @@
       <a href="index.html">Home</a>
       <a href="bio.html">Bio &amp; Photos</a>
       <a href="classes.html" aria-current="page">Class Schedule</a>
+      <a href="services.html">Services</a>
     </nav>
     </div>
   </header>
@@ -34,7 +35,7 @@
       <p class="subtitle">With Ruby Clementi</p>
     </div>
 
-    <p class="page-note">Click a class to book via the studio app/website.</p>
+    <p class="page-note">Click a class to book via the studio app/website,<br />where you'll find the most updated schedule.</p>
 
     <div class="wide">
     <div class="filters">
@@ -63,7 +64,6 @@
             <label><input type="checkbox" name="place" value="puppies" checked /> Puppies &amp; Yoga MKE</label>
           </div>
         </fieldset>
-        <p class="filter-note">All classes are for all levels and can be adapted.</p>
       </div>
       <p class="no-match" hidden>No classes match these filters.</p>
     </div>
@@ -441,11 +441,13 @@
   </main>
 
   <footer>
-    <nav class="footer-links social-links" aria-label="Footer">
+    <nav class="footer-links footer-main" aria-label="Footer">
+      <a href="services.html">Services</a>
+      <a href="mailto:rubyfclementi@gmail.com" data-contact="Contact Ruby" aria-haspopup="dialog">Contact</a>
+    </nav>
+    <nav class="footer-links" aria-label="More pages">
       <a href="index.html">Home</a>
       <a href="bio.html">Bio &amp; Photos</a>
-      <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Instagram</a>
-      <a href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">Email<span class="copy-confirm">Email copied!</span></a>
     </nav>
     <a class="dojo" href="/dojo">
       <strong>The Dojo</strong>
@@ -454,7 +456,27 @@
     <a class="footer-logo home-link" href="index.html" aria-label="Ruby Flows home">
       <img src="logo-white.png" width="420" height="426" alt="" />
     </a>
+    <div class="fine-print">
+      <p>Yoga, sound sessions and pet therapy visits are for general wellness, not medical care. Take part at your own comfort level, and check with your doctor first if you have an injury or health condition.</p>
+      <nav aria-label="Legal">
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="accessibility.html">Accessibility</a>
+      </nav>
+      <p>&copy; 2026 Ruby Clementi</p>
+    </div>
   </footer>
+
+  <dialog id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact Ruby</h2>
+    <div class="copy-row">
+      <span id="contact-email">rubyfclementi@gmail.com</span>
+      <button type="button" data-copy="contact-email" aria-label="Copy email address">Copy</button>
+    </div>
+    <a class="contact-btn" id="contact-go" href="mailto:rubyfclementi@gmail.com">Email in your app</a>
+    <a class="contact-btn" id="contact-social" href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Instagram</a>
+    <button type="button" class="contact-btn" id="contact-close">Close</button>
+  </dialog>
 
   <dialog id="leave" aria-labelledby="leave-title">
     <h2 id="leave-title"></h2>
@@ -465,7 +487,7 @@
     </div>
   </dialog>
 
-  <script src="ruby.js?v=12"></script>
+  <script src="ruby.js?v=14"></script>
 
 </body>
 </html>

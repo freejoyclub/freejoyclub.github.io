@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="ruby.css?v=13" />
+  <link rel="stylesheet" href="ruby.css?v=14" />
 </head>
 <body>
 
@@ -23,6 +23,7 @@
       <a href="index.html">Home</a>
       <a href="bio.html" aria-current="page">Bio &amp; Photos</a>
       <a href="classes.html">Class Schedule</a>
+      <a href="services.html">Services</a>
     </nav>
     </div>
   </header>
@@ -51,24 +52,46 @@
       <button type="button" id="open-photo" aria-label="Enlarge photo"></button>
     </section>
 
-    <p class="bio">
-      Ruby first found yoga in 2017 while navigating depression and health challenges, and the practice became a path toward healing. After years as an elementary school teacher, she earned her yoga teacher certification in Peru in 2023. Her teaching encourages strength, play, mobility, myofascial release, and creative expression. Find her around Milwaukee teaching classes with baby animals, sound healing, breathwork, and meditation. She loves being in nature on and off the mat. Join her for mindful movement practices that seek to harmonize the body, mind, and spirit.
-      <br /><br />
-      Social: <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">@ruby.flows</a>
-    </p>
+    <div class="bio long-bio">
+      <p>Ruby embarked on the path of yoga in 2017 while navigating depression and health challenges. Since then, the practice has been an ally, a path toward healing, and a sacred ritual to ground her to the present moment. Her mission is to share the tools of yoga to promote holistic healing on and off the mat. She encourages functional movement, strength, play, mobility, breathwork, meditation, myofascial release, and creative expression.</p>
+      <p>While working as an elementary school teacher, Ruby had a dream to continue teaching, but from her mat instead of the classroom. The dream came true when she went to Peru and earned her yoga teacher certification in 2023, specializing in vinyasa yoga.</p>
+      <p>Find her around Milwaukee teaching classes with baby animals, sound healing, breathwork, and meditation. She loves being in nature on and off the mat, along with traveling, gardening, art, reading, writing, and spending time with her dog. Join her for mindful movement practices that seek to harmonize the body, mind, and spirit.</p>
+      <p>Social: <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">@ruby.flows</a></p>
+    </div>
 
     <div class="badge">
       <img src="ryt-200.png" alt="Registered Yoga Teacher, RYT 200" />
     </div>
 
+    <hr class="divider" />
+
+    <section class="press" aria-labelledby="press">
+      <h2 id="press">For Venues &amp; Events</h2>
+      <p class="press-intro">Adding Ruby to your lineup? Use this short bio and these photos for posters and promos.</p>
+      <div class="short-bio">
+        <p id="short-bio">Ruby Clementi is a RYT-200 certified yoga instructor teaching around Milwaukee. A former elementary school teacher, she earned her certification in Peru in 2023, specializing in vinyasa yoga. Her classes bring together movement, sound healing, breathwork, and meditation, and encourage strength, play, mobility, and creative expression. Instagram: @ruby.flows</p>
+        <button type="button" class="small-btn" data-copy="short-bio">Copy short bio</button>
+      </div>
+      <ul class="downloads">
+        <li><a href="photos/yoga-1.jpg" download="ruby-clementi-singing-bowls.jpg"><img src="photos/yoga-1.jpg" alt="" loading="lazy" /><span>Singing bowls<span class="sr"> photo</span></span><span class="get">Download</span></a></li>
+        <li><a href="photos/yoga-2.jpg" download="ruby-clementi-pavilion.jpg"><img src="photos/yoga-2.jpg" alt="" loading="lazy" /><span>Pavilion<span class="sr"> photo</span></span><span class="get">Download</span></a></li>
+        <li><a href="photos/yoga-3.jpg" download="ruby-clementi-moonlight.jpg"><img src="photos/yoga-3.jpg" alt="" loading="lazy" /><span>Moonlight<span class="sr"> photo</span></span><span class="get">Download</span></a></li>
+        <li><a href="photos/yoga-4.jpg" download="ruby-clementi-lakeside.jpg"><img src="photos/yoga-4.jpg" alt="" loading="lazy" /><span>Lakeside<span class="sr"> photo</span></span><span class="get">Download</span></a></li>
+        <li><a href="headshot.jpg" download="ruby-clementi-headshot.jpg"><img src="headshot.jpg" alt="" loading="lazy" /><span>Headshot<span class="sr"> photo</span></span><span class="get">Download</span></a></li>
+        <li><a href="logo-white.png" download="ruby-flows-logo-white.png"><img src="logo-white.png" class="logo-shot" alt="" loading="lazy" /><span>White logo<span class="sr"> photo</span></span><span class="get">Download</span></a></li>
+      </ul>
+    </section>
+
   </main>
 
   <footer>
-    <nav class="footer-links social-links" aria-label="Footer">
+    <nav class="footer-links footer-main" aria-label="Footer">
+      <a href="services.html">Services</a>
+      <a href="mailto:rubyfclementi@gmail.com" data-contact="Contact Ruby" aria-haspopup="dialog">Contact</a>
+    </nav>
+    <nav class="footer-links" aria-label="More pages">
       <a href="index.html">Home</a>
       <a href="classes.html">Class Schedule</a>
-      <a href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Instagram</a>
-      <a href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">Email<span class="copy-confirm">Email copied!</span></a>
     </nav>
     <a class="dojo" href="/dojo">
       <strong>The Dojo</strong>
@@ -77,7 +100,27 @@
     <a class="footer-logo home-link" href="index.html" aria-label="Ruby Flows home">
       <img src="logo-white.png" width="420" height="426" alt="" />
     </a>
+    <div class="fine-print">
+      <p>Yoga, sound sessions and pet therapy visits are for general wellness, not medical care. Take part at your own comfort level, and check with your doctor first if you have an injury or health condition.</p>
+      <nav aria-label="Legal">
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="accessibility.html">Accessibility</a>
+      </nav>
+      <p>&copy; 2026 Ruby Clementi</p>
+    </div>
   </footer>
+
+  <dialog id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact Ruby</h2>
+    <div class="copy-row">
+      <span id="contact-email">rubyfclementi@gmail.com</span>
+      <button type="button" data-copy="contact-email" aria-label="Copy email address">Copy</button>
+    </div>
+    <a class="contact-btn" id="contact-go" href="mailto:rubyfclementi@gmail.com">Email in your app</a>
+    <a class="contact-btn" id="contact-social" href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Instagram</a>
+    <button type="button" class="contact-btn" id="contact-close">Close</button>
+  </dialog>
 
   <dialog id="photo" aria-label="Enlarged photo">
     <button type="button" id="photo-close" aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
@@ -93,7 +136,7 @@
     </div>
   </dialog>
 
-  <script src="ruby.js?v=12"></script>
+  <script src="ruby.js?v=14"></script>
 
 </body>
 </html>

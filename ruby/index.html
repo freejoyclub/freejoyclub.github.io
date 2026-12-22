@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="ruby.css?v=13" />
+  <link rel="stylesheet" href="ruby.css?v=14" />
 </head>
 <body class="home">
 
@@ -23,12 +23,15 @@
       <a href="index.html" aria-current="page">Home</a>
       <a href="bio.html">Bio &amp; Photos</a>
       <a href="classes.html">Class Schedule</a>
+      <a href="services.html">Services</a>
     </nav>
     </div>
   </header>
 
   <main id="content">
 
+    <div class="hero">
+    <img class="hero-photo" src="photos/yoga-3.jpg" width="960" height="1710" alt="" />
     <div class="photo-wrap">
       <img src="headshot.jpg" alt="Ruby Clementi" />
     </div>
@@ -40,9 +43,9 @@
 
     <hr class="divider" />
 
-    <section class="schedule" aria-labelledby="classes">
+    <div class="schedule">
       <h2 id="classes">Weekly Classes</h2>
-      <p class="schedule-note">Click a class to book via the studio app/website.</p>
+      <p class="schedule-note">Click a class to book via the studio app/website,<br />where you'll find the most updated schedule.</p>
 
       <div class="filters">
         <div class="filter-bar">
@@ -70,11 +73,13 @@
               <label><input type="checkbox" name="place" value="puppies" checked /> Puppies &amp; Yoga MKE</label>
             </div>
           </fieldset>
-          <p class="filter-note">All classes are for all levels and can be adapted.</p>
         </div>
         <p class="no-match" hidden>No classes match these filters.</p>
       </div>
+      </div>
+    </div>
 
+    <section class="schedule" aria-labelledby="classes">
       <div class="week">
         <div class="day">
           <h3>Monday</h3>
@@ -428,10 +433,7 @@
       </div>
     </section>
 
-    <a class="btn-contact" href="mailto:rubyfclementi@gmail.com" onclick="copyEmail(this)">
-      Email Ruby
-      <span class="copy-confirm">Email copied!</span>
-    </a>
+    <a class="btn-contact" href="mailto:rubyfclementi@gmail.com" data-contact="Email Ruby" data-email-only aria-haspopup="dialog">Email Ruby</a>
 
     <a class="btn-contact" href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Ruby's Instagram</a>
 
@@ -446,13 +448,17 @@
         <div class="badge">
           <img src="ryt-200.png" alt="Registered Yoga Teacher, RYT 200" />
         </div>
-        <a class="btn-contact" href="bio.html">Gallery</a>
+        <a class="btn-contact" href="bio.html">Full bio / gallery</a>
       </div>
     </details>
 
   </main>
 
   <footer>
+    <nav class="footer-links footer-main" aria-label="Footer">
+      <a href="services.html">Services</a>
+      <a href="mailto:rubyfclementi@gmail.com" data-contact="Contact Ruby" aria-haspopup="dialog">Contact</a>
+    </nav>
     <a class="dojo" href="/dojo">
       <strong>The Dojo</strong>
       <span>Free, no signup - quick online<br />classes from my teachers</span>
@@ -460,7 +466,27 @@
     <a class="footer-logo home-link" href="index.html" aria-label="Ruby Flows home">
       <img src="logo-white.png" width="420" height="426" alt="" />
     </a>
+    <div class="fine-print">
+      <p>Yoga, sound sessions and pet therapy visits are for general wellness, not medical care. Take part at your own comfort level, and check with your doctor first if you have an injury or health condition.</p>
+      <nav aria-label="Legal">
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="accessibility.html">Accessibility</a>
+      </nav>
+      <p>&copy; 2026 Ruby Clementi</p>
+    </div>
   </footer>
+
+  <dialog id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact Ruby</h2>
+    <div class="copy-row">
+      <span id="contact-email">rubyfclementi@gmail.com</span>
+      <button type="button" data-copy="contact-email" aria-label="Copy email address">Copy</button>
+    </div>
+    <a class="contact-btn" id="contact-go" href="mailto:rubyfclementi@gmail.com">Email in your app</a>
+    <a class="contact-btn" id="contact-social" href="https://www.instagram.com/ruby.flows" target="_blank" rel="noopener">Instagram</a>
+    <button type="button" class="contact-btn" id="contact-close">Close</button>
+  </dialog>
 
   <dialog id="map" aria-label="Studio location">
     <div class="map-view">
@@ -483,7 +509,7 @@
     </div>
   </dialog>
 
-  <script src="ruby.js?v=12"></script>
+  <script src="ruby.js?v=14"></script>
 
 </body>
 </html>
