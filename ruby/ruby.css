@@ -595,6 +595,7 @@ body:not(.home) main { padding-top: 1rem; }
 
 .menu {
   position: absolute;
+  z-index: 1; /* above the bar's soft edge */
   top: 64px;
   right: max(12px, calc(50% - 612px));
   width: 230px;
@@ -615,6 +616,10 @@ body:not(.home) main { padding-top: 1rem; }
 .menu a + a { border-top: 1px solid rgba(223,167,147,0.2); }
 .menu a:hover { background: rgba(255,214,204,0.08); color: var(--warm-wht); }
 .menu a[aria-current] { color: var(--rose); }
+
+/* Pages that sit under Services */
+.menu .sub { margin: -0.25rem 0 0.6rem 1.25rem; border-left: 1px solid rgba(223,167,147,0.35); }
+.menu .sub a { padding: 0.6rem 1.25rem 0.6rem 1rem; border: 0; font-size: 0.98rem; }
 
 /* ── Bio drop-down on Home ── */
 .bio-drop { width: 100%; }
