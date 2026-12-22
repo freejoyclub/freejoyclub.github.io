@@ -55,14 +55,17 @@ contact.addEventListener('click', e => {
   if (e.clientX && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) contact.close();
 });
 
-// Home: the photo drifts slower than the page, and the calendar slides up over it
-const heroPhoto = document.querySelector('.hero-photo');
+// Parallax: big photos drift slower than the page
+const drifters = [...document.querySelectorAll('[data-drift]')];
 
-if (heroPhoto && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (drifters.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let queued = false;
   const drift = () => {
     queued = false;
-    heroPhoto.style.transform = `translate3d(0, ${Math.min(Math.max(scrollY, 0), 1200) * 0.35}px, 0)`;
+    drifters.forEach(el => {
+      const speed = Number(el.dataset.drift) || 0.35;
+      el.style.transform = `translate3d(0, ${Math.min(Math.max(scrollY, 0), 1200) * speed}px, 0)`;
+    });
   };
   addEventListener('scroll', () => {
     if (!queued) { queued = true; requestAnimationFrame(drift); }

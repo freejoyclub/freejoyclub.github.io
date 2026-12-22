@@ -811,9 +811,11 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
 .hero-photo {
   position: absolute;
   z-index: -1;
-  right: max(2vw, calc(50% - 620px));
-  bottom: 0;
-  width: clamp(420px, 40vw, 560px);
+  --pw: clamp(560px, 52vw, 680px);
+  top: calc(56px - var(--pw) * 0.828); /* her raised hand sits near the top */
+  right: max(-4vw, calc(50% - 700px));
+  width: var(--pw);
+  max-width: none;
   height: auto;
   mix-blend-mode: screen;
   opacity: 0.85;
@@ -952,6 +954,106 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
   .service-photo.wide-photo { aspect-ratio: 4 / 5; }
 }
 
+/* ── Photo hero (Sound Healing, Pet Therapy): title above, button below, edges fade into the page ──
+   --w: photo width   --head: how far down the photo the head is, as a share of its width   --at: where the head sits */
+.photo-hero {
+  --w: min(1080px, 72vw);
+  --head: 0.578;
+  --at: 180px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100vw;
+  height: calc(var(--at) + var(--w) * 0.5 + 105px);
+  margin-top: -1rem;
+  padding: 2.25rem 1.2rem 1.75rem;
+  text-align: center;
+}
+
+.photo-hero > img {
+  position: absolute;
+  z-index: -2;
+  top: calc(var(--at) - var(--w) * var(--head));
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  max-width: none;
+  height: auto;
+  will-change: transform;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 13%, #000 87%, transparent);
+}
+
+/* Shade behind the title, ending above the face */
+.photo-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(var(--bg3), rgba(48,11,20,0.62) 90px, rgba(48,11,20,0.45) calc(var(--at) - 30px), rgba(48,11,20,0) calc(var(--at) + 50px));
+}
+
+.photo-hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 100px;
+  background-color: var(--bg3);
+  animation: bgCycle 20s ease-in-out infinite;
+  -webkit-mask-image: linear-gradient(transparent, #000);
+  mask-image: linear-gradient(transparent, #000);
+}
+
+.photo-hero .lead { max-width: 46rem; margin-top: 0.7rem; }
+.photo-hero .btn-contact { background: var(--rose); color: var(--bg1); font-weight: 500; }
+.photo-hero .btn-contact:hover { background: var(--tan); }
+
+/* Dottie: head is on the right side of her photo */
+.dottie-hero { --w: min(880px, 64vw); --head: 0.211; height: calc(var(--at) + var(--w) * 0.58 + 115px); }
+.dottie-hero > img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 91%, transparent), linear-gradient(transparent, #000 9%);
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 91%, transparent), linear-gradient(transparent, #000 9%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.meet { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); align-items: center; gap: 2rem; width: min(50rem, 100%); }
+.meet img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%; }
+
+/* Photo drifting inside its frame (Yoga) */
+.drift-frame { width: min(440px, 100%); aspect-ratio: 3 / 4; overflow: hidden; }
+.drift-frame img { display: block; width: 100%; height: auto; margin-top: -39%; will-change: transform; }
+
+.levels { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: min(900px, 100vw - 144px); }
+.levels > div { padding: 1.5rem; background: rgba(255,214,204,0.08); line-height: 1.6; }
+.levels h2 { margin-bottom: 0.4rem; font: 400 1.6rem/1.2 'Cormorant Garamond', serif; color: var(--warm-wht); }
+.levels ul { margin-top: 0.6rem; padding-left: 1.2rem; }
+
+@media (max-width: 960px) {
+  .photo-hero { --w: 100vw; }
+  .dottie-hero { --w: 92vw; }
+  .levels { width: 92vw; }
+}
+
+@media (max-width: 680px) {
+  .levels { grid-template-columns: 1fr; }
+  .hero .hero-photo { right: auto; left: -10vw; --pw: max(156vw, 585px); opacity: 0.5; }
+  .photo-hero { --w: 135vw; --at: 215px; padding-top: 1.5rem; }
+  .photo-hero > img { -webkit-mask-image: none; mask-image: none; }
+  .dottie-hero { --w: 150vw; height: calc(var(--at) + var(--w) * 0.58 + 115px); }
+  .dottie-hero > img {
+    left: auto;
+    right: 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 9%);
+    mask-image: linear-gradient(transparent, #000 9%);
+  }
+  .meet { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
 
 /* ── Animations ── */
 @keyframes fadeUp {
@@ -978,7 +1080,7 @@ footer        { animation: fadeUp 0.65s ease both; animation-delay: 0.52s; }
   .menu { top: 56px; right: 0; }
   .wide, .schedule { width: 92vw; }
   .gallery { width: 100vw; }
-  .hero-photo { right: auto; left: 0; width: 100%; opacity: 0.5; -webkit-mask-image: none; mask-image: none; }
+  .hero-photo { right: -5vw; --pw: 600px; opacity: 0.5; -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
   .week { display: block; }
   .day {
     display: grid;
