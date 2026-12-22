@@ -37,7 +37,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;width:100%;hei
 <!-- ===== MOVING NOTICE: delete this block after the move settles ===== -->
 <style>
 .notice{background:var(--mint);color:var(--forest);padding:10px 20px;text-align:center;font-size:15px;line-height:1.4}
-.notice a{font-weight:600}
+.notice a{font-weight:600;white-space:nowrap}
 </style>
 <div class="notice"><span id="moveText">We're moving to Oak Creek on January 23, 2027.</span> <a href="#visit">Where to go</a></div>
 
@@ -57,7 +57,10 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;width:100%;hei
 #menu nav a{display:block;font:400 32px/1.2 Bellefair,Georgia,serif;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
 #menu nav a:hover{color:var(--mint)}#menu .pill{width:100%;margin:26px 0}
 @media(max-width:920px){.top nav{display:none}.top .burger{display:grid}.top{gap:12px}}
-@media(max-width:400px){.logo{font-size:22px}.top .pill{padding:8px 16px}}
+.top .logo,.top .pill,.top .burger{flex:none}.top .pill{white-space:nowrap}
+@media(max-width:480px){.top .logo{font-size:22px}.top .pill{padding:8px 16px}}
+@media(max-width:385px){.top .logo{font-size:20px}.top .pill{padding:8px 13px}.top{gap:10px}}
+@media(max-width:369px){.top>.pill{display:none}}
 </style>
 <header class="top">
   <a class="logo" href="#home">Root Rituals</a>
@@ -89,7 +92,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;width:100%;hei
 .hero .pic{overflow:hidden}.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .rating{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:44px;margin:-6px 0 14px;text-decoration:none;font-size:16px}
 .rating .stars{display:flex;gap:3px;color:var(--cedar)}.rating .stars svg{width:22px;fill:currentColor}.rating .g{width:18px;flex:none}.rating:hover u{color:var(--mint)}
-@media(max-width:760px){.hero{display:block}.hero .pic{height:27vh;min-height:190px}.hero .copy{padding:28px 20px 44px}}
+@media(max-width:760px){.hero{display:block;min-height:0}.hero .pic{height:27vh;min-height:190px}.hero .copy{padding:28px 20px 36px}}
 </style>
 <section class="hero" id="home" aria-labelledby="h-home">
   <div class="pic"><img data-drift="hero" src="img/head-spa.jpg" width="801" height="1207" alt="A client lying back in rising steam while hands work a rich lather through her hair"></div>
@@ -101,7 +104,6 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;width:100%;hei
     <p><b>$150</b> for 60 minutes</p>
     <div class="cta">
       <a class="pill" data-book href="https://rootrituals.glossgenius.com/services" target="_blank" rel="noopener">Book now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-      <a class="pill line" href="#head-spa">What's included</a>
     </div>
   </div>
 </section>
