@@ -86,13 +86,13 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;width:100%;hei
 
 <!-- HERO: goes straight to the scalp facial -->
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:min(760px,calc(100vh - 110px))}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:min(480px,60vh)}
 .hero .copy{padding:clamp(28px,5vw,76px) clamp(20px,4vw,64px) clamp(28px,5vw,76px) max(5vw,20px);align-self:center;justify-self:end;width:100%;max-width:720px}
 .hero .pic{position:relative}.hero img{position:absolute;left:0;top:-12%;height:124%;object-position:50% 42%}
-.hero .pic{overflow:hidden}.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.rating{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:44px;margin:-6px 0 14px;text-decoration:none;font-size:16px}
+.hero .pic{overflow:hidden}
+.rating{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:44px;margin:-6px 0 0;text-decoration:none;font-size:16px}
 .rating .stars{display:flex;gap:3px;color:var(--cedar)}.rating .stars svg{width:22px;fill:currentColor}.rating .g{width:18px;flex:none}.rating:hover u{color:var(--mint)}
-@media(max-width:760px){.hero{display:block;min-height:0}.hero .pic{height:27vh;min-height:190px}.hero .copy{padding:28px 20px 36px}}
+@media(max-width:760px){.hero{display:block;min-height:0}.hero .pic{height:27vh;min-height:190px}.hero .copy{padding:28px 20px 24px}}
 </style>
 <section class="hero" id="home" aria-labelledby="h-home">
   <div class="pic"><img data-drift="hero" src="img/head-spa.jpg" width="801" height="1207" alt="A client lying back in rising steam while hands work a rich lather through her hair"></div>
@@ -100,11 +100,6 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;width:100%;hei
     <h1 id="h-home">Nourishing Scalp Facial</h1>
     <!-- GOOGLE RATING: checked December 22, 2026. Update the numbers here if they change. Icon: Font Awesome Free, CC BY 4.0 -->
     <a class="rating" href="https://www.google.com/maps/search/?api=1&query=Root+Rituals+Head+Spa&query_place_id=ChIJD90jV-hvBYgR5T_TIlveWx4" target="_blank" rel="noopener" aria-label="Rated 5.0 out of 5 from 90 Google reviews (opens in a new tab)"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.8l-6.2 3.4 1.3-6.9L2 9.5l7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.8l-6.2 3.4 1.3-6.9L2 9.5l7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.8l-6.2 3.4 1.3-6.9L2 9.5l7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.8l-6.2 3.4 1.3-6.9L2 9.5l7-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.2l3 6.4 7 .9-5.1 4.8 1.3 6.9L12 17.8l-6.2 3.4 1.3-6.9L2 9.5l7-.9z"/></svg></span><svg class="g" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M500 261.8C500 403.3 403.1 504 260 504 122.8 504 12 393.2 12 256S122.8 8 260 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9c-88.3-85.2-252.5-21.2-252.5 118.2 0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9l-140.8 0 0-85.3 236.1 0c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg><span><b>5.0</b> <u>90 Google reviews</u></span></a>
-    <p class="soft">An hour of herbal treatments, waterfall rinse, mini facial and red light therapy. It starts with a consultation and a look at your scalp under the microscope.</p>
-    <p><b>$150</b> for 60 minutes</p>
-    <div class="cta">
-      <a class="pill" data-book href="https://rootrituals.glossgenius.com/services" target="_blank" rel="noopener">Book now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-    </div>
   </div>
 </section>
 
@@ -112,18 +107,16 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}img{display:block;width:100%;hei
 <style>
 .spa{background:var(--mint);color:var(--forest)}.spa :focus-visible{outline-color:var(--forest)}
 .spa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
-.long{margin-top:36px}.faq{grid-column:1/-1}.price{display:flex;gap:34px;margin:26px 0;font:400 44px/1 Bellefair,Georgia,serif}.price small{display:block;font:500 15px/1.4 Archivo,sans-serif;margin-top:4px}
+.long{margin-top:36px}.faq{grid-column:1/-1}.spa .sub{font-size:26px}.price{display:flex;gap:34px;margin:0 0 26px;font:400 44px/1 Bellefair,Georgia,serif}.price small{display:block;font:500 15px/1.4 Archivo,sans-serif;margin-top:4px}
 .spa .pill{background:var(--forest);color:var(--white);border-color:var(--forest)}.spa .pill:hover{background:#0f4a2c;border-color:#0f4a2c}
 .spa ul{list-style:none;margin:0 0 22px;padding:0}.spa li{padding:11px 0;border-bottom:1px solid #02190d40;font-size:18px}
 details{border-bottom:1px solid #02190d40}summary{cursor:pointer;font-weight:600;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;line-height:1;transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}
 @media(max-width:760px){.spa .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band spa" id="head-spa" aria-labelledby="h-spa">
+<section class="band spa" id="head-spa" aria-label="Nourishing Scalp Facial details">
   <div class="wrap">
     <div>
-      <h2 id="h-spa">Scalp care that starts with a closer look</h2>
-      <p>Part scalp science, part deep rest. Shelby or Kyrielle checks your scalp, talks through your hair goals, then picks herbs and treatments to suit you.</p>
       <div class="price"><div>$150<small>per visit</small></div><div>60 min<small>plus 15–20 min to settle in and wrap up</small></div></div>
       <a class="pill" data-book href="https://rootrituals.glossgenius.com/services" target="_blank" rel="noopener">Book this visit<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
       <!-- Shelby's exact wording from GlossGenius -->
@@ -133,7 +126,7 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-siz
       </div>
     </div>
     <div>
-      <h3>Your experience includes</h3>
+      <h2 class="sub">Your experience includes</h2>
       <ul id="includes">
         <li>Scalp consultation and microscopy</li><li>Bespoke herbal treatments</li><li>Scalp exfoliation</li><li>Hand-blended scalp and hair mask</li><li>Double shampoo</li><li>Cooling herbal rinse</li><li>Halo waterfall therapy</li><li>Mini facial</li><li>Red light therapy</li><li>Aromatherapy</li><li>Thorough detangling</li>
       </ul>
