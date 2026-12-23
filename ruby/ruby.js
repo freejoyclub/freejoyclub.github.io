@@ -55,10 +55,16 @@ contact.addEventListener('click', e => {
   if (e.clientX && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) contact.close();
 });
 
+// Newer browsers run the scroll effects from ruby.css; the scripts below are for the others
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const cssScroll = window.CSS && CSS.supports('animation-timeline: scroll()') && !calm.matches;
+
 // Parallax: big photos drift slower than the page
 const drifters = [...document.querySelectorAll('[data-drift]')];
 
-if (drifters.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+drifters.forEach(el => el.style.setProperty('--drift', `${1200 * (Number(el.dataset.drift) || 0.35)}px`));
+
+if (drifters.length && !cssScroll && !calm.matches) {
   let queued = false;
   const drift = () => {
     queued = false;
@@ -73,6 +79,67 @@ if (drifters.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) 
   drift();
 }
 
+
+// Home: the logo in the photo shrinks into the top bar on scroll, and its lettering fades out
+const heroLogo = document.querySelector('.hero-logo');
+
+if (heroLogo) {
+  const lotus = document.querySelector('.top-logo');
+  const lettering = heroLogo.querySelector('img');
+  const docked = document.querySelector('.docked');
+  let start, height, small, rest, travel, queued = false;
+
+  const place = () => {
+    queued = false;
+    const y = Math.max(scrollY, 0);
+    const p = Math.min(y / travel, 1);
+    const scale = calm.matches && p < 1 ? 1 : 1 - (1 - small) * p;
+    const bottom = start + height - Math.min(y, travel); // keeps pace with the page
+    lotus.style.transform = `translateY(${bottom - height * scale}px) scale(${scale})`;
+    lettering.style.opacity = Math.max(1 - p * 1.3, 0);
+    lotus.firstElementChild.style.opacity = p < 1 ? 1 : 0;
+    docked.style.opacity = p < 1 ? 0 : 1;
+  };
+
+  const measure = () => {
+    const bar = document.querySelector('.menu-bar').offsetHeight;
+    height = lotus.offsetHeight;
+    small = (bar > 60 ? 74 : 64) / lotus.offsetWidth;
+    rest = (bar - height * small) / 2;
+    start = heroLogo.getBoundingClientRect().top + scrollY;
+    travel = start + height - rest - height * small;
+    const home = document.body.style;
+    home.setProperty('--start', `${start}px`);
+    home.setProperty('--rest', `${rest}px`);
+    home.setProperty('--small', small);
+    home.setProperty('--travel', `${travel}px`);
+    if (!cssScroll) place();
+  };
+
+  if (!cssScroll) addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(place); }
+  }, { passive: true });
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.querySelector('.hero'));
+  measure();
+}
+
+// Page color: slowly drifts between two maroons in steps too small to see.
+// Only the steps cost any work, so scrolling stays smooth
+if (!calm.matches) {
+  const light = [58, 13, 24], dark = [44, 10, 20], STEPS = 14;
+  let step = 0, way = 1;
+  const shift = () => {
+    step += way;
+    const rgb = light.map((c, i) => Math.round(c + (dark[i] - c) * step / STEPS));
+    document.documentElement.style.setProperty('--page', `rgb(${rgb})`);
+    const done = step === 0 || step === STEPS;
+    if (done) way = -way;
+    setTimeout(shift, done ? 6000 : 150);
+  };
+  setTimeout(shift, 6000);
+}
 
 // Ask before opening a studio's site or app page
 const leave = document.getElementById('leave');

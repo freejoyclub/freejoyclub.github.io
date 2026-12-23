@@ -5,21 +5,15 @@
   --bg1:      #260810;   /* wine: popups, dark text on buttons */
   --bg2:      #52162a;   /* burgundy: map placeholders */
   --bg3:      #3a0d18;   /* maroon: page background */
+  --page:     #3a0d18;   /* the page color right now: ruby.js slowly shifts it */
   --tan:      #f3e0d6;   /* body text */
   --tan-muted:#d3a79c;   /* small text */
   --rose:     #dfa793;   /* borders, day names, links, glow */
   --warm-wht: #fffaf7;
 }
 
-@keyframes bgCycle {
-  0%, 30%   { background-color: var(--bg3); }
-  40%, 70%  { background-color: #2c0a14; }
-  80%, 100% { background-color: var(--bg3); }
-}
-
 body {
-  background-color: var(--bg3);
-  animation: bgCycle 20s ease-in-out infinite;
+  background-color: var(--page);
   color: var(--tan);
   font-family: 'Jost', sans-serif;
   font-weight: 300;
@@ -30,7 +24,10 @@ body {
   align-items: center;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--page); /* so the bounce past the top and bottom matches */
+}
 
 main {
   width: 100%;
@@ -535,8 +532,7 @@ header { display: contents; }
   z-index: 10;
   width: 100%;
   height: 64px;
-  background-color: var(--bg3);
-  animation: bgCycle 20s ease-in-out infinite; /* same color shift as the page */
+  background-color: var(--page);
   display: grid;
   place-items: center;
 }
@@ -564,12 +560,13 @@ header { display: contents; }
   background: inherit;
   -webkit-mask-image: linear-gradient(#000, transparent);
   mask-image: linear-gradient(#000, transparent);
+  z-index: -1; /* the logo passes in front of it */
   pointer-events: none;
 }
 
 html { scroll-padding-top: 80px; }
 body:not(.home) main { padding-top: 1rem; }
-.home main { padding-top: 36px; } /* room for the glow around the photo */
+.home main { padding-top: 0; }
 
 .top-logo img { width: 74px; height: auto; display: block; }
 .top-logo { display: block; }
@@ -807,29 +804,68 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
   align-items: center;
   gap: 1.5rem;
   width: 100vw;
-  padding: 36px 0 1.25rem;
-  background-color: var(--bg3);
-  animation: bgCycle 20s ease-in-out infinite; /* same color shift as the page */
+  padding: var(--logo-top) 0 1.25rem;
 }
 
-/* "screen" lets the page color replace the black of the night sky */
+/* The black of the night sky is see-through in this file, so the page color shows */
 .hero-photo {
   position: absolute;
   z-index: -1;
-  --pw: clamp(560px, 52vw, 680px);
-  top: calc(56px - var(--pw) * 0.828); /* her raised hand sits near the top */
-  right: max(-4vw, calc(50% - 700px));
+  --pw: 460px;
+  top: calc(44px - var(--pw) * 0.309); /* the moon sits near the top */
+  right: max(0px, calc(50% - 560px));
   width: var(--pw);
   max-width: none;
   height: auto;
-  mix-blend-mode: screen;
   opacity: 0.85;
   will-change: transform;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
 }
 
-.hero .subtitle { color: var(--tan); }
+/* ── Home logo: the lettering sits in the photo, the lotus above it is the one in the top bar.
+   ruby.js shrinks the lotus into the bar on scroll and fades the lettering ── */
+.home { --logo-w: 240px; --logo-top: 60px; }
+.hero-logo { width: var(--logo-w); margin-bottom: 3.25rem; padding-top: calc(var(--logo-w) * 0.657); line-height: 0; }
+.hero-logo img { width: 100%; height: auto; }
+
+.home .top-logo {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--logo-w) * 0.482);
+  transform: translateY(calc(64px + var(--logo-top)));
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.hero-logo img { will-change: opacity; }
+
+/* Small sharp copy that takes over once the logo has arrived */
+.docked { width: 74px; height: auto; opacity: 0; pointer-events: none; }
+
+/* Newer browsers run the scroll effects themselves, which is smoother. ruby.js covers the rest */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .home .top-logo img { animation: vanish linear both; animation-timeline: scroll(root); animation-range: calc(var(--travel, 200px) - 1px) var(--travel, 200px); }
+    .docked { animation: appear linear both; animation-timeline: scroll(root); animation-range: calc(var(--travel, 200px) - 2px) calc(var(--travel, 200px) - 1px); }
+    .home .top-logo { animation: dock linear both; animation-timeline: scroll(root); animation-range: 0px var(--travel, 200px); }
+    .hero-logo img { animation: vanish linear both; animation-timeline: scroll(root); animation-range: 0px calc(var(--travel, 200px) * 0.77); }
+    [data-drift] { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0px 1200px; }
+  }
+}
+
+@keyframes dock { from { transform: translateY(var(--start)) scale(1); } to { transform: translateY(var(--rest)) scale(var(--small)); } }
+@keyframes vanish { from { opacity: 1; } to { opacity: 0; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drift { from { transform: translateY(0); } to { transform: translateY(var(--drift, 420px)); } }
+.home .top-logo img { width: calc(var(--logo-w) * 0.964); }
+
+@media (scripting: none) {
+  .home .top-logo { position: static; transform: none; }
+  .home .top-logo img { width: 74px; }
+  .docked { display: none; }
+}
+
+/* ── Home: Ruby, below the schedule ── */
+.header-group h2 { font: 400 clamp(2rem, 4vw, 3rem)/1.1 'Cormorant Garamond', serif; letter-spacing: 0.02em; color: var(--warm-wht); }
+.home .photo-wrap { margin-top: 1.25rem; }
 .hero + .schedule { margin-top: -1.5rem; } /* the calendar is the photo's bottom edge */
 
 /* ── Contact popup ── */
@@ -998,7 +1034,7 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(var(--bg3), rgba(48,11,20,0.62) 90px, rgba(48,11,20,0.45) calc(var(--at) - 30px), rgba(48,11,20,0) calc(var(--at) + 50px));
+  background: linear-gradient(var(--page), rgba(48,11,20,0.62) 90px, rgba(48,11,20,0.45) calc(var(--at) - 30px), rgba(48,11,20,0) calc(var(--at) + 50px));
 }
 
 .photo-hero::after {
@@ -1007,8 +1043,7 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
   z-index: -1;
   inset: auto 0 0;
   height: 100px;
-  background-color: var(--bg3);
-  animation: bgCycle 20s ease-in-out infinite;
+  background-color: var(--page);
   -webkit-mask-image: linear-gradient(transparent, #000);
   mask-image: linear-gradient(transparent, #000);
 }
@@ -1046,7 +1081,15 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
 
 @media (max-width: 680px) {
   .levels { grid-template-columns: 1fr; }
-  .hero .hero-photo { right: auto; left: -10vw; --pw: max(156vw, 585px); opacity: 0.5; }
+  .hero .hero-photo { right: auto;
+    left: 15vw;
+    --pw: max(108vw, 400px);
+    opacity: 0.55;
+  }
+  .docked { width: 64px; }
+  .home { --logo-w: 210px; --logo-top: 44px; }
+  .hero-logo { margin-bottom: 2.75rem; }
+  .home .top-logo { transform: translateY(calc(56px + var(--logo-top))); }
   .photo-hero { --w: 135vw; --at: 215px; padding-top: 1.5rem; }
   .photo-hero > img { -webkit-mask-image: none; mask-image: none; }
   .dottie-hero { --w: 150vw; height: calc(var(--at) + var(--w) * 0.58 + 115px); }
@@ -1085,7 +1128,7 @@ footer        { animation: fadeUp 0.65s ease both; animation-delay: 0.52s; }
   .menu { top: 56px; right: 0; }
   .wide, .schedule { width: 92vw; }
   .gallery { width: 100vw; }
-  .hero-photo { right: -5vw; --pw: 600px; opacity: 0.5; -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
+  .hero-photo { right: -2vw; --pw: 450px; opacity: 0.6; }
   .week { display: block; }
   .day {
     display: grid;
