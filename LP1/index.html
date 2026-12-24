@@ -1009,6 +1009,7 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <form id="emailForm">
 <label>Your email<input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
 <label>A quick note (optional)<textarea name="message" id="message" placeholder="Say hi..."></textarea></label>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><!-- spam trap: people never see this box. Bots fill it in, and Formspree throws those messages away -->
 <button type="submit" class="btn">Send</button>
 </form>
 <p class="success-message" id="successMessage">Thanks! We'll send it over when it's done.</p>
@@ -5063,6 +5064,9 @@ Sound.onRadio(on => { subPlay.textContent = on ? 'Pause' : 'Play'; subPlay.setAt
 const emailForm = $('#emailForm'), successMessage = $('#successMessage');
 emailForm.addEventListener('submit', async event => {
   event.preventDefault();
+  const sendBtn = emailForm.querySelector('[type="submit"]');
+  if (sendBtn.disabled) return;   /* already sending: ignore extra taps */
+  sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
   const formData = new FormData(emailForm);
   try {
     const response = await fetch('https://formspree.io/f/mpwwljpd', { method: 'POST', headers: { Accept: 'application/json' }, body: formData });
@@ -5075,6 +5079,7 @@ emailForm.addEventListener('submit', async event => {
   } catch (error) {
     alert('Submission error. Try again?');
   }
+  sendBtn.disabled = false; sendBtn.textContent = 'Send';
 });
 
 /* ---------- contact us: copy the address ---------- */
