@@ -929,6 +929,7 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 <form id="emailForm">
 <label>Your email<input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
 <label>A quick note (optional)<textarea name="message" id="message" placeholder="Say hi..."></textarea></label>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"><!-- spam trap: people never see this box. Bots fill it in, and Formspree throws those messages away -->
 <button type="submit" class="btn">Send</button>
 </form>
 <p class="success-message" id="successMessage">Thanks! We'll send it over when it's done.</p>
@@ -1065,10 +1066,10 @@ try { if (location.hash) history.replaceState(null, '', location.pathname + loca
 </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script src="/lib/three-r128/three.min.js"></script>
+<script src="/lib/three-r128/STLLoader.js"></script>
+<script src="/lib/three-r128/GLTFLoader.js"></script>
+<script src="/lib/three-r128/DRACOLoader.js"></script>
 <script>
 /* v50: the record's shine, tuned by Grant in the "Record shine test": a thin stripe of light along the grooves that starts partway out (the middle by the label stays plain)
    and gets wider toward the edge. Worked out in 3D from the light, the record and where you are looking from, so it slides around as the record or the view moves.
@@ -1089,7 +1090,7 @@ function crewModel() {   /* v52: the crewneck model, loaded once: Draco-packed (
     const plain = () => { if (done || triedPlain) return; triedPlain = true; new THREE.GLTFLoader().load('/models/fearjoy-crewneck.glb', got, undefined, () => {}); };
     if (THREE.DRACOLoader && typeof WebAssembly === 'object') {
       const gl = new THREE.GLTFLoader(), dl = new THREE.DRACOLoader();
-      dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/'); gl.setDRACOLoader(dl);
+      dl.setDecoderPath('/lib/three-r128/draco/'); gl.setDRACOLoader(dl);
       gl.load('/models/fearjoy-crewneck-draco.glb', got, undefined, plain);
       setTimeout(plain, 9000);   /* if the unpacker never arrives (blocked or offline), fall back to the plain file */
     } else plain();
@@ -1624,7 +1625,7 @@ function loadStl(person) {
     const bases = [file, file.replace(/ /g, '_')].filter((b, i, a) => a.indexOf(b) === i);
     const tries = [];
     CONFIG.stlFolders.forEach(f => bases.forEach(b => {
-      if (CONFIG.preferLite) tries.push({ url: encodeURI(f + b.replace(/\.stl$/i, (b.indexOf(' ') > -1 ? ' lite' : '_lite') + '.stl')), folder: f, base: b });
+      if (CONFIG.preferLite) tries.push({ url: encodeURI(f + b.replace(/ /g, '_').replace(/\.stl$/i, '_lite.stl')), folder: f, base: b });
       tries.push({ url: encodeURI(f + b), folder: f, base: b });
     }));
     stlCache[person.id] = new Promise((res, rej) => {
@@ -5503,6 +5504,9 @@ rackKnob.addEventListener('keydown', e => {
 const emailForm = $('#emailForm'), successMessage = $('#successMessage');
 emailForm.addEventListener('submit', async event => {
   event.preventDefault();
+  const sendBtn = emailForm.querySelector('[type="submit"]');
+  if (sendBtn.disabled) return;   /* already sending: ignore extra taps */
+  sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
   const formData = new FormData(emailForm);
   try {
     const response = await fetch('https://formspree.io/f/mpwwljpd', { method: 'POST', headers: { Accept: 'application/json' }, body: formData });
@@ -5515,6 +5519,7 @@ emailForm.addEventListener('submit', async event => {
   } catch (error) {
     alert('Submission error. Try again?');
   }
+  sendBtn.disabled = false; sendBtn.textContent = 'Send';
 });
 
 /* ---------- contact us: copy the address ---------- */
