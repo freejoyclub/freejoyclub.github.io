@@ -326,7 +326,7 @@ mark.hl{background:color-mix(in srgb,#f2cf55 34%,transparent);color:inherit;font
 .tw details.box p.ctr{text-align:center;border-left:0;border-inline:3px solid var(--lapis);padding:0 12px;margin:8px 4px}
 .ttl{font-size:clamp(20px,4vw,26px)}
 body{position:relative}
-body::before,body::after{content:"";position:absolute;top:0;bottom:0;width:var(--bw);pointer-events:none;z-index:0;background:url(/way/side.jpg) repeat-y 0 0/calc(var(--bw) * 138 / 134) auto;opacity:1}
+body::before,body::after{content:"";position:absolute;top:0;bottom:0;width:var(--bw);pointer-events:none;z-index:0;background:linear-gradient(270deg,#e4d6b4 0 2.5px,#c4805a 2.5px 4px,transparent 4px) right 0 top 0/4px 100% no-repeat,url(/way/side.jpg) repeat-y 0 0/calc(var(--bw) * 138 / 131) auto;opacity:1}
 :root{--bw:clamp(20px,calc((100vw - 760px)/2),84px)}
 body::before{left:0}
 body::after{right:0;transform:scaleX(-1)}
@@ -613,6 +613,8 @@ body>#webwrap{padding-left:max(16px,calc(var(--bw) + 10px));padding-right:max(16
 /* ropes sway gently all the time, not just on scroll (Grant Dec 29); uses the rotate property so it doesn't clash with the scroll skew */
 .tw.pitch>.life-cta{margin-top:52px!important}.life-cta .pgos-q{margin:22px 0 2px;font-family:"Grenze Gotisch",serif;font-size:1.25em;color:var(--ink)}.life-cta .pgos-chev{display:block;width:16px;height:16px;margin:0 auto 6px;background:currentColor;color:var(--ink);opacity:.7;-webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;transform:rotate(90deg)}.life-cta .pgos-v{margin-top:10px}.life-cta .pgos-v .pitch-go{margin-top:4px}/* space after "Which way will we choose?" on the pitch (Grant Dec 29) */
 .pqg{display:inline-grid;grid-template-columns:1fr 1fr;gap:6px;vertical-align:middle}.pqg .pqo{margin:0!important;width:100%}
+/* header band: no feathering, a straight ruled edge at its bottom like the side borders (Grant Dec 29) */
+.bar::before{-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(0deg,#e4d6b4 0 2.5px,#c4805a 2.5px 4px,transparent 4px) left bottom/100% 4px no-repeat,var(--hd) repeat-x center 55%/auto 100px!important}
 @keyframes rope{0%,100%{rotate:-1deg}50%{rotate:1deg}}
 .twline{animation:rope 5.5s ease-in-out infinite}
 .twline:nth-of-type(3n+1){animation-duration:6.2s;animation-delay:-1.3s}.twline:nth-of-type(3n+2){animation-duration:5.1s;animation-delay:-3.1s}.twline:nth-of-type(4n){animation-delay:-4.4s}
