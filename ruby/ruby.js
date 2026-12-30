@@ -4,21 +4,222 @@
 const menuBtn = document.querySelector('.menu-btn');
 const menu = document.getElementById('menu');
 
+// Grows from its button and shrinks back into it (looks are in ruby.css)
+const menuOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
+
 function setMenu(open) {
-  menu.hidden = !open;
+  if (open === menuOpen()) return;
   menuBtn.setAttribute('aria-expanded', open);
+  menu.classList.toggle('is-closing', !open);
+  if (open) { menu.hidden = false; return; }
+  searchInput.blur();
+  const running = menu.getAnimations ? menu.getAnimations().map(a => a.finished) : [];
+  Promise.allSettled(running).then(() => {
+    if (menuOpen()) return; // opened again before it finished closing
+    menu.hidden = true;
+    menu.classList.remove('is-closing');
+    clearSearch();
+    searchUp(false);
+  });
 }
 
-menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+menuBtn.addEventListener('click', () => setMenu(!menuOpen()));
 document.addEventListener('click', e => { if (!e.target.closest('.menu-bar')) setMenu(false); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); }
+  if (e.key === 'Escape' && menuOpen()) { setMenu(false); menuBtn.focus(); }
 });
 
-// Copy buttons. If the browser blocks copying, the text is highlighted instead
+// Search at the bottom of the menu. Its list of pages (search.js) loads the first time someone uses it
+const links = document.createElement('div');
+links.className = 'menu-links';
+links.append(...menu.childNodes);
+const results = document.createElement('div');
+results.className = 'menu-results';
+results.hidden = true;
+const searchForm = document.createElement('form');
+searchForm.className = 'menu-search';
+searchForm.setAttribute('role', 'search');
+searchForm.innerHTML = `<div class="search-box">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+  <input type="search" aria-label="Search this site" placeholder="Search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" />
+  <button type="button" class="search-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg></button>
+</div><p class="sr" role="status"></p>`;
+menu.append(links, results, searchForm);
+const searchInput = searchForm.querySelector('input');
+const searchClear = searchForm.querySelector('.search-clear');
+const searchStatus = searchForm.querySelector('[role="status"]');
+let searchList;
+
+const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+
+function loadSearch() {
+  searchList = searchList || new Promise((done, fail) => {
+    const file = document.createElement('script');
+    file.src = 'search.js?v=6';
+    file.onload = () => done(window.rubySearch.map(item => ({ ...item, title: plain(item.t), rest: plain(`${item.p} ${item.x}`) })));
+    file.onerror = () => { searchList = null; fail(); };
+    document.head.append(file);
+  });
+  return searchList;
+}
+
+function showResults(content, status) {
+  if (!links.hidden) results.style.height = `${links.offsetHeight}px`; // same size as the links it covers
+  links.hidden = true;
+  results.hidden = false;
+  results.replaceChildren(...content);
+  results.scrollTop = 0;
+  searchStatus.textContent = status;
+}
+
+function note(text) {
+  const p = document.createElement('p');
+  p.textContent = text;
+  return [p];
+}
+
+async function runSearch() {
+  const typed = searchInput.value, wanted = plain(typed);
+  searchClear.hidden = !typed;
+  if (!wanted.length) {
+    links.hidden = false;
+    results.hidden = true;
+    searchStatus.textContent = '';
+    return;
+  }
+  let list;
+  try { list = await loadSearch(); } catch { list = null; }
+  if (searchInput.value !== typed) return; // they kept typing
+  if (!list) { showResults(note('Search didn\'t load. Clear it to see the menu.'), 'Search didn\'t load'); return; }
+  // Every word has to match the start of a word. Titles count most
+  const score = item => wanted.reduce((sum, word) => {
+    const points = item.title.includes(word) ? 5 : item.title.some(t => t.startsWith(word)) ? 4 : item.rest.some(t => t.startsWith(word)) ? 1 : 0;
+    return sum && points ? sum + points : 0;
+  }, 1);
+  const found = list.map(item => [score(item), item]).filter(([points]) => points).sort((a, b) => b[0] - a[0]).slice(0, 8);
+  showResults(found.length ? found.map(([, item]) => {
+    const a = document.createElement('a');
+    a.href = item.u;
+    a.textContent = item.t;
+    if (item.p) {
+      const small = document.createElement('small');
+      small.textContent = item.p;
+      a.append(small);
+    }
+    a.addEventListener('click', e => {
+      if (item.u === '#contact') {
+        e.preventDefault();
+        document.querySelector('[data-contact="Contact Ruby"]').click();
+      }
+      setMenu(false);
+    });
+    return a;
+  }) : note('Nothing found. Try another word.'), found.length ? `${found.length} result${found.length > 1 ? 's' : ''}` : 'Nothing found');
+}
+
+function clearSearch() {
+  if (!searchInput.value) return;
+  searchInput.value = '';
+  runSearch();
+}
+
+// Phones slide the whole page up to show a box that sits behind the keyboard. So on touch screens the search box
+// moves to the top of the menu just before the keyboard opens, with the results under it, and nothing has to slide
+const menuBar = document.querySelector('.menu-bar');
+const view = window.visualViewport;
+
+function fitSearch() {
+  if (!menu.classList.contains('searching')) return;
+  const keyboard = view && view.scale < 1.02 && innerHeight - view.height > 120; // only some browsers tell us its size
+  menu.style.setProperty('--room', `${Math.max((keyboard ? view.height : innerHeight * 0.5) - menuBar.offsetHeight - 8, 170)}px`);
+  // If the phone slid the page anyway, bring the bar and menu back into view
+  menuBar.style.top = keyboard && view.offsetTop > 0 ? `${view.offsetTop}px` : '';
+}
+
+function searchUp(on) {
+  menu.classList.toggle('searching', on);
+  if (on) { menu.scrollTop = 0; fitSearch(); }
+  else { menuBar.style.top = ''; searchInput.blur(); }
+}
+
+let tapAt = null;
+searchInput.addEventListener('touchstart', e => { tapAt = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+searchInput.addEventListener('touchend', e => {
+  const t = e.changedTouches[0];
+  const tapped = tapAt && Math.hypot(t.clientX - tapAt[0], t.clientY - tapAt[1]) < 10;
+  if (!tapped || menu.classList.contains('searching')) return;
+  e.preventDefault(); // move the box first, then open the keyboard
+  searchUp(true);
+  searchInput.focus({ preventScroll: true });
+});
+if (view) ['resize', 'scroll'].forEach(type => view.addEventListener(type, fitSearch));
+addEventListener('resize', fitSearch);
+
+searchInput.addEventListener('focus', () => loadSearch().catch(() => {}));
+searchInput.addEventListener('input', runSearch);
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && searchInput.value) { e.stopPropagation(); e.preventDefault(); clearSearch(); } // Esc clears first, then closes
+});
+searchClear.addEventListener('click', () => { clearSearch(); searchInput.focus(); });
+searchForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const first = !results.hidden && results.querySelector('a');
+  if (first) first.click();
+});
+
+// Lets phones show the pressed look on buttons
+document.addEventListener('touchstart', () => {}, { passive: true });
+
+// Drop-downs that push the page: slide open and closed. Picks up from wherever it is if tapped midway
+function slide(el, open, done = () => {}) {
+  if (!el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+  const now = el.sliding ? { height: `${el.offsetHeight}px`, opacity: getComputedStyle(el).opacity } : null;
+  if (el.sliding) el.sliding.cancel();
+  const { paddingTop, paddingBottom, marginTop } = getComputedStyle(el);
+  const shut = { height: '0px', paddingTop: '0px', paddingBottom: '0px', marginTop: '0px', opacity: 0 };
+  const full = { height: `${el.offsetHeight}px`, paddingTop, paddingBottom, marginTop, opacity: 1 };
+  el.style.overflow = 'hidden';
+  const move = el.sliding = el.animate(open ? [{ ...shut, ...now }, full] : [{ ...full, ...now }, shut],
+    { duration: open ? 260 : 200, easing: open ? 'cubic-bezier(.2,.8,.2,1)' : 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+  move.onfinish = () => {
+    done();
+    el.style.overflow = '';
+    el.sliding = null;
+    move.cancel();
+  };
+}
+
+// Bio on Home
+const bio = document.querySelector('.bio-drop');
+if (bio) {
+  const inner = bio.querySelector('.bio-inner');
+  bio.querySelector('summary').addEventListener('click', e => {
+    e.preventDefault();
+    const open = !bio.open || bio.classList.contains('is-closing');
+    bio.classList.toggle('is-closing', !open);
+    if (open) bio.open = true;
+    slide(inner, open, () => {
+      if (!open) bio.open = false;
+      bio.classList.remove('is-closing');
+    });
+  });
+}
+
+// Copy buttons: "Copy" swaps to "Copied" and a check draws itself.
+// If the browser blocks copying, the text is highlighted instead
 document.querySelectorAll('[data-copy]').forEach(btn => {
-  const label = btn.textContent;
+  const before = document.createElement('span'), after = document.createElement('span'), word = document.createElement('span');
+  const status = document.createElement('span'); // read out by screen readers
   let reset;
+  before.append(...btn.childNodes);
+  word.textContent = 'Copied';
+  after.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m4.5 12.5 5 5 10-11" /></svg>';
+  after.prepend(word);
+  btn.append(before, after);
+  btn.classList.add('copy-swap');
+  status.className = 'sr';
+  status.setAttribute('role', 'status');
+  btn.after(status);
   btn.addEventListener('click', async () => {
     const source = document.getElementById(btn.dataset.copy);
     let done = 'Copied';
@@ -28,10 +229,11 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
       getSelection().selectAllChildren(source);
       done = 'Selected';
     }
-    btn.textContent = done;
-    btn.setAttribute('aria-live', 'polite');
+    word.textContent = status.textContent = done;
+    btn.classList.toggle('copied', done === 'Copied');
+    btn.classList.add('is-done');
     clearTimeout(reset);
-    reset = setTimeout(() => { btn.textContent = label; }, 2500);
+    reset = setTimeout(() => { btn.classList.remove('is-done', 'copied'); status.textContent = ''; }, 2500);
   });
 });
 
@@ -80,44 +282,65 @@ if (drifters.length && !cssScroll && !calm.matches) {
 }
 
 
-// Home: the logo in the photo shrinks into the top bar on scroll, and its lettering fades out
+// Home: the whole logo shrinks up into the top bar on scroll, lotus and lettering together, so no gap opens under it.
+// The page itself always scrolls normally
 const heroLogo = document.querySelector('.hero-logo');
 
 if (heroLogo) {
   const lotus = document.querySelector('.top-logo');
   const lettering = heroLogo.querySelector('img');
-  const docked = document.querySelector('.docked');
-  let start, height, small, rest, travel, queued = false;
+  let start, height, bottom, small, rest, travel, queued = false;
+
+  // On phones and tablets the logo scrolls and sticks by itself, and only its size is set here, so it can't jitter.
+  // iPads can call themselves Macs, but a Mac has no touch screen
+  const touch = matchMedia('(pointer: coarse)').matches || (/Mac|iP/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  if (touch) {
+    document.documentElement.classList.add('touch');
+    document.querySelector('header').before(lotus);
+  }
 
   const place = () => {
     queued = false;
-    const y = Math.max(scrollY, 0);
-    const p = Math.min(y / travel, 1);
-    const scale = calm.matches && p < 1 ? 1 : 1 - (1 - small) * p;
-    const bottom = start + height - Math.min(y, travel); // keeps pace with the page
-    lotus.style.transform = `translateY(${bottom - height * scale}px) scale(${scale})`;
-    lettering.style.opacity = Math.max(1 - p * 1.3, 0);
-    lotus.firstElementChild.style.opacity = p < 1 ? 1 : 0;
-    docked.style.opacity = p < 1 ? 0 : 1;
+    const y = Math.max(scrollY, 0), p = Math.min(y / travel, 1);
+    const still = calm.matches && !touch; // less motion: no shrinking, the small logo simply takes over in the bar
+    const top = touch ? Math.max(start - y, rest) : still && p < 1 ? start - y : start + (rest - start) * p;
+    // The logo fills the room between its top and the bottom of the lettering, which moves with the page
+    let scale = Math.min(Math.max((bottom - y - top) / (bottom - start), small), 1);
+    if (still) scale = p < 1 ? 1 : small;
+    if (touch) lotus.firstElementChild.style.transform = `scale(${scale})`;
+    else lotus.style.transform = `translateY(${top}px) scale(${scale})`;
+    lettering.style.transform = still ? '' : `scale(${scale})`;
+    lettering.style.opacity = Math.min(Math.max((1 - p) / 0.4, 0), 1);
   };
+
+  // Switched on a little after the logo arrives, so it is already off again on the way back up
+  const dock = () => {
+    document.body.classList.toggle('landed', scrollY >= travel);
+    document.body.classList.toggle('docked', scrollY >= travel + 40);
+  };
+
+  const topOf = el => el ? el.offsetTop + topOf(el.offsetParent) : 0; // ignores the fade-in movement
 
   const measure = () => {
     const bar = document.querySelector('.menu-bar').offsetHeight;
-    height = lotus.offsetHeight;
+    height = lotus.firstElementChild.offsetHeight;
     small = (bar > 60 ? 74 : 64) / lotus.offsetWidth;
     rest = (bar - height * small) / 2;
-    start = heroLogo.getBoundingClientRect().top + scrollY;
-    travel = start + height - rest - height * small;
+    start = topOf(heroLogo);
+    bottom = start + heroLogo.offsetHeight;
+    travel = bottom - rest - (bottom - start) * small;
     const home = document.body.style;
     home.setProperty('--start', `${start}px`);
     home.setProperty('--rest', `${rest}px`);
     home.setProperty('--small', small);
     home.setProperty('--travel', `${travel}px`);
-    if (!cssScroll) place();
+    if (touch || !cssScroll) place();
+    dock();
   };
 
-  if (!cssScroll) addEventListener('scroll', () => {
-    if (!queued) { queued = true; requestAnimationFrame(place); }
+  addEventListener('scroll', () => {
+    if (!queued && (touch || !cssScroll)) { queued = true; requestAnimationFrame(place); }
+    dock();
   }, { passive: true });
   addEventListener('resize', measure);
   addEventListener('load', measure);
@@ -139,6 +362,37 @@ if (!calm.matches) {
     setTimeout(shift, done ? 6000 : 150);
   };
   setTimeout(shift, 6000);
+}
+
+// The site's one special effect: the first time a class is opened, rose petals drift up around its Book button.
+// Skipped for less motion, data saver, slow connections and slow devices
+let petalsShown = false;
+
+function petals(book) {
+  const net = navigator.connection || {}, load = performance.getEntriesByType('navigation')[0];
+  if (petalsShown || !book || !book.animate || calm.matches || net.saveData || /2g|3g/.test(net.effectiveType || '') || navigator.deviceMemory <= 2) return;
+  if (load && load.loadEventStart > 3000) return;
+  petalsShown = true;
+  const layer = document.createElement('div'), colors = ['#dfa793', '#f3e0d6', '#c9796b', '#e8bfae'], count = 14;
+  layer.className = 'petals';
+  layer.setAttribute('aria-hidden', 'true');
+  layer.style.cssText = `left:${book.offsetLeft + book.offsetWidth / 2}px;top:${book.offsetTop + book.offsetHeight / 2}px`;
+  book.parentElement.append(layer); // moves with the page, and goes away if the class is closed
+  const spread = Math.min(110, innerWidth * 0.22);
+  Promise.allSettled(Array.from({ length: count }, (_, i) => {
+    const petal = document.createElement('i');
+    const side = (i + Math.random()) / count * 2 - 1; // spread evenly, left to right
+    const x = side * spread, up = 60 + Math.random() * 70, turn = side * 200 + Math.random() * 80 - 40;
+    const size = 9 + Math.random() * 7;
+    petal.style.cssText = `left:${side * book.offsetWidth * 0.4}px;width:${size}px;height:${size * 1.3}px;background:${colors[i % 4]}`;
+    layer.append(petal);
+    return petal.animate([
+      { transform: 'translate(-50%, -50%) scale(0.3)', opacity: 0 },
+      { opacity: 0.95, offset: 0.15 },
+      { transform: `translate(${x * 0.7}px, ${-up}px) rotate(${turn * 0.6}deg)`, opacity: 0.95, offset: 0.5, easing: 'ease-in-out' },
+      { transform: `translate(${x}px, ${20 - up * 0.3}px) rotate(${turn}deg)`, opacity: 0 }
+    ], { duration: 1700 + Math.random() * 500, delay: 200, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }).finished;
+  })).then(() => layer.remove());
 }
 
 // Ask before opening a studio's site or app page
@@ -395,6 +649,7 @@ document.querySelectorAll('button.event').forEach(btn => {
     openClass = btn;
     box.focus({ preventScroll: true });
     box.scrollIntoView({ block: 'nearest' });
+    petals(box.querySelector('.book-btn'));
   });
 });
 
@@ -422,7 +677,23 @@ if (classes.length) {
   const clear = document.querySelector('.filter-clear');
   const boxes = [...panel.querySelectorAll('input')];
 
-  function applyFilters() {
+  // There is always at least one class showing. Unticking the last box in a group ticks the others in it,
+  // and if the two groups have no class in common, the one not just touched adds the choices that do
+  function keepOne(changed) {
+    ['heat', 'place'].forEach(group => {
+      const set = boxes.filter(b => b.name === group);
+      if (!set.some(b => b.checked)) set.forEach(b => { b.checked = b !== changed; });
+    });
+    const on = (group, value) => boxes.some(b => b.name === group && b.value === value && b.checked);
+    if (classes.some(c => on('heat', c.dataset.heat) && on('place', c.dataset.place))) return;
+    const other = changed && changed.name === 'heat' ? 'place' : 'heat', kept = other === 'heat' ? 'place' : 'heat';
+    classes.filter(c => on(kept, c.dataset[kept])).forEach(c => {
+      boxes.find(b => b.name === other && b.value === c.dataset[other]).checked = true;
+    });
+  }
+
+  function applyFilters(e) {
+    keepOne(e && e.target);
     const picked = group => boxes.filter(b => b.name === group && b.checked).map(b => b.value);
     const heat = picked('heat'), place = picked('place');
     let shown = 0;
@@ -442,8 +713,10 @@ if (classes.length) {
   }
 
   toggle.addEventListener('click', () => {
-    panel.hidden = !panel.hidden;
-    toggle.setAttribute('aria-expanded', !panel.hidden);
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', open);
+    if (open) panel.hidden = false;
+    slide(panel, open, () => { panel.hidden = !open; });
   });
   boxes.forEach(b => b.addEventListener('change', applyFilters));
   clear.addEventListener('click', () => { boxes.forEach(b => { b.checked = true; }); applyFilters(); toggle.focus(); });

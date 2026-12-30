@@ -239,17 +239,17 @@ h1 {
 
 /* Location fades to "Click to book" on hover */
 .swap { display: grid; font-size: 0.875rem; line-height: 1.4; }
-.swap > span { grid-area: 1 / 1; transition: opacity 0.25s; }
+.swap > span { grid-area: 1 / 1; transition: opacity 0.2s, transform 0.2s cubic-bezier(.2,.8,.2,1); }
 .place { color: #d9b3a8; }
-.book  { color: var(--warm-wht); opacity: 0; }
+.book  { color: var(--warm-wht); opacity: 0; transform: translateY(6px); }
 
 @media (hover: hover) {
   .event:hover .place { opacity: 0; }
-  .event:hover .book  { opacity: 1; }
+  .event:hover .book  { opacity: 1; transform: none; }
 }
 
 .event:focus-visible .place { opacity: 0; }
-.event:focus-visible .book  { opacity: 1; }
+.event:focus-visible .book  { opacity: 1; transform: none; }
 
 /* ── Map popup: floats by the studio on hover, centered when clicked ── */
 #map {
@@ -602,6 +602,12 @@ body:not(.home) main { padding-top: 1rem; }
 
 .menu[hidden] { display: none; }
 
+/* Grows from its button, and shrinks back a little quicker */
+.menu { transform-origin: calc(100% - 24px) 0; animation: menuOpen 0.22s cubic-bezier(.2,.8,.2,1); }
+.menu.is-closing { pointer-events: none; animation: menuClose 0.16s cubic-bezier(.4,0,1,1) forwards; }
+@keyframes menuOpen { from { opacity: 0; transform: scale(0.92) translateY(-6px); } }
+@keyframes menuClose { to { opacity: 0; transform: scale(0.95) translateY(-4px); } }
+
 .menu a {
   display: block;
   padding: 0.95rem 1.25rem;
@@ -618,12 +624,49 @@ body:not(.home) main { padding-top: 1rem; }
 .menu .sub { margin: -0.25rem 0 0.6rem 1.25rem; border-left: 1px solid rgba(223,167,147,0.35); }
 .menu .sub a { padding: 0.6rem 1.25rem 0.6rem 1rem; border: 0; font-size: 0.98rem; }
 
+/* ── Search, at the bottom of the menu. Results take the place of the links, so nothing moves ── */
+.menu { max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+.menu-search { position: sticky; bottom: 0; background: var(--bg1); padding: 0.75rem; border-top: 1px solid rgba(223,167,147,0.2); }
+.search-box { position: relative; }
+.search-box > svg { position: absolute; left: 12px; top: 13px; width: 18px; height: 18px; fill: none; stroke: var(--tan-muted); stroke-width: 1.5; stroke-linecap: round; pointer-events: none; }
+.search-box input {
+  width: 100%;
+  height: 44px;
+  padding: 0 44px 0 38px;
+  border: 1px solid #a5766c;
+  border-radius: 0;
+  background: rgba(255,214,204,0.08);
+  color: var(--warm-wht);
+  font: 400 1rem 'Jost', sans-serif; /* 16px, so iPhones don't zoom in */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search-box input::placeholder { color: var(--tan-muted); opacity: 1; }
+.search-box input:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+.search-box input::-webkit-search-cancel-button { display: none; } /* ours works in every browser */
+.search-clear { position: absolute; top: 0; right: 0; width: 44px; height: 44px; display: grid; place-content: center; border: 0; background: none; cursor: pointer; }
+.search-clear[hidden] { display: none; }
+.search-clear { animation: fadeIn 0.16s; }
+.search-clear svg { width: 16px; height: 16px; stroke: var(--warm-wht); stroke-width: 1.75; stroke-linecap: round; }
+.search-clear:focus-visible { outline-offset: -4px; }
+.menu-links { display: flow-root; }
+.menu-links[hidden] { display: none; }
+.menu-results { overflow-y: auto; overscroll-behavior: contain; }
+.menu-results[hidden] { display: none; }
+.menu-results a small { display: block; font-size: 0.85rem; color: var(--tan-muted); }
+.menu-results p { padding: 0.95rem 1.25rem; color: var(--tan-muted); }
+
+/* While typing on a phone: search box on top, results between it and the keyboard */
+.menu.searching:not([hidden]) { display: flex; flex-direction: column; height: var(--room); overflow: hidden; }
+.menu.searching .menu-search { order: -1; flex: none; position: static; border-top: 0; border-bottom: 1px solid rgba(223,167,147,0.2); }
+.menu.searching .menu-links, .menu.searching .menu-results { flex: 1; min-height: 0; height: auto !important; overflow-y: auto; overscroll-behavior: contain; }
+
 /* ── Bio drop-down on Home ── */
 .bio-drop { width: 100%; }
 .bio-drop summary { margin: 0 auto; list-style: none; }
 .bio-drop summary::-webkit-details-marker { display: none; }
-.bio-drop svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform 0.25s; }
-.bio-drop[open] svg { transform: rotate(180deg); }
+.bio-drop summary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform 0.25s; }
+.bio-drop[open]:not(.is-closing) summary svg { transform: rotate(180deg); }
 .bio-inner { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; padding-top: 1.75rem; }
 .bio-inner .bio { animation: fadeIn 0.4s ease both; }
 
@@ -739,13 +782,43 @@ body:not(.home) main { padding-top: 1rem; }
   border-top: 1px solid rgba(223,167,147,0.25);
 }
 
+/* Closed, it takes no height and can't be reached, but still holds the box at its full width */
+.filter-panel[hidden] { display: grid !important; visibility: hidden; height: 0; margin: 0; padding-top: 0; padding-bottom: 0; border: 0; overflow: hidden; }
 .filter-panel fieldset { border: 0; }
 .filter-panel fieldset:nth-of-type(2) > div { display: grid; grid-template-columns: auto auto; column-gap: 1.75rem; }
 .filter-panel fieldset + fieldset { padding-left: clamp(1.25rem, 3vw, 2.25rem); border-left: 1px solid rgba(223,167,147,0.4); }
 .filter-panel legend { float: left; width: 100%; margin-bottom: 0.2rem; font-weight: 500; color: var(--rose); }
 .filter-panel legend + div { clear: both; }
 .filter-panel label { display: flex; align-items: center; gap: 0.55rem; min-height: 34px; font-size: 1rem; line-height: 1.25; cursor: pointer; }
-.filter-panel input { flex: none; width: 18px; height: 18px; accent-color: var(--rose); cursor: pointer; }
+.filter-panel input {
+  flex: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid #a5766c;
+  border-radius: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.16s, border-color 0.16s;
+}
+.filter-panel input:checked { background: var(--rose); border-color: var(--rose); }
+/* The check is drawn from left to right, and wiped away when unticked */
+.filter-panel input::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23260810' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 9.5 3.5 3.5L14 5.5'/%3E%3C/svg%3E") center / 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.14s ease-in;
+}
+.filter-panel input:checked::after { clip-path: inset(0); transition: clip-path 0.26s ease-out 0.05s; }
+@media (forced-colors: active) {
+  .filter-panel input { -webkit-appearance: auto; appearance: auto; }
+  .filter-panel input::after { content: none; }
+}
 .no-match { padding: 0.8rem 0 0.25rem; text-align: center; }
 
 /* ── Home: a class opened up. Below the week on wide screens, under the class on small ones ── */
@@ -804,15 +877,15 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
   align-items: center;
   gap: 1.5rem;
   width: 100vw;
-  padding: var(--logo-top) 0 1.25rem;
+  padding: 0 0 1.25rem;
 }
 
 /* The black of the night sky is see-through in this file, so the page color shows */
 .hero-photo {
   position: absolute;
   z-index: -1;
-  --pw: 460px;
-  top: calc(44px - var(--pw) * 0.309); /* the moon sits near the top */
+  --pw: 305px;
+  top: calc(14px - var(--pw) * 0.309); /* the moon sits near the top, and her feet at the bottom edge */
   right: max(0px, calc(50% - 560px));
   width: var(--pw);
   max-width: none;
@@ -822,45 +895,61 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
 }
 
 /* ── Home logo: the lettering sits in the photo, the lotus above it is the one in the top bar.
-   ruby.js shrinks the lotus into the bar on scroll and fades the lettering ── */
-.home { --logo-w: 240px; --logo-top: 60px; }
-.hero-logo { width: var(--logo-w); margin-bottom: 3.25rem; padding-top: calc(var(--logo-w) * 0.657); line-height: 0; }
+   Both shrink together into the bar on scroll, and the lettering fades as it gets there ── */
+.home { --logo-w: 176px; }
+.hero-logo { width: var(--logo-w); margin: -24px 0 0.25rem; padding-top: calc(var(--logo-w) * 0.657); line-height: 0; }
 .hero-logo img { width: 100%; height: auto; }
 
 .home .top-logo {
   position: absolute;
   top: 0;
   left: calc(50% - var(--logo-w) * 0.482);
-  transform: translateY(calc(64px + var(--logo-top)));
+  transform: translateY(40px);
   transform-origin: 50% 0;
   will-change: transform;
 }
-.hero-logo img { will-change: opacity; }
+.hero-logo img { transform-origin: 50% 100%; will-change: transform, opacity; }
 
-/* Small sharp copy that takes over once the logo has arrived */
-.docked { width: 74px; height: auto; opacity: 0; pointer-events: none; }
+/* Once it has arrived, the same logo is redrawn at its small size so the thin lines stay sharp */
+.home.docked .top-logo { animation: none; will-change: auto; transform: translateY(var(--rest)) scale(var(--small)); }
 
 /* Newer browsers run the scroll effects themselves, which is smoother. ruby.js covers the rest */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
-    .home .top-logo img { animation: vanish linear both; animation-timeline: scroll(root); animation-range: calc(var(--travel, 200px) - 1px) var(--travel, 200px); }
-    .docked { animation: appear linear both; animation-timeline: scroll(root); animation-range: calc(var(--travel, 200px) - 2px) calc(var(--travel, 200px) - 1px); }
-    .home .top-logo { animation: dock linear both; animation-timeline: scroll(root); animation-range: 0px var(--travel, 200px); }
-    .hero-logo img { animation: vanish linear both; animation-timeline: scroll(root); animation-range: 0px calc(var(--travel, 200px) * 0.77); }
+    .home:not(.docked) .top-logo { animation: dock linear both; animation-timeline: scroll(root); animation-range: 0px var(--travel, 200px); }
+    .hero-logo img { animation: vanish linear both; animation-timeline: scroll(root); animation-range: 0px var(--travel, 200px); }
     [data-drift] { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0px 1200px; }
   }
 }
 
 @keyframes dock { from { transform: translateY(var(--start)) scale(1); } to { transform: translateY(var(--rest)) scale(var(--small)); } }
-@keyframes vanish { from { opacity: 1; } to { opacity: 0; } }
-@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vanish { from { transform: scale(1); } 60% { opacity: 1; } to { opacity: 0; transform: scale(var(--small)); } }
 @keyframes drift { from { transform: translateY(0); } to { transform: translateY(var(--drift, 420px)); } }
 .home .top-logo img { width: calc(var(--logo-w) * 0.964); }
+
+/* ── Phones and tablets: the logo scrolls with the page and sticks in the bar by itself; ruby.js only sets its size ── */
+.touch .home { position: relative; }
+.touch .home .top-logo {
+  position: sticky;
+  z-index: 11;
+  top: var(--rest, 7px);
+  left: auto;
+  width: calc(var(--logo-w) * 0.964);
+  height: 0;
+  margin: var(--start, 100px) 0 calc(var(--start, 100px) * -1);
+  transform: none;
+  animation: none;
+  will-change: auto;
+}
+.touch .home .top-logo img { transform-origin: 50% 0; }
+.touch .home .hero-logo img { animation: none; }
+/* An open menu covers the big logo. The bar goes clear so it doesn't cut off the logo's tip */
+.touch .home:not(.landed):has(.menu:not([hidden])) .top-logo { z-index: 9; }
+.touch .home:not(.landed):has(.menu:not([hidden])) .menu-bar { background: none; }
 
 @media (scripting: none) {
   .home .top-logo { position: static; transform: none; }
   .home .top-logo img { width: 74px; }
-  .docked { display: none; }
 }
 
 /* ── Home: Ruby, below the schedule ── */
@@ -882,7 +971,7 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
   font-size: 1rem;
 }
 
-.copy-row span { user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; text-align: left; }
+.copy-row > span { user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; text-align: left; }
 
 .copy-row button, .small-btn {
   flex: none;
@@ -1068,28 +1157,33 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
 .drift-frame { width: min(440px, 100%); aspect-ratio: 3 / 4; overflow: hidden; }
 .drift-frame img { display: block; width: 100%; height: auto; margin-top: -39%; will-change: transform; }
 
-.levels { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; width: min(900px, 100vw - 144px); }
-.levels > div { padding: 1.5rem; background: rgba(255,214,204,0.08); line-height: 1.6; }
-.levels h2 { margin-bottom: 0.4rem; font: 400 1.6rem/1.2 'Cormorant Garamond', serif; color: var(--warm-wht); }
-.levels ul { margin-top: 0.6rem; padding-left: 1.2rem; }
+/* Sound Baths: one main offering, with the bowls as its headline and the add-ons set apart below */
+.full-bath { width: min(38rem, 100%); padding: 2rem; background: rgba(255,214,204,0.08); font-size: 1.05rem; line-height: 1.6; }
+.full-bath h2 { margin-bottom: 0.3rem; font: 400 1.9rem/1.2 'Cormorant Garamond', serif; color: var(--warm-wht); }
+.main-feature { margin: 1rem 0 0.5rem; padding: 1.1rem 1rem; background: rgba(223,167,147,0.24); font: 400 clamp(1.5rem, 3.4vw, 1.8rem)/1.25 'Cormorant Garamond', serif; color: var(--warm-wht); text-wrap: balance; }
+.full-bath ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0; list-style: none; }
+.full-bath li { display: grid; place-items: center; padding: 0.7rem 0.6rem; background: rgba(223,167,147,0.13); line-height: 1.35; text-wrap: balance; }
+.full-bath .by-request ul { grid-template-columns: repeat(3, 1fr); }
+.full-bath .by-request li { background: rgba(255,214,204,0.06); }
+.by-request { margin-top: 2rem; font-size: 1rem; }
+.by-request h3 { margin-bottom: 0.5rem; font-size: 1rem; font-weight: 500; color: var(--warm-wht); }
+.centered { text-align: center; }
+.centered .text, .centered .full-bath p { text-wrap: balance; }
 
 @media (max-width: 960px) {
   .photo-hero { --w: 100vw; }
   .dottie-hero { --w: 92vw; }
-  .levels { width: 92vw; }
 }
 
 @media (max-width: 680px) {
-  .levels { grid-template-columns: 1fr; }
+  .full-bath { padding: 1.5rem; }
   .hero .hero-photo { right: auto;
-    left: 15vw;
-    --pw: max(108vw, 400px);
+    left: calc(72vw - var(--pw) / 2);
+    --pw: 295px;
     opacity: 0.55;
   }
-  .docked { width: 64px; }
-  .home { --logo-w: 210px; --logo-top: 44px; }
-  .hero-logo { margin-bottom: 2.75rem; }
-  .home .top-logo { transform: translateY(calc(56px + var(--logo-top))); }
+  .home { --logo-w: 160px; }
+  .home .top-logo { transform: translateY(32px); }
   .photo-hero { --w: 135vw; --at: 215px; padding-top: 1.5rem; }
   .photo-hero > img { -webkit-mask-image: none; mask-image: none; }
   .dottie-hero { --w: 150vw; height: calc(var(--at) + var(--w) * 0.58 + 115px); }
@@ -1103,6 +1197,31 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
 }
 
 
+/* ── Small touches ── */
+/* Buttons give a little when pressed */
+.btn-contact, .book-btn, .contact-btn, .leave-actions > *, .copy-row button, .small-btn, .filter-bar button, .details-btn, .dojo, .cta { transition-property: background-color, color, border-color, transform, scale; transition-duration: 0.2s; }
+:is(.btn-contact, .book-btn, .contact-btn, .leave-actions > *, .copy-row button, .small-btn, .filter-bar button, .details-btn, .dojo):active, .services a:active .cta { scale: 0.96; transition-duration: 0.08s; }
+
+/* Arrow on buttons that lead to another page */
+.go { width: 1.15em; height: 1.15em; vertical-align: -0.2em; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.22s cubic-bezier(.2,.8,.2,1); }
+a:focus-visible .go, a:active .go { transform: translateX(4px); }
+@media (hover: hover) { a:hover .go { transform: translateX(4px); } }
+
+/* "Copy" to "Copied" with a check that draws itself */
+.copy-swap { display: inline-grid; place-items: center; }
+.copy-swap > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 0.3rem; transition: opacity 0.16s ease-in, transform 0.16s ease-in, visibility 0s 0.16s; }
+.copy-swap > span:last-child, .copy-swap.is-done > span:first-child { opacity: 0; visibility: hidden; transform: translateY(6px); }
+.copy-swap.is-done > span:last-child, .copy-swap:not(.is-done) > span:first-child { opacity: 1; visibility: visible; transform: none; transition: opacity 0.22s, transform 0.22s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+.copy-swap svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.copy-swap.is-done:not(.copied) svg { display: none; }
+.copy-swap path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.copy-swap.copied path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.32s ease-out 0.12s, opacity 0s 0.12s; }
+
+/* Petals around a Book button (ruby.js makes them) */
+.event-actions { position: relative; }
+.petals { position: absolute; z-index: 1; width: 0; height: 0; pointer-events: none; }
+.petals i { position: absolute; border-radius: 90% 12% 90% 12%; will-change: transform; }
+
 /* ── Animations ── */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
@@ -1115,6 +1234,7 @@ button.event { width: 100%; border: 0; font: inherit; text-align: left; cursor: 
 footer        { animation: fadeUp 0.65s ease both; animation-delay: 0.52s; }
 
 @media (max-width: 420px) {
+  .full-bath ul, .full-bath .by-request ul { grid-template-columns: 1fr; }
   h1 { font-size: 2rem; }
   main { padding: 3rem 1.2rem 1.5rem; }
 }
@@ -1125,10 +1245,10 @@ footer        { animation: fadeUp 0.65s ease both; animation-delay: 0.52s; }
   .menu-bar { height: 56px; }
   .top-logo img { width: 64px; }
   .menu-btn { top: 4px; right: 8px; }
-  .menu { top: 56px; right: 0; }
+  .menu { top: 56px; right: 0; max-height: calc(100vh - 56px); max-height: calc(100dvh - 56px); }
   .wide, .schedule { width: 92vw; }
   .gallery { width: 100vw; }
-  .hero-photo { right: -2vw; --pw: 450px; opacity: 0.6; }
+  .hero-photo { right: -2vw; opacity: 0.6; }
   .week { display: block; }
   .day {
     display: grid;
