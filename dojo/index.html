@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- DOJO (v12) -->
+<!-- DOJO (v13) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -11,7 +11,7 @@
 @font-face { font-family: 'KCOraleSans'; src: url('/KCOraleSans.otf') format('opentype'); }
 @font-face { font-family: 'KCStrikerSans'; src: url('/KCStrikerSans.otf') format('opentype'); unicode-range: U+0020-0022, U+0024, U+0026-0029, U+002B-002E, U+0030-003B, U+003D, U+003F, U+0041-005A, U+0061-007A, U+00C0-00FF, U+2018-2019, U+201C-201D; }
 :root { --hand: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2730%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20d%3D%27M9%202%20L13%202%20L14%204%20L14%2012%20L16%2011%20L19%2011%20L20%2012%20L23%2012%20L24%2013%20L26%2014%20L26%2022%20L22%2028%20L11%2028%20L7%2022%20L3%2016%20L4%2014%20L6%2014%20L8%2016%20L9%2016%20Z%27%20fill%3D%27%23ffd36b%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27miter%27%2F%3E%3Cpath%20d%3D%27M14%2014%20L14%2019%20M18%2014%20L18%2019%20M22%2015%20L22%2019%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.5%27%20fill%3D%27none%27%2F%3E%3C%2Fsvg%3E") 11 2, pointer; }
-:root { --bar-h: 100px; --gold: #FFD580; --ink: #f6e7c8; }
+:root { --bar-h: 100px; --gold: #FFD580; --ink: #f6e7c8; --chill: #9fd8ff; --mixed: var(--gold); --hype: #ff8f5a; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -64,21 +64,38 @@ html.night #content { opacity: 0; visibility: hidden; pointer-events: none; }
 .sec:not(.open) .sec-body { display: none; }
 .sec-body { padding-top: 2px; }
 
-/* ---------- the two switches under the title ---------- */
-.toggle-wrap { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 4px auto 14px; }
-.toggle-label { text-shadow: 0 2px 5px rgba(0,0,0,0.9), 0 0 10px rgba(0,0,0,0.55); font-size: 0.95rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; transition: opacity 0.3s, color 0.3s; background: none; border: 0; padding: 6px 2px; }
-.toggle-label.active { opacity: 1; color: var(--gold); text-shadow: 0 2px 5px rgba(0,0,0,0.9), 0 0 10px rgba(255,213,128,0.6); }
-.pill { box-shadow: 0 3px 8px rgba(0,0,0,0.6); position: relative; width: 58px; height: 32px; flex: none; background: rgba(0,0,0,0.45); border-radius: 16px; border: 1px solid rgba(255,213,128,0.45); padding: 0; }
-.pill::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(255,213,128,0.6); transition: transform 0.3s cubic-bezier(0.175,0.885,0.32,1.275); }
-.pill.on::after { transform: translateX(26px); }
+/* ---------- optional time + vibe filters: no boxes, no borders, just two thin sliders ---------- */
+#filters { width: min(92vw, 520px); margin: 4px auto 6px; display: grid; gap: 4px; }
+.f-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; }
+.f-top label, .f-top .f-name { opacity: 0.7; }
+.f-top output { color: var(--gold); }
+.f input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 34px; margin: 0; padding: 0; background: none; cursor: var(--hand); }
+.f input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--track, rgba(0,0,0,0.6)); box-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+.f input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--track, rgba(0,0,0,0.6)); box-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+.f input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border: 0; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(255,213,128,0.6), 0 2px 5px rgba(0,0,0,0.7); transition: opacity 0.2s, transform 0.15s; }
+.f input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(255,213,128,0.6), 0 2px 5px rgba(0,0,0,0.7); transition: opacity 0.2s, transform 0.15s; }
+.f input:active::-webkit-slider-thumb { transform: scale(1.15); }
+.f input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+#fTime { --track: linear-gradient(90deg, var(--gold) var(--fill, 100%), rgba(0,0,0,0.6) var(--fill, 100%)); }
+#fVibe { --track: linear-gradient(90deg, var(--chill), var(--mixed), var(--hype)); }
+#fVibe.unset::-webkit-slider-thumb { opacity: 0; }   /* nothing chosen: no dot, everything is listed */
+#fVibe.unset::-moz-range-thumb { opacity: 0; }
+.f-stops { display: flex; justify-content: space-between; margin-top: -4px; }
+.f-stops button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 2px; background: none; border: 0; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.7; text-shadow: inherit; transition: opacity 0.2s, color 0.2s; }
+.f-stops button:hover, .f-stops button[aria-pressed="true"] { opacity: 1; }
+.f-stops button[aria-pressed="true"] { color: var(--gold); }
+.f-status { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 30px; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; }
+.f-status.off { visibility: hidden; }
+.f-status button { min-height: 30px; padding: 2px 4px; background: none; border: 0; color: var(--gold); letter-spacing: inherit; text-transform: inherit; text-decoration: underline; text-underline-offset: 3px; }
+/* the vibe mark on each video: 1, 2 or 3 bars (chill, mixed, energizing) */
+.vibe { flex: none; display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.vibe i { width: 4px; height: 5px; border-radius: 2px; background: currentColor; opacity: 0.25; }
+.vibe i:nth-child(2) { height: 9px; } .vibe i:nth-child(3) { height: 14px; }
+.v0 { color: var(--chill); } .v1 { color: var(--mixed); } .v2 { color: var(--hype); }
+.v0 i:nth-child(1), .v1 i:nth-child(-n+2), .v2 i { opacity: 1; }
+.none { margin: 4px 0 12px; font-size: 0.95rem; opacity: 0.8; }
 
 /* ---------- the lists ---------- */
-.cat { margin: 20px auto 4px; width: 100%; }
-.cat-title { font-size: 1.35rem; letter-spacing: 3px; text-transform: uppercase; color: #ffd580; text-shadow: 0 0 12px rgba(255,213,128,0.55), 0 2px 6px rgba(0,0,0,0.8); margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,213,128,0.45); }
-.cat-title small { font-size: 0.62em; letter-spacing: 1.5px; margin-left: 10px; opacity: 0.85; white-space: nowrap; }
-.cat-morebtn { display: block; margin: -2px auto 12px; padding: 6px 18px; border-radius: 999px; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,213,128,0.35); color: var(--gold); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.8); transition: border-color 0.2s, background 0.2s; }
-.cat-morebtn:hover { border-color: var(--gold); background: rgba(0,0,0,0.55); }
-.cat-more { display: none; } .cat.open .cat-more { display: block; }
 #tip { position: fixed; left: 0; top: 0; z-index: 98; max-width: min(86vw, 300px); padding: 8px 12px; border-radius: 10px; background: rgba(10,10,14,0.94); border: 1px solid rgba(255,213,128,0.4); font-size: 0.82rem; line-height: 1.3; letter-spacing: 0.3px; text-align: left; color: #ffe9bf; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
 #tip.show { opacity: 1; }
 .vid {
@@ -199,8 +216,6 @@ html.night .rack .row > :not(#swNight), html.night .rack-menu { filter: brightne
 @media (max-width: 600px) and (max-height: 740px) {
   .vid { padding: 9px 14px; gap: 10px; margin-bottom: 8px; font-size: 1rem; border-radius: 15px; }
   .chip { font-size: 0.85rem; padding: 2px 9px; min-width: 3em; }
-  .cat { margin-top: 14px; } .cat-title { margin-bottom: 10px; padding-bottom: 5px; font-size: 1.15rem; }
-  .toggle-wrap { margin-bottom: 10px; } .toggle-label { font-size: 0.85rem; } .pill { width: 50px; height: 28px; } .pill::after { width: 20px; height: 20px; } .pill.on::after { transform: translateX(22px); }
   .sleep-h { margin-top: 22px; margin-bottom: 8px; }
   .rack { padding-top: 5px; padding-bottom: calc(5px + env(safe-area-inset-bottom)); } .rack-in { gap: 5px; } .rk { padding: 5px 8px; }
 }
@@ -214,16 +229,28 @@ html.night .rack .row > :not(#swNight), html.night .rack-menu { filter: brightne
 <main id="content">
   <div class="welcome"><small>welcome to the</small><b>FREEJOY DOJO</b></div>
   <div class="scene-wrap"><canvas id="scene" aria-label="A singing bowl for breathing and a rolled yoga mat for moving. Tap one to switch."></canvas></div>
+  <div id="filters" role="group" aria-label="Filter videos by time and vibe">
+    <div class="f">
+      <div class="f-top"><label for="fTime">Time</label><output id="fTimeOut" for="fTime">Any length</output></div>
+      <input type="range" id="fTime" min="0" max="5" step="1" value="5">
+    </div>
+    <div class="f">
+      <div class="f-top"><label for="fVibe">Vibe</label><output id="fVibeOut" for="fVibe">Any</output></div>
+      <input type="range" id="fVibe" class="unset" min="0" max="2" step="1" value="1">
+      <div class="f-stops">
+        <button type="button" data-vibe="0" aria-pressed="false"><span class="vibe v0" aria-hidden="true"><i></i><i></i><i></i></span>Chill</button>
+        <button type="button" data-vibe="1" aria-pressed="false"><span class="vibe v1" aria-hidden="true"><i></i><i></i><i></i></span>Mixed</button>
+        <button type="button" data-vibe="2" aria-pressed="false"><span class="vibe v2" aria-hidden="true"><i></i><i></i><i></i></span>Energizing</button>
+      </div>
+    </div>
+    <div class="f-status off"><span id="fCount" aria-live="polite"></span><button type="button" id="fClear">Clear filters</button></div>
+  </div>
   <div id="secs">
     <section class="sec open" id="sec-breathe" data-mode="breathe">
       <button type="button" class="sec-head"><span class="sec-t">&#129729; BREATHE &#129729;</span><span class="sec-caret">&#9660;</span></button>
       <div class="sec-body">
-    <div class="toggle-wrap viewRow">
-      <button type="button" class="toggle-label active" data-v="time">By Time</button>
-      <button type="button" class="pill" role="switch" aria-checked="false" aria-label="Switch between By Time and By Vibe"></button>
-      <button type="button" class="toggle-label" data-v="cat">By Vibe</button>
-    </div>
         <div class="vlist"></div>
+        <p class="none" hidden></p>
         <div class="sleep-h">&#127769;FOR SLEEP</div>
         <button type="button" class="vid sleepy" id="sleepBtn" data-id=""><span class="chip">10m</span><span class="txt">&#127769;NIGHT TIME 4-7-8&#128564;</span></button>
       </div>
@@ -231,17 +258,13 @@ html.night .rack .row > :not(#swNight), html.night .rack-menu { filter: brightne
     <section class="sec open" id="sec-move" data-mode="move">
       <button type="button" class="sec-head"><span class="sec-t">&#128170; MOVE &#129461;</span><span class="sec-caret">&#9660;</span></button>
       <div class="sec-body">
-    <div class="toggle-wrap viewRow">
-      <button type="button" class="toggle-label active" data-v="time">By Time</button>
-      <button type="button" class="pill" role="switch" aria-checked="false" aria-label="Switch between By Time and By Vibe"></button>
-      <button type="button" class="toggle-label" data-v="cat">By Vibe</button>
-    </div>
         <div class="vlist"></div>
-        <div class="sec-h">&#9654;&#65039; Playlists</div>
-        <a class="ext" href="https://youtube.com/playlist?list=PLoAnh-GiKoq1d2f-wDgI1RInJYbvhGlm5" target="_blank" rel="noopener">&#9775;&#65039; Qi Gong [5m]</a>
-        <a class="ext" href="https://youtube.com/playlist?list=PLoAnh-GiKoq1j96ez4CaqbnI-LejbBhLH" target="_blank" rel="noopener">&#9775;&#65039; Qi Gong [10m]</a>
-        <a class="ext" href="https://youtube.com/playlist?list=PLoAnh-GiKoq23GOzEVwDqG5blezv7TCvH" target="_blank" rel="noopener">&#9775;&#65039; Qi Gong [15m]</a>
-        <a class="ext" href="https://youtube.com/playlist?list=PL9T0rODp2rcscM3lL6ugReiHxMeb7t6Th" target="_blank" rel="noopener">&#129496;&#8205;&#9794;&#65039; &#128336; 10-20 Mixed</a>
+        <p class="none" hidden></p>
+        <div class="sec-h" id="plHead">&#9654;&#65039; Playlists</div>
+        <a class="ext pl" data-min="5" data-vibe="0" href="https://youtube.com/playlist?list=PLoAnh-GiKoq1d2f-wDgI1RInJYbvhGlm5" target="_blank" rel="noopener">&#9775;&#65039; Qi Gong [5m]</a>
+        <a class="ext pl" data-min="10" data-vibe="0" href="https://youtube.com/playlist?list=PLoAnh-GiKoq1j96ez4CaqbnI-LejbBhLH" target="_blank" rel="noopener">&#9775;&#65039; Qi Gong [10m]</a>
+        <a class="ext pl" data-min="15" data-vibe="0" href="https://youtube.com/playlist?list=PLoAnh-GiKoq23GOzEVwDqG5blezv7TCvH" target="_blank" rel="noopener">&#9775;&#65039; Qi Gong [15m]</a>
+        <a class="ext pl" data-min="20" data-vibe="1" href="https://youtube.com/playlist?list=PL9T0rODp2rcscM3lL6ugReiHxMeb7t6Th" target="_blank" rel="noopener">&#129496;&#8205;&#9794;&#65039; &#128336; 10-20 Mixed</a>
         <div class="sec-h">&#128250; Channels</div>
         <a class="ext" href="https://www.youtube.com/channel/UCciuZl2ydLCvN5txlLW0rIg" target="_blank" rel="noopener">&#129496;&#8205;&#9794;&#65039; Yoga With Tim</a>
         <a class="ext" href="https://youtube.com/@breatheandflow" target="_blank" rel="noopener">&#129496;&#8205;&#9794;&#65039; Breathe and Flow</a>
@@ -363,21 +386,20 @@ const MODES = {
   breathe: {
     title: '🫁 BREATHE 🫁',
     time: ['2trV_-lU4Ds', 'd3-K6FZAXLM', 'LFyVJIlSYkA', 'Vi0_7idqcFI', 'iTiDZNhr1WI', '5m2s8TTOKIA', '61-mn1d5RIM', 'errP3gH9OlE', 'esr7Wug7-88', 'GwIqNs8wWyY', 'YtAD8pDUEzo', 'ThV8kV_mnz4', 'cIApIwfQDm0'],
-    fold: true,   /* By Vibe: only the first video of each group shows, the rest sit under a More button */
-    cats: [
-      ['🌟 Nice calm background', ['2trV_-lU4Ds', 'Vi0_7idqcFI'], '(Try me!)'],
-      ['🌊 Chill out', ['d3-K6FZAXLM', 'GwIqNs8wWyY']],
-      ['☯️ Various Vibes', ['LFyVJIlSYkA', '61-mn1d5RIM', 'cIApIwfQDm0']],
-      ['⚡️ Power up', ['YtAD8pDUEzo', 'iTiDZNhr1WI', '5m2s8TTOKIA', 'errP3gH9OlE', 'esr7Wug7-88', 'ThV8kV_mnz4']]
+    /* vibe of each video: [chill], [mixed / moderate], [energizing] */
+    vibes: [
+      ['2trV_-lU4Ds', 'Vi0_7idqcFI', 'd3-K6FZAXLM', 'GwIqNs8wWyY'],
+      ['LFyVJIlSYkA', '61-mn1d5RIM', 'cIApIwfQDm0'],
+      ['YtAD8pDUEzo', 'iTiDZNhr1WI', '5m2s8TTOKIA', 'errP3gH9OlE', 'esr7Wug7-88', 'ThV8kV_mnz4']
     ]
   },
   move: {
     title: '💪 MOVEMENT 🦵',
     time: ['oVzwUB28nLQ', 'gSPgDpebM-Y', 'VG3j8r2Ag_k', 'PVi1Vh6Dcok', 'FsBMyiLP_G0', 'w2xk84OCTVo', 'O38rtX9Luds', 'aRVFt79LqCM', 'UxU8OCsNbYY', 'keyWzojUHbs', '4xLEDm6xjgg', 'loIwcMca6n8', 'qVSgyTYqBQU', 'YxySUy2jU_s', 'tq-vxTqoiHw', 'fAuqtYPoHpk', 'YgVblti33RQ', '_c9MDeDJ7IA', 'NC2WavCsu-s', 'PuUEbOjK9gw', 'DxN0HZA-Ayo', 'a9ZNCoNM604', '5cubPXdQ0ds', '612k-CjtoqU'],
-    cats: [
-      ['⚖️ Balanced', ['gSPgDpebM-Y', 'VG3j8r2Ag_k', 'FsBMyiLP_G0', 'w2xk84OCTVo', 'UxU8OCsNbYY', '4xLEDm6xjgg', 'loIwcMca6n8', 'qVSgyTYqBQU', 'tq-vxTqoiHw', 'fAuqtYPoHpk', 'YgVblti33RQ', '_c9MDeDJ7IA', 'PuUEbOjK9gw', 'DxN0HZA-Ayo', 'a9ZNCoNM604', '5cubPXdQ0ds', '612k-CjtoqU']],
-      ['🧘 Stretch', ['oVzwUB28nLQ', 'O38rtX9Luds', 'PVi1Vh6Dcok', 'aRVFt79LqCM']],
-      ['🔥 Strength', ['keyWzojUHbs', 'YxySUy2jU_s', 'NC2WavCsu-s']]
+    vibes: [
+      ['oVzwUB28nLQ', 'O38rtX9Luds', 'PVi1Vh6Dcok', 'aRVFt79LqCM'],
+      ['gSPgDpebM-Y', 'VG3j8r2Ag_k', 'FsBMyiLP_G0', 'w2xk84OCTVo', 'UxU8OCsNbYY', '4xLEDm6xjgg', 'loIwcMca6n8', 'qVSgyTYqBQU', 'tq-vxTqoiHw', 'fAuqtYPoHpk', 'YgVblti33RQ', '_c9MDeDJ7IA', 'PuUEbOjK9gw', 'DxN0HZA-Ayo', 'a9ZNCoNM604', '5cubPXdQ0ds', '612k-CjtoqU'],
+      ['keyWzojUHbs', 'YxySUy2jU_s', 'NC2WavCsu-s']
     ]
   }
 };
@@ -385,9 +407,8 @@ const MODES = {
 /* ============ STATE ============ */
 const S = {
   sel: null,                       /* null = nothing picked yet: both lists show; or 'breathe' / 'move' */
-  catOpen: {},                     /* which By Vibe groups have their More list open */
   open: { breathe: false, move: false },   /* the dropdown of the NOT picked one */
-  view: { breathe: store.get('breathe-view') === 'cat' ? 'cat' : 'time', move: store.get('move-view') === 'cat' ? 'cat' : 'time' },
+  time: null, vibe: null,          /* the optional filters: null = show everything */
   av: 'video',   /* always starts in video mode */
   night: false, bg: true, muted: false, repeat: false,   /* background play is on from the start */
   vol: Math.min(1, Math.max(0, parseFloat(store.get('dojo-vol')) || 0.7))
@@ -399,12 +420,25 @@ let toastT = 0;
 function toast(msg, ms) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 3200); }
 
 /* ============ DRAWING THE LISTS ============ */
+/* each video's vibe (0 chill, 1 mixed, 2 energizing) and shortest length in minutes */
+const VIBE = {};
+Object.values(MODES).forEach(m => m.vibes.forEach((ids, v) => ids.forEach(id => { VIBE[id] = v; })));
+if (SLEEP_ID) VIBE[SLEEP_ID] = 0;
+const VIBE_NAMES = ['Chill', 'Mixed', 'Energizing'];
+const TIME_STOPS = [5, 10, 15, 20, 30];   /* the slider's last step, one past these, means any length */
+const mins = id => parseInt(INFO[id][0], 10);
+const fits = (min, vibe, t, v) => (t === null || min <= t) && (v === null || vibe === v);
+const matches = id => fits(mins(id), VIBE[id], S.time, S.vibe);
+function vibeMark(v) {
+  const s = document.createElement('span'); s.className = 'vibe v' + v; s.setAttribute('role', 'img'); s.setAttribute('aria-label', VIBE_NAMES[v]); s.title = VIBE_NAMES[v];
+  s.innerHTML = '<i></i><i></i><i></i>'; return s;
+}
 function mkVid(id) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'vid'; b.dataset.id = id;
   const c = document.createElement('span'); c.className = 'chip'; c.textContent = INFO[id][0];
   const t = document.createElement('span'); t.className = 'txt'; t.textContent = INFO[id][1];
   if (TIPS[id]) b.dataset.tip = TIPS[id];
-  b.append(c, t); return b;
+  b.append(c, t, vibeMark(VIBE[id])); return b;
 }
 /* which list the bar's previous / next buttons walk: the picked one, else the one the playing video belongs to, else Breathe */
 function activeMode() {
@@ -414,29 +448,57 @@ function activeMode() {
 }
 function queue() {
   const m = MODES[activeMode()];
-  return S.view[activeMode()] === 'cat' ? [].concat(...m.cats.map(c => c[1])) : m.time.slice();
+  return m.time.filter(matches);
 }
-function setMoreLabel(d) { const b = d.querySelector('.cat-morebtn'), open = d.classList.contains('open'); b.textContent = open ? '\u25B2 Less' : '\u25BC More (' + d.querySelectorAll('.cat-more .vid').length + ')'; b.setAttribute('aria-expanded', String(open)); }
-let lastRev = null;   /* the video we last made sure was visible */
 function fillList(mode) {
-  lastRev = null;
-  const m = MODES[mode], host = document.querySelector('#sec-' + mode + ' .vlist'); host.textContent = '';
-  if (S.view[mode] === 'cat') {
-    m.cats.forEach((c, ci) => {
-      const d = document.createElement('div'); d.className = 'cat'; const h = document.createElement('div'); h.className = 'cat-title'; h.textContent = c[0];
-      if (c[2]) { const n = document.createElement('small'); n.textContent = c[2]; h.appendChild(n); }
-      d.appendChild(h);
-      if (m.fold && c[1].length > 1) {
-        const key = mode + ci; d.dataset.key = key; d.classList.add('foldable'); d.classList.toggle('open', !!S.catOpen[key]);
-        d.appendChild(mkVid(c[1][0]));
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'cat-morebtn'; d.appendChild(b);
-        const more = document.createElement('div'); more.className = 'cat-more'; c[1].slice(1).forEach(id => more.appendChild(mkVid(id))); d.appendChild(more); setMoreLabel(d);
-      } else c[1].forEach(id => d.appendChild(mkVid(id)));
-      host.appendChild(d);
-    });
-  } else { m.time.forEach(id => host.appendChild(mkVid(id))); }
+  const host = document.querySelector('#sec-' + mode + ' .vlist'); host.textContent = '';
+  MODES[mode].time.filter(matches).forEach(id => host.appendChild(mkVid(id)));
 }
-function renderList() { fillList('breathe'); fillList('move'); layout(); markPlaying(); }
+/* ============ THE TIME + VIBE FILTERS ============ */
+/* is there anything to show for this time and vibe, in the picked section (or in either one)? */
+function anyMatch(t, v) {
+  return (S.sel ? [S.sel] : ['breathe', 'move']).some(m => MODES[m].time.some(id => fits(mins(id), VIBE[id], t, v)));
+}
+/* same rule as the Ruby Flows filters: the list is never left empty. The filter you did not just touch gives way */
+function keepOne(changed) {
+  if (anyMatch(S.time, S.vibe)) return;
+  if (changed === 'time') { S.vibe = null; toast('Nothing that short in that vibe, so vibe is back to Any.'); return; }
+  const t = TIME_STOPS.find(x => x > S.time && anyMatch(x, S.vibe));
+  S.time = t === undefined ? null : t;
+  toast('Nothing that short in that vibe, so time is now ' + (S.time === null ? 'Any length.' : 'up to ' + S.time + ' min.'));
+}
+function applyFilters(changed) {
+  keepOne(changed);
+  const ti = $('#fTime'), vi = $('#fVibe'), i = S.time === null ? TIME_STOPS.length : TIME_STOPS.indexOf(S.time);
+  const tText = S.time === null ? 'Any length' : 'Up to ' + S.time + ' min';
+  ti.value = i; ti.style.setProperty('--fill', (i / TIME_STOPS.length * 100) + '%'); ti.setAttribute('aria-valuetext', tText); $('#fTimeOut').textContent = tText;
+  const vText = S.vibe === null ? 'Any' : VIBE_NAMES[S.vibe];
+  vi.value = S.vibe === null ? 1 : S.vibe; vi.classList.toggle('unset', S.vibe === null); vi.setAttribute('aria-valuetext', vText); $('#fVibeOut').textContent = vText;
+  document.querySelectorAll('[data-vibe]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.vibe) === S.vibe)));
+  renderList(); showCount();
+}
+function showCount() {
+  const ids = [].concat(...(S.sel ? [S.sel] : ['breathe', 'move']).map(m => MODES[m].time));
+  if (SLEEP_ID && S.sel !== 'move') ids.push(SLEEP_ID);
+  $('#fCount').textContent = ids.filter(matches).length + ' of ' + ids.length;
+  $('.f-status').classList.toggle('off', S.time === null && S.vibe === null);
+}
+/* the sleep video, the playlists, and a short note where a section has nothing that fits */
+function filterExtras() {
+  const sleep = !!SLEEP_ID && matches(SLEEP_ID);
+  $('#sec-breathe .sleep-h').hidden = !sleep; $('#sleepBtn').hidden = !sleep;
+  let lists = 0;
+  document.querySelectorAll('.pl').forEach(a => { const ok = fits(Number(a.dataset.min), Number(a.dataset.vibe), S.time, S.vibe); a.hidden = !ok; if (ok) lists++; });
+  $('#plHead').hidden = !lists;
+  ['breathe', 'move'].forEach(m => {
+    const none = document.querySelector('#sec-' + m + ' .none'), has = MODES[m].time.some(matches);
+    none.hidden = has;
+    if (has) return;
+    const same = MODES[m].time.filter(id => S.vibe === null || VIBE[id] === S.vibe);
+    none.textContent = 'No videos here that short. The shortest is ' + Math.min(...same.map(mins)) + 'm.';
+  });
+}
+function renderList() { fillList('breathe'); fillList('move'); filterExtras(); layout(); markPlaying(); }
 /* nothing picked: both open. One picked: it is open and first, the other is a closed dropdown under it (tap its header to open) */
 /* make each section title as big as fits on one line (never wraps) */
 function fitTitles() {
@@ -461,19 +523,9 @@ function layout() {
 }
 function markPlaying() {
   document.querySelectorAll('.vid').forEach(b => b.classList.toggle('playing', !!P.id && b.dataset.id === P.id));
-  if (P.id !== lastRev) {   /* a new video started (e.g. with next / previous): open the More list it sits in, once */
-    lastRev = P.id;
-    const v = document.querySelector('.cat.foldable:not(.open) .cat-more .vid.playing');
-    if (v) { const d = v.closest('.cat'); d.classList.add('open'); S.catOpen[d.dataset.key] = true; setMoreLabel(d); }
-  }
 }
 function syncSwitches() {
   const mv = activeMode() === 'move';
-  ['breathe', 'move'].forEach(m => {
-    const cat = S.view[m] === 'cat', el = $('#sec-' + m);
-    el.querySelector('.pill').classList.toggle('on', cat); el.querySelector('.pill').setAttribute('aria-checked', cat);
-    el.querySelector('[data-v=time]').classList.toggle('active', !cat); el.querySelector('[data-v=cat]').classList.toggle('active', cat);
-  });
   $('#swMode').classList.toggle('on', mv); $('#swMode').setAttribute('aria-checked', mv);
   document.querySelectorAll('.swAv').forEach(s => { s.classList.toggle('on', S.av === 'audio'); s.setAttribute('aria-checked', S.av === 'audio'); });
   $('#swNight').classList.toggle('on', S.night); $('#swNight').setAttribute('aria-checked', S.night);
@@ -484,10 +536,9 @@ function syncSwitches() {
 function setSel(m, keepIfSame) {
   S.sel = (m === S.sel && !keepIfSame) ? null : m;
   if (S.sel) S.open[S.sel === 'move' ? 'breathe' : 'move'] = false;
-  layout(); syncSwitches(); if (scene) scene.setSel(S.sel);
+  applyFilters(); syncSwitches(); if (scene) scene.setSel(S.sel);
   if (S.sel) { const el = $('#sec-' + S.sel); const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.6) window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 20), behavior: 'smooth' }); }
 }
-function setView(m, v) { S.view[m] = v; store.set(m + '-view', v); fillList(m); syncSwitches(); markPlaying(); }
 
 /* ============ THE PLAYER (YouTube's own embed, so no recommendations, comments or ads around it) ============ */
 function loadApi(cb) {
@@ -688,16 +739,17 @@ $('#swMode').onclick = () => setSel(activeMode() === 'move' ? 'breathe' : 'move'
 document.querySelectorAll('.swAv').forEach(s => s.onclick = () => { S.av = S.av === 'video' ? 'audio' : 'video'; syncSwitches(); setPopup(); if (S.av === 'video' && S.night) toast('Video is on, but it stays hidden while night mode is on.'); });
 document.querySelectorAll('.sec').forEach(sec => {
   const m = sec.dataset.mode;
-  sec.querySelector('.pill').onclick = () => setView(m, S.view[m] === 'cat' ? 'time' : 'cat');
-  sec.querySelectorAll('[data-v]').forEach(b => b.onclick = () => setView(m, b.dataset.v));
   sec.querySelector('.sec-head').onclick = () => {
     if (!S.sel) setSel(m);                                  /* nothing picked yet: the header picks it, like tapping the bowl / mat */
     else if (S.sel !== m) { S.open[m] = !S.open[m]; layout(); }   /* the other one: open / close its dropdown */
   };
 });
+$('#fTime').addEventListener('input', e => { const i = Number(e.target.value); S.time = i < TIME_STOPS.length ? TIME_STOPS[i] : null; applyFilters('time'); });
+/* 'click' too: tapping the middle of the vibe slider while it is unset does not change its value */
+['input', 'click'].forEach(t => $('#fVibe').addEventListener(t, e => { const v = Number(e.target.value); if (v === S.vibe) return; S.vibe = v; applyFilters('vibe'); }));
+document.querySelectorAll('[data-vibe]').forEach(b => b.onclick = () => { const v = Number(b.dataset.vibe); S.vibe = v === S.vibe ? null : v; applyFilters('vibe'); });   /* tap the chosen one again: back to all */
+$('#fClear').onclick = () => { S.time = S.vibe = null; applyFilters(); $('#fTime').focus(); };
 document.addEventListener('click', e => {
-  const mb = e.target.closest('.cat-morebtn');
-  if (mb) { const d = mb.closest('.cat'); const o = d.classList.toggle('open'); S.catOpen[d.dataset.key] = o; setMoreLabel(d); }
   const v = e.target.closest('.vid'); if (v) { if (v.dataset.id) playId(v.dataset.id); else toast('This video is coming soon.'); }
   if (!e.target.closest('#rack')) { $('#rack').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
 });
@@ -902,8 +954,8 @@ function placeSleep() {
   if (late) list.before(head, btn); else list.after(head, btn);
 }
 setInterval(placeSleep, 60000);
-$('#sleepBtn').dataset.id = SLEEP_ID; if (TIPS[SLEEP_ID]) $('#sleepBtn').dataset.tip = TIPS[SLEEP_ID];
-placeSleep(); barH(); layout(); syncSwitches(); renderList(); setVol(S.vol); updateUI(); initSession(); parallax();
+$('#sleepBtn').dataset.id = SLEEP_ID; $('#sleepBtn').appendChild(vibeMark(0)); if (TIPS[SLEEP_ID]) $('#sleepBtn').dataset.tip = TIPS[SLEEP_ID];
+placeSleep(); barH(); syncSwitches(); applyFilters(); setVol(S.vol); updateUI(); initSession(); parallax();
 scene = initScene(); if (scene) scene.setSel(S.sel);
 window.addEventListener('load', () => { barH(); parallax(); fitTitles(); });
 window.addEventListener('resize', fitTitles);
